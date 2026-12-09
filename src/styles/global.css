@@ -80,3 +80,25 @@ a { color: var(--color-primary); }
 .worklog td.muted, .muted { color: var(--color-muted); }
 .worklog td.today.muted { color: var(--color-on-primary); opacity: 0.7; }
 .on-duty ul { margin: 0; padding-left: 1.2rem; }
+.btn-ghost { background: transparent; color: var(--color-primary); border: 1px solid var(--color-primary); }
+.btn-ghost:hover { background: var(--color-surface); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.tabs { display: flex; gap: 0.5rem; margin: 0.5rem 0 1rem; }
+.news-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 1rem; align-items: start; }
+@media (max-width: 760px) { .news-layout { grid-template-columns: 1fr; } }
+.news-posts, .stack { display: flex; flex-direction: column; gap: 0.75rem; align-items: stretch; }
+.news-posts > .btn { align-self: flex-start; }
+.stack label { display: flex; flex-direction: column; gap: 0.25rem; }
+.stack input, .stack textarea, .modal input, .modal textarea { font: inherit; padding: 0.4rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); color: var(--color-text); }
+.post-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; color: var(--color-muted); font-size: 0.9rem; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.4rem; margin: 0.5rem 0; }
+.media-grid img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; display: block; }
+.text-vi { font-size: 1.05rem; font-weight: 600; white-space: pre-wrap; }
+.text-original p { white-space: pre-wrap; color: var(--color-muted); }
+.post-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.error { color: var(--color-primary); font-weight: 600; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 900; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.4); padding: 1rem; }
+.modal { width: min(480px, 100%); max-height: 90vh; overflow: auto; }
+.modal h2 { margin-top: 0; }
+.modal label { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.5rem; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
