@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import LoadingScreen from "./components/LoadingScreen";
+import { useFontsReady } from "./lib/useFontsReady";
 import { useDelayedFlag } from "./lib/useDelayedFlag";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
@@ -13,17 +13,6 @@ import ClassPage from "./pages/ClassPage";
 import Schedule from "./pages/Schedule";
 import Settings from "./pages/Settings";
 import Trash from "./pages/Trash";
-
-function useFontsReady(): boolean {
-  const [ready, setReady] = useState(() => typeof document === "undefined" || !document.fonts);
-  useEffect(() => {
-    if (!document.fonts) return;
-    let cancelled = false;
-    document.fonts.ready.then(() => { if (!cancelled) setReady(true); }, () => { if (!cancelled) setReady(true); });
-    return () => { cancelled = true; };
-  }, []);
-  return ready;
-}
 
 export default function App() {
   const fontsReady = useFontsReady();
