@@ -1,0 +1,23 @@
+import { render, screen } from "@testing-library/react";
+import App from "../src/App";
+
+const labels = ["Trang chủ", "News", "Permissions", "Details", "Class", "Lịch", "Giao diện"];
+
+describe("App", () => {
+  beforeEach(() => {
+    window.location.hash = "";
+  });
+
+  it("renders all nav links", () => {
+    render(<App />);
+    for (const label of labels) {
+      expect(screen.getByRole("link", { name: label })).toBeInTheDocument();
+    }
+  });
+
+  it("navigating to #/schedule shows Lịch heading", async () => {
+    window.location.hash = "#/schedule";
+    render(<App />);
+    expect(await screen.findByRole("heading", { level: 1, name: "Lịch" })).toBeInTheDocument();
+  });
+});
