@@ -22,7 +22,8 @@ describe("translate", () => {
     const out = await translateToVi("Hello", { apiKey: "KEY", fetchFn });
     expect(out).toBe("Xin chào");
     const [url, init] = (fetchFn as any).mock.calls[0];
-    expect(url).toBe("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=KEY");
+    expect(url).toBe("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent");
+    expect(init.headers["x-goog-api-key"]).toBe("KEY");
     expect(init.method).toBe("POST");
   });
   it("uses the given model", async () => {
@@ -36,6 +37,12 @@ describe("translate", () => {
     const err = await translateToVi("Hello", { apiKey: "k", fetchFn }).catch((e) => e);
     expect(err).toBeInstanceOf(TranslateError);
     expect(err.code).toBe("quota");
+  });
+  it("network error throws TranslateError failed", async () => {
+    const fetchFn = vi.fn(async () => { throw new TypeError("net"); }) as unknown as typeof fetch;
+    const err = await translateToVi("Hi", { apiKey: "k", fetchFn }).catch((e) => e);
+    expect(err).toBeInstanceOf(TranslateError);
+    expect(err.code).toBe("failed");
   });
   it("other failures and empty candidates throw TranslateError failed", async () => {
     const e1 = await translateToVi("Hi", { apiKey: "k", fetchFn: f(new Response("{}", { status: 500 })) }).catch((e) => e);

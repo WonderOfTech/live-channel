@@ -46,8 +46,13 @@ export function checkPasscode(
 }
 
 export function clientIp(req: Request): string {
-  const first = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return first || "unknown";
+  // Prefer headers set by the platform edge (not appendable by the client).
+  const h = req.headers;
+  const ip =
+    h.get("cf-connecting-ip")?.trim() ||
+    h.get("x-real-ip")?.trim() ||
+    h.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return ip || "unknown";
 }
 
 /** Returns an error Response (401/429) or null when the request is authorised. */

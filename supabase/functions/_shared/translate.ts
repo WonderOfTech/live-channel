@@ -19,12 +19,12 @@ export async function translateToVi(
   if (!text || !text.trim()) return "";
   const fetchFn = opts.fetchFn ?? fetch;
   const model = opts.model || DEFAULT_MODEL;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${opts.apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   let res: Response;
   try {
     res = await fetchFn(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": opts.apiKey },
       body: JSON.stringify({ contents: [{ parts: [{ text: buildPrompt(text) }] }] }),
     });
   } catch {

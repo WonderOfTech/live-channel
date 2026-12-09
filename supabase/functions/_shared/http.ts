@@ -26,5 +26,5 @@ export function errorJson(
 
 export function handleOptions(req: Request): Response | null {
   if (req.method !== "OPTIONS") return null;
-  return new Response("ok", { status: 204, headers: CORS_HEADERS });
+  return new Response(null, { status: 204, headers: CORS_HEADERS });
 }

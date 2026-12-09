@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { checkPasscode, lockRemainingSec, verifyRequest, type AuthDb } from "../../supabase/functions/_shared/auth.ts";
+import { checkPasscode, clientIp, lockRemainingSec, verifyRequest, type AuthDb } from "../../supabase/functions/_shared/auth.ts";
 
 const now = new Date("2026-01-01T12:00:00Z");
 const ago = (min: number) => new Date(now.getTime() - min * 60_000);
@@ -76,5 +76,15 @@ describe("verifyRequest", () => {
     expect(body.error).toBe("locked");
     expect(body.retryAfterSec).toBe(840);
     expect(body.message).toContain("14 phút");
+  });
+});
+
+describe("clientIp", () => {
+  const r = (h: Record<string, string>) => new Request("https://x.test", { headers: h });
+  it("prefers cf-connecting-ip, then x-real-ip, then first XFF, then unknown", () => {
+    expect(clientIp(r({ "cf-connecting-ip": "1.1.1.1", "x-real-ip": "2.2.2.2", "x-forwarded-for": "3.3.3.3" }))).toBe("1.1.1.1");
+    expect(clientIp(r({ "x-real-ip": "2.2.2.2", "x-forwarded-for": "3.3.3.3" }))).toBe("2.2.2.2");
+    expect(clientIp(r({ "x-forwarded-for": " 3.3.3.3 , 4.4.4.4" }))).toBe("3.3.3.3");
+    expect(clientIp(r({}))).toBe("unknown");
   });
 });

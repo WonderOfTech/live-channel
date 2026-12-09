@@ -19,6 +19,10 @@ describe("parseTweetUrl", () => {
   ])("parses %s", (url) => {
     expect(parseTweetUrl(url)).toEqual(expected);
   });
+  it("rejects reserved handles such as /i/status and /i/web/status", () => {
+    expect(parseTweetUrl("https://x.com/i/status/123")).toBeNull();
+    expect(parseTweetUrl("https://x.com/i/web/status/123")).toBeNull();
+  });
   it("returns null for profile link and garbage", () => {
     expect(parseTweetUrl("https://x.com/ND_dokutokage")).toBeNull();
     expect(parseTweetUrl("hello")).toBeNull();
@@ -59,6 +63,13 @@ describe("mapFxTweet", () => {
       { type: "gif", url: "https://video.twimg.com/g1.mp4", thumb: "https://pbs.twimg.com/media/G1.jpg" },
     ]);
   });
+  it("falls back to created_at, throws when no valid time", () => {
+    const { created_timestamp: _omit, ...rest } = photo.tweet;
+    const t = mapFxTweet({ ...photo, tweet: rest });
+    expect(t.postedAt).toBe("2025-12-09T10:30:00.000Z");
+    const { created_at: _o2, ...rest2 } = rest;
+    expect(() => mapFxTweet({ ...photo, tweet: rest2 })).toThrow();
+  });
   it("throws on error code or missing tweet", () => {
     expect(() => mapFxTweet({ code: 404, message: "NOT_FOUND", tweet: null })).toThrow(/NOT_FOUND/);
     expect(() => mapFxTweet({ code: 200 })).toThrow();
@@ -76,6 +87,13 @@ describe("fetchTweet / fetchProfile", () => {
   it("throws when http fails", async () => {
     const fetchFn = vi.fn(async () => new Response("nope", { status: 500 }));
     await expect(fetchTweet("a", "1", fetchFn as unknown as typeof fetch)).rejects.toThrow();
+  });
+  it("validates handle and id before fetching", async () => {
+    const fetchFn = vi.fn(async () => new Response("{}")) as unknown as typeof fetch;
+    await expect(fetchTweet("a/../b", "1", fetchFn)).rejects.toThrow();
+    await expect(fetchTweet("abc", "1x", fetchFn)).rejects.toThrow();
+    await expect(fetchProfile("bad handle", fetchFn)).rejects.toThrow();
+    expect(fetchFn).not.toHaveBeenCalled();
   });
   it("maps a profile", async () => {
     const body = { code: 200, message: "OK", user: { screen_name: "ND_dokutokage", name: "Doku", avatar_url: "https://a/b.jpg" } };

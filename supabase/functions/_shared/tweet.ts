@@ -28,7 +28,9 @@ export function parseTweetUrl(url: string): { handle: string; id: string } | nul
   if (!u) return null;
   const m = u.pathname.match(/^\/([A-Za-z0-9_]{1,15})\/status\/(\d+)(?:\/.*)?$/);
   if (!m) return null;
-  return { handle: m[1].toLowerCase(), id: m[2] };
+  const handle = m[1].toLowerCase();
+  if (RESERVED.has(handle)) return null;
+  return { handle, id: m[2] };
 }
 
 export function parseProfileUrl(url: string): string | null {
@@ -58,14 +60,17 @@ export function mapFxTweet(json: unknown): TweetData {
   for (const v of (m?.videos as any[]) ?? []) {
     if (v?.url) media.push({ type: v.type === "gif" ? "gif" : "video", url: v.url, thumb: v.thumbnail_url ?? v.url });
   }
-  const ts = Number(t.created_timestamp);
+  let ms = Number.NaN;
+  if (t.created_timestamp != null && t.created_timestamp !== "") ms = Number(t.created_timestamp) * 1000;
+  if (!Number.isFinite(ms) && typeof t.created_at === "string") ms = Date.parse(t.created_at);
+  if (!Number.isFinite(ms)) throw new Error("FxTwitter không trả về thời gian đăng bài");
   const handle = String(author.screen_name ?? "").toLowerCase();
   return {
     id: String(t.id),
     handle,
     authorName: String(author.name ?? author.screen_name ?? ""),
     text: typeof t.text === "string" ? t.text : "",
-    postedAt: new Date((Number.isFinite(ts) ? ts : 0) * 1000).toISOString(),
+    postedAt: new Date(ms).toISOString(),
     media,
     url: String(t.url ?? `https://x.com/${handle}/status/${t.id}`),
   };
@@ -77,7 +82,14 @@ async function getJson(url: string, fetchFn: typeof fetch): Promise<unknown> {
   return await res.json();
 }
 
+const HANDLE_RE = /^[A-Za-z0-9_]{1,15}$/;
+function assertHandle(handle: string) {
+  if (!HANDLE_RE.test(handle)) throw new Error("Tên tài khoản X không hợp lệ");
+}
+
 export async function fetchTweet(handle: string, id: string, fetchFn: typeof fetch = fetch): Promise<TweetData> {
+  assertHandle(handle);
+  if (!/^\d+$/.test(id)) throw new Error("ID bài đăng X không hợp lệ");
   return mapFxTweet(await getJson(`https://api.fxtwitter.com/${handle}/status/${id}`, fetchFn));
 }
 
@@ -85,6 +97,7 @@ export async function fetchProfile(
   handle: string,
   fetchFn: typeof fetch = fetch,
 ): Promise<{ handle: string; displayName: string; avatarUrl: string }> {
+  assertHandle(handle);
   const root = asRec(await getJson(`https://api.fxtwitter.com/${handle}`, fetchFn));
   const user = asRec(root?.user);
   if (!root || root.code !== 200 || !user) throw new Error(`FxTwitter không tìm thấy @${handle}`);
