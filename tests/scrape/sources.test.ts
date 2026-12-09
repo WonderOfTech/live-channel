@@ -26,6 +26,11 @@ describe("official", () => {
     expect(sw.profile!.length).toBeLessThanOrEqual(301);
     expect(sw.sources).toEqual([{ name: "official", url: expect.stringContaining("umamusume.com") }]);
   });
+  it("keeps only the playable `umamusume` group (not staff/sires in `other`)", async () => {
+    const list = await scrapeOfficial(fakeFetch({ [OFFICIAL_API]: fixture("official-characters.json") }));
+    expect(list.map((c) => c.nameEn)).not.toContain("Happy Meek");
+    expect(list).toHaveLength(10);
+  });
   it("returns [] on failure or malformed payload", async () => {
     expect(await scrapeOfficial(failing)).toEqual([]);
     expect(await scrapeOfficial(fakeFetch({ [OFFICIAL_API]: "<html>nope</html>" }))).toEqual([]);
@@ -48,7 +53,7 @@ describe("tools", () => {
     expect(sw.threeSizes).toBe("B81・W56・H81");
     expect(sw.dorm).toBe("Ritto");
     expect(sw.year).toBe("中等部3年");
-    expect(sw.birthday).toBe("5月2日");
+    expect(sw.birthday).toBe("May 2");
     // detail fetch failed for the others: still returned from the list (key only, nameEn unknown)
     expect(list.every((c) => c.image)).toBe(true);
   });

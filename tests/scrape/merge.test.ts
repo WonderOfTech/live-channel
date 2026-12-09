@@ -57,26 +57,62 @@ describe("merge", () => {
     expect(out.map((c) => c.nameEn)).toEqual(["Good One"]);
   });
 
-  it("a failed source (empty array) keeps previous data for its fields", () => {
-    const previous: Character[] = [
-      {
-        slug: "special-week",
-        nameEn: "Special Week",
-        image: "old-o.png",
-        height: "158cm",
-        voiceActor: "Azumi Waki",
-        sources: src("official"),
-      },
-    ];
+  const prevSW: Character = {
+    slug: "special-week",
+    nameEn: "Special Week",
+    image: "old-o.png",
+    height: "158cm",
+    voiceActor: "Azumi Waki",
+    sources: src("official"),
+  };
+
+  it("previous data never beats fresh data: official failed, fresh tools value wins", () => {
+    const out = merge(
+      { ...empty, tools: [{ nameEn: "Special Week", image: "t.png", height: "160cm", dorm: "Ritto", sources: src("tools") }] },
+      [prevSW],
+    );
+    expect(out[0]).toMatchObject({ image: "t.png", height: "160cm", dorm: "Ritto", voiceActor: "Azumi Waki" });
+    expect(out[0].sources.map((s) => s.name).sort()).toEqual(["official", "tools"]);
+  });
+
+  it("fills a field missing in every fresh source from the previous record (partial tools failure)", () => {
     const out = merge(
       {
         ...empty,
-        tools: [{ nameEn: "Special Week", image: "t.png", height: "999cm", dorm: "Ritto", sources: src("tools") }],
+        official: [{ nameEn: "Special Week", image: "o.png", sources: src("official") }],
+        tools: [{ key: "specialweek", image: "t.png", sources: src("tools") }], // detail fetch failed: no fields
       },
-      previous,
+      [{ ...prevSW, dorm: "Ritto", threeSizes: "B81", sources: [...src("official"), ...src("tools")] }],
     );
-    expect(out[0]).toMatchObject({ image: "old-o.png", height: "158cm", voiceActor: "Azumi Waki", dorm: "Ritto" });
-    expect(out[0].sources.map((s) => s.name).sort()).toEqual(["official", "tools"]);
+    expect(out[0]).toMatchObject({ image: "o.png", dorm: "Ritto", threeSizes: "B81" });
+  });
+
+  it("prefers the wiki spelling over tools for nameEn when official is absent", () => {
+    const out = merge(
+      {
+        ...empty,
+        tools: [{ key: "tapdancecity", nameEn: "tapdancecity", image: "t.png", sources: src("tools") }],
+        wiki: [{ nameEn: "Tap Dance City", image: "w.png", sources: src("wiki") }],
+      },
+      [],
+    );
+    expect(out.map((c) => c.nameEn)).toEqual(["Tap Dance City"]);
+  });
+
+  it("drops wiki-only and fandom-only entries (not official/tools)", () => {
+    const out = merge(
+      {
+        ...empty,
+        official: [{ nameEn: "Special Week", image: "o.png", sources: src("official") }],
+        wiki: [
+          { nameEn: "Special Week", image: "w.png", sources: src("wiki") },
+          { nameEn: "Some Horse", image: "h.png", sources: src("wiki") },
+        ],
+        fandom: [{ nameEn: "Fandom Only", image: "f.png", sources: src("fandom") }],
+      },
+      [],
+    );
+    expect(out.map((c) => c.nameEn)).toEqual(["Special Week"]);
   });
 
   it("keeps previous characters whose source failed entirely, drops ones removed by a healthy source", () => {

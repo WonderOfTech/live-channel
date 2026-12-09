@@ -8,8 +8,7 @@ const FIELDS = ["nameEn", "nameJp", "image", "voiceActor", "birthday", "height",
 type Group = {
   keys: Set<string>;
   layers: Map<SourceName, Scraped>;
-  prev?: Character;
-  prevSlot?: SourceName;
+  rescued?: boolean; // kept from the previous file because its official/tools source failed
 };
 
 function keysOf(e: { key?: string; nameEn?: string }): string[] {
@@ -44,39 +43,38 @@ export function merge(perSource: Record<SourceName, Scraped[]>, previous: Charac
     }
   }
 
-  // Previous data stands in for sources that failed this run (at the priority slot of the best failed source).
+  // Previous records only matter for (a) characters whose official/tools source failed this run and (b) filling
+  // fields that no fresh source provided. Fresh data from a healthy source always wins.
+  const FALLBACK_SOURCES: SourceName[] = ["official", "tools"];
   for (const p of previous) {
-    const failedHere = p.sources.map((s) => s.name).filter((n) => failed.includes(n));
-    if (!failedHere.length) continue; // every source of this character answered: the fresh data is authoritative
     const keys = keysOf({ key: p.slug, nameEn: p.nameEn });
-    let g = find(keys);
-    if (!g) {
-      g = { keys: new Set(), layers: new Map() };
-      groups.push(g);
-    }
+    if (find(keys)) continue;
+    const lostToFailure = p.sources.some((s) => FALLBACK_SOURCES.includes(s.name) && failed.includes(s.name));
+    if (!lostToFailure) continue; // its sources answered without it (or it was never official/tools): drop
+    const g: Group = { keys: new Set(), layers: new Map(), rescued: true };
+    groups.push(g);
     register(g, keys);
-    g.prev = p;
-    g.prevSlot = PRIORITY.find((s) => failedHere.includes(s));
   }
 
   const result: Character[] = [];
   for (const g of groups) {
-    const ordered: Partial<Character>[] = [];
-    for (const s of PRIORITY) {
-      const layer = g.layers.get(s);
-      if (layer) ordered.push(layer);
-      if (g.prev && g.prevSlot === s) ordered.push(g.prev);
-    }
+    const prev = [...g.keys].map((k) => previous.find((p) => normalizeName(p.nameEn) === k)).find(Boolean);
+    // Details page = playable characters only: must be known to official or tools (wiki/fandom just enrich).
+    if (!g.layers.has("official") && !g.layers.has("tools") && !g.rescued) continue;
+    const ordered: Partial<Character>[] = PRIORITY.flatMap((s) => (g.layers.get(s) ? [g.layers.get(s)!] : []));
+    if (prev) ordered.push(prev); // lowest priority: only fills fields still missing
     const out: Partial<Character> = {};
+    // Display names: wiki spelling is cleaner than the tools meta keywords (e.g. "Curren Bouquetd'or"), so it ranks above tools.
+    const nameOrder = [g.layers.get("official"), g.layers.get("wiki"), g.layers.get("tools"), g.layers.get("fandom"), prev].filter(Boolean) as Partial<Character>[];
     for (const f of FIELDS) {
-      const hit = ordered.find((l) => l[f] !== undefined && l[f] !== "");
+      const hit = (f === "nameEn" ? nameOrder : ordered).find((l) => l[f] !== undefined && l[f] !== "");
       if (hit) (out as Record<string, unknown>)[f] = hit[f];
     }
     if (!out.nameEn || !out.image) continue; // shown only with an English name and an image
     const sources: Character["sources"] = [];
     for (const s of PRIORITY) {
       const fresh = g.layers.get(s)?.sources?.find((x) => x.name === s);
-      const old = failed.includes(s) ? g.prev?.sources.find((x) => x.name === s) : undefined;
+      const old = failed.includes(s) ? prev?.sources.find((x) => x.name === s) : undefined;
       const pick = fresh ?? old;
       if (pick) sources.push(pick);
     }

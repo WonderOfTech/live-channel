@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createFetchHtml, isAllowedByRobots } from "../../scripts/scrape/http";
 
 function res(body: string, status = 200) {
@@ -13,6 +13,16 @@ describe("robots", () => {
     expect(isAllowedByRobots(txt, "/w/favicon.ico", "KenhLiveInternalBot/1.0")).toBe(true);
     expect(isAllowedByRobots(txt, "/List_of_Characters", "KenhLiveInternalBot/1.0")).toBe(true);
     expect(isAllowedByRobots("User-agent: KenhLiveInternalBot\nDisallow: /", "/x", "KenhLiveInternalBot/1.0")).toBe(false);
+  });
+  it("matches the UA group by product token, not arbitrary substring", () => {
+    expect(isAllowedByRobots("User-agent: bot\nDisallow: /", "/x", "KenhLiveInternalBot/1.0")).toBe(true);
+    expect(isAllowedByRobots("User-agent: KenhLive\nDisallow: /", "/x", "KenhLiveInternalBot/1.0")).toBe(false);
+  });
+  it("supports * wildcards, $ anchors and Allow winning an equal-length tie", () => {
+    const txt = "User-agent: *\nDisallow: /*.pdf$\nDisallow: /a/\nAllow: /a/";
+    expect(isAllowedByRobots(txt, "/docs/file.pdf", "KenhLiveInternalBot/1.0")).toBe(false);
+    expect(isAllowedByRobots(txt, "/docs/file.pdf?x=1", "KenhLiveInternalBot/1.0")).toBe(true);
+    expect(isAllowedByRobots(txt, "/a/page", "KenhLiveInternalBot/1.0")).toBe(true); // tie -> Allow
   });
   it("an HTML body served as robots.txt allows everything", () => {
     expect(isAllowedByRobots("<!doctype html><html></html>", "/x", "KenhLiveInternalBot/1.0")).toBe(true);
@@ -43,15 +53,36 @@ describe("createFetchHtml", () => {
     for (let i = 1; i < calls.length; i++) expect(calls[i].at - calls[i - 1].at).toBeGreaterThanOrEqual(1000);
   });
 
+  it("keeps >= 1s spacing for concurrent callers on the same host", async () => {
+    vi.useFakeTimers();
+    try {
+      const times: number[] = [];
+      const fetchImpl = async (url: string | URL) => {
+        times.push(Date.now());
+        return String(url).endsWith("/robots.txt") ? res("", 404) : res("ok");
+      };
+      const fetchHtml = createFetchHtml({ fetchImpl: fetchImpl as typeof fetch });
+      const all = Promise.all([fetchHtml("https://g.test/1"), fetchHtml("https://g.test/2"), fetchHtml("https://g.test/3")]);
+      await vi.runAllTimersAsync();
+      await all;
+      expect(times).toHaveLength(4); // robots + 3 pages
+      for (let i = 1; i < times.length; i++) expect(times[i] - times[i - 1]).toBeGreaterThanOrEqual(1000);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("refuses URLs disallowed by robots.txt without requesting them", async () => {
     const { fetchHtml, calls } = setup((url) => (url.endsWith("/robots.txt") ? res("User-agent: *\nDisallow: /private") : res("ok")));
     await expect(fetchHtml("https://a.test/private/x")).rejects.toThrow(/robots/i);
     expect(calls.map((c) => c.url)).toEqual(["https://a.test/robots.txt"]);
   });
 
-  it("treats a 403 robots.txt (bot challenge) as disallowed, 404 as allowed", async () => {
+  it("treats 403/429 robots.txt as disallowed, 404 as allowed", async () => {
     const blocked = setup(() => res("blocked", 403));
     await expect(blocked.fetchHtml("https://b.test/x")).rejects.toThrow(/robots/i);
+    const limited = setup(() => res("slow down", 429));
+    await expect(limited.fetchHtml("https://b2.test/x")).rejects.toThrow(/robots/i);
     const open = setup((url) => (url.endsWith("/robots.txt") ? res("nf", 404) : res("fine")));
     expect(await open.fetchHtml("https://c.test/x")).toBe("fine");
   });

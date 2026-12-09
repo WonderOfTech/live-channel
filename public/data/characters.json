@@ -3,10 +3,11 @@
     "nameEn": "Admire Groove",
     "nameJp": "アドマイヤグルーヴ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/admiregroove/icon.png?width=315",
-    "birthday": "4月30日",
+    "birthday": "Apr 30",
     "height": "165cm",
     "threeSizes": "B88・W57・H84",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部1年",
     "slug": "admire-groove",
     "sources": [
@@ -18,8 +19,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Admire_Groove"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Admire Vega",
@@ -30,6 +30,7 @@
     "height": "157cm",
     "threeSizes": "B85・W57・H82",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部2年",
     "profile": "A somewhat gloomy Umamusume who tends to avoid company. A certain tragedy that took place early in her life affects her deeply, even making her racing activities seem like an attempt to atone. Though she doesn't intend it, her stoic pessimism garners the interest and concern of those around her…",
     "slug": "admire-vega",
@@ -46,8 +47,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Admire_Vega"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Agnes Digital",
@@ -58,6 +58,7 @@
     "height": "143cm",
     "threeSizes": "B74・W51・H75",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "中等部2年",
     "profile": "A veritable Umamusume otaku. She came to Tracen Academy to be close to all of her favorite runners. She does respect boundaries, however, and tries to stay out of trouble. She's eager to get up close and personal with as many Umamusume as possible, and to that end she has revealed surprising…",
     "slug": "agnes-digital",
@@ -74,8 +75,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Agnes_Digital"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Agnes Tachyon",
@@ -86,6 +86,7 @@
     "height": "159cm",
     "threeSizes": "B83・W55・H81",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部1年",
     "profile": "Equal parts researcher and runner, Agnes Tachyon pursues the limits of speed with the power of science. She will stop at nothing to quench her pure thirst for knowledge, performing all manner of experiments on living subjects—unauthorized, dangerous experiments, at that. Her extreme tunnel vision…",
     "slug": "agnes-tachyon",
@@ -102,8 +103,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Agnes_Tachyon"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Air Groove",
@@ -114,6 +114,7 @@
     "height": "165cm",
     "threeSizes": "B90・W57・H86",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部2年",
     "profile": "The vice president of Tracen Academy's student council, known to the other students as the \"Empress.\" The daughter of an accomplished racer, she constantly strives to live up to her mother's racing prowess and ability to guide others. To this end, she has joined her friend and confidant, Symboli…",
     "slug": "air-groove",
@@ -130,17 +131,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Air_Groove"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Air Messiah",
     "nameJp": "エアメサイア",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/airmessiah/icon.png?width=315",
-    "birthday": "2月4日",
+    "birthday": "Feb 4",
     "height": "162cm",
     "threeSizes": "B83・W56・H81",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "中等部2年",
     "slug": "air-messiah",
     "sources": [
@@ -152,8 +153,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Air_Messiah"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Air Shakur",
@@ -164,6 +164,7 @@
     "height": "168cm",
     "threeSizes": "B77・W56・H85",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部1年",
     "profile": "A rebel who only trusts the data she has collected. If she's winning a race, it's due entirely to her calculations and is never due to chance factors. No matter how many times she's calculated it, she comes up seven centimeters short of winning the Triple Crown, so she is currently searching for…",
     "slug": "air-shakur",
@@ -180,39 +181,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Air_Shakur"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Akitsu Teio",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Akitsu_Teio_Icon.png&width=280",
-    "slug": "akitsu-teio",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Akitsu_Teio"
-      }
-    ]
-  },
-  {
-    "nameEn": "All Haiyu",
-    "image": "https://umamusu.wiki/w/thumb.php?f=All_Haiyu_%28Icon%29.png&width=280",
-    "slug": "all-haiyu",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/All_Haiyu"
-      }
     ]
   },
   {
     "nameEn": "Almond Eye",
     "nameJp": "アーモンドアイ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/almondeye/icon.png?width=315",
-    "birthday": "3月10日",
+    "birthday": "Mar 10",
     "height": "163cm",
     "threeSizes": "B86・W57・H81",
     "dorm": "Miho",
+    "schoolClass": "E組",
     "year": "中等部2年",
     "slug": "almond-eye",
     "sources": [
@@ -223,46 +202,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Almond_Eye"
-      }
-    ],
-    "schoolClass": "E組"
-  },
-  {
-    "nameEn": "Alter the Soul",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Alter_the_Soul_%28icon%29.png&width=280",
-    "slug": "alter-the-soul",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Alter_the_Soul"
-      }
-    ]
-  },
-  {
-    "nameEn": "Amagi Happiness",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Amagi_Happiness_%28Icon%29.png&width=280",
-    "slug": "amagi-happiness",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Amagi_Happiness"
-      }
-    ]
-  },
-  {
-    "nameEn": "Aoi Kiryuin",
-    "image": "https://en-portal.g.kuroco-img.app/v=1750404741/files/user/character/kiryuinaoi/kiryuinaoi_list.png",
-    "voiceActor": "Miho Okasaki",
-    "profile": "The sole daughter of the Kiryuin family, a prestigious family of trainers. Using the Trainer's Handbook, a collection of Kiryuin techniques, she works hard every day to help her trainee Happy Meek win. Her dedication to everything she does has earned high expectations from those around her.",
-    "slug": "aoi-kiryuin",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Aoi_Kiryuin"
       }
     ]
   },
@@ -275,6 +214,7 @@
     "height": "152cm",
     "threeSizes": "B86・W55・H80",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部2年",
     "profile": "Mysterious and spacey, this racer's eccentricities know no bounds. She records voice memos in her free time, and she always makes sure to bring a Machan doll wherever she goes—just in case the cameras start rolling around this soon-to-be world-famous mascot. Still, could there be a deeper reason…",
     "slug": "aston-machan",
@@ -291,18 +231,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Aston_Machan"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Azuma",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Azuma_%28Icon%29.png&width=280",
-    "slug": "azuma",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Azuma"
-      }
     ]
   },
   {
@@ -314,6 +242,7 @@
     "height": "157cm",
     "threeSizes": "B77・W57・H81",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部2年",
     "profile": "A red-hot racer fueled by passion. She takes inspiration from her father's storied past, in which he was often locked in fierce competition with a rival. Her blood boils with a desire to one day have a rival to match. Inspired by a cool, bamboo sword–wielding disciplinary committee chair in a TV…",
     "slug": "bamboo-memory",
@@ -330,39 +259,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Bamboo_Memory"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Be True On Pulse",
-    "image": "https://umamusu.wiki/w/images/d/d8/Be_True_On_Pulse_%28Icon%29.png",
-    "slug": "be-true-on-pulse",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Be_True_On_Pulse"
-      }
-    ]
-  },
-  {
-    "nameEn": "Beauty Anshinzawa",
-    "image": "https://umamusu.wiki/w/images/4/43/Beauty_Anshinzawa_%28Icon%29.png",
-    "slug": "beauty-anshinzawa",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Beauty_Anshinzawa"
-      }
     ]
   },
   {
     "nameEn": "Believe",
     "nameJp": "ビリーヴ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/believe/icon.png?width=315",
-    "birthday": "4月26日",
+    "birthday": "Apr 26",
     "height": "156cm",
     "threeSizes": "B72・W54・H77",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部1年",
     "slug": "believe",
     "sources": [
@@ -373,29 +280,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Believe"
-      }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Belno Light",
-    "image": "https://umamusu.wiki/w/images/1/15/Berno_Light_%28Icon%29.png",
-    "slug": "belno-light",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Belno_Light"
-      }
-    ]
-  },
-  {
-    "nameEn": "Bethe Sugar",
-    "image": "https://umamusu.wiki/w/images/3/36/Bethe_Sugar_%28Icon%29.png",
-    "slug": "bethe-sugar",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Bethe_Sugar"
       }
     ]
   },
@@ -408,6 +292,7 @@
     "height": "144cm",
     "threeSizes": "B72・W54・H75",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部1年",
     "profile": "Biko Pegasus dreams of being just like Carrot Ranger from her favorite show! She was inspired by her amazing racing form after watching a certain episode, and now she even acts the part around the academy! She's going to be a while in that toy store...",
     "slug": "biko-pegasus",
@@ -424,24 +309,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Biko_Pegasus"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Bitter Glasse",
-    "image": "https://en-portal.g.kuroco-img.app/v=1779849319/files/user/character/bitterglasse/bitterglasse_list.png",
-    "voiceActor": "Aino Shimada",
-    "profile": "This Umamusume lives to compete. She boasts tremendous strength and a permanent excess of energy, but her fanatic love of training puts distance between herself and others. Though ill-suited to teamwork, she doesn't let that or anything else get in the way of becoming stronger. Her favorite pastime…",
-    "slug": "bitter-glasse",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Bitter_Glasse"
-      }
     ]
   },
   {
@@ -453,6 +320,7 @@
     "height": "171cm",
     "threeSizes": "B93・W61・H88",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部2年",
     "profile": "A theorist through and through, she breaks down any problem systematically. Theory-driven as she is, she values practical application, so her methods never end up as just talk. She has honed her ability to compete with the overwhelming talent of her sister, Narita Brian. She is good friends with…",
     "slug": "biwa-hayahide",
@@ -469,25 +337,13 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Biwa_Hayahide"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Black Ale",
-    "image": "https://umamusu.wiki/w/images/4/49/Blacky_Yell_%28Icon%29.png",
-    "slug": "black-ale",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Black_Ale"
-      }
     ]
   },
   {
     "nameEn": "Blast Onepiece",
     "nameJp": "ブラストワンピース",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/blastonepiece/icon.png?width=315",
-    "birthday": "4月2日",
+    "birthday": "Apr 2",
     "height": "174cm",
     "threeSizes": "B93・W63・H90",
     "dorm": "Miho",
@@ -505,46 +361,14 @@
     ]
   },
   {
-    "nameEn": "Bravo Day",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Bravo_Day_%28Icon%29.png&width=280",
-    "slug": "bravo-day",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Bravo_Day"
-      }
-    ]
-  },
-  {
-    "nameEn": "Bright Rock",
-    "image": "https://umamusu.wiki/w/images/c/c1/Bright_Rock_%28Icon%29.png",
-    "slug": "bright-rock",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Bright_Rock"
-      }
-    ]
-  },
-  {
-    "nameEn": "Broye",
-    "image": "https://umamusu.wiki/w/images/4/47/Broye%28Icon%29.png",
-    "slug": "broye",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Broye"
-      }
-    ]
-  },
-  {
     "nameEn": "Bubble Gum Fellow",
     "nameJp": "バブルガムフェロー",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/bubblegumfellow/icon.png?width=315",
-    "birthday": "4月11日",
+    "birthday": "Apr 11",
     "height": "166cm",
     "threeSizes": "B82・W58・H84",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "高等部2年",
     "slug": "bubble-gum-fellow",
     "sources": [
@@ -556,17 +380,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Bubble_Gum_Fellow"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Buena Vista",
     "nameJp": "ブエナビスタ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/buenavista/icon.png?width=315",
-    "birthday": "3月14日",
+    "birthday": "Mar 14",
     "height": "159cm",
     "threeSizes": "B81・W56・H81",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部2年",
     "slug": "buena-vista",
     "sources": [
@@ -578,34 +402,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Buena_Vista"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Byerley Turk",
-    "image": "https://en-portal.g.kuroco-img.app/v=1779951923/files/user/character/byerleyturk/byerleyturk_list.png",
-    "voiceActor": "Mitsuki Saiga",
-    "profile": "An AI programmed to be the embodiment of discipline. She believes that the way to carve one's path to the future is through strength, and possesses a strict and commanding personality which embodies that belief. In truth, her strictness comes from her desire as one of the Three Goddesses to help…",
-    "slug": "byerley-turk",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Byerley_Turk"
-      }
     ]
   },
   {
     "nameEn": "Calstone Light O",
     "nameJp": "カルストンライトオ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/calstonelighto/icon.png?width=315",
-    "birthday": "5月3日",
+    "birthday": "May 3",
     "height": "159cm",
     "threeSizes": "B80・W55・H80",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部1年",
     "slug": "calstone-light-o",
     "sources": [
@@ -617,50 +424,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Calstone_Light_O"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Carrie's Room",
-    "image": "https://umamusu.wiki/w/images/3/32/Carrie%27s_Room_%28Icon%29.png",
-    "slug": "carrie-s-room",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Carrie%27s_Room"
-      }
-    ]
-  },
-  {
-    "nameEn": "Casino Drive",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Casino_Drive_%28Icon%29.png&width=280",
-    "slug": "casino-drive",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Casino_Drive"
-      }
-    ]
-  },
-  {
-    "nameEn": "Celestial Pole",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Celestial_Pole_%28Main%29.png&width=280",
-    "slug": "celestial-pole",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Celestial_Pole"
-      }
     ]
   },
   {
     "nameEn": "Cesario",
     "nameJp": "シーザリオ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/cesario/icon.png?width=315",
-    "birthday": "3月31日",
+    "birthday": "Mar 31",
     "height": "167cm",
     "threeSizes": "B80・W53・H84",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "中等部2年",
     "slug": "cesario",
     "sources": [
@@ -672,17 +446,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Cesario"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Cheval Grand",
     "nameJp": "シュヴァルグラン",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/chevalgrand/icon.png?width=315",
-    "birthday": "3月14日",
+    "birthday": "Mar 14",
     "height": "160cm",
     "threeSizes": "B85・W56・H80",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "中等部1年",
     "slug": "cheval-grand",
     "sources": [
@@ -694,17 +468,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Cheval_Grand"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Chrono Genesis",
     "nameJp": "クロノジェネシス",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/chronogenesis/icon.png?width=315",
-    "birthday": "3月6日",
+    "birthday": "Mar 6",
     "height": "152cm",
     "threeSizes": "B77・W54・H76",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "中等部1年",
     "slug": "chrono-genesis",
     "sources": [
@@ -715,18 +489,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Chrono_Genesis"
-      }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Clarizza",
-    "image": "https://umamusu.wiki/w/images/5/57/Clarizza_%28Icon%29.png",
-    "slug": "clarizza",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Clarizza"
       }
     ]
   },
@@ -739,6 +501,7 @@
     "height": "165cm",
     "threeSizes": "B83・W55・H87",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部3年",
     "profile": "A bright and cheerful Umamusume known for her amazing luck. Her knowledge of feng shui is second to none, and she uses it to navigate not only her daily life, but also her approach to training and races. She insists on making those around her happy with the power of feng shui, and her advice for…",
     "slug": "copano-rickey",
@@ -755,19 +518,19 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Copano_Rickey"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
-    "nameEn": "Curren Bouquetdor",
+    "nameEn": "Curren Bouquetd'or",
     "nameJp": "カレンブーケドール",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/currenbouquetdor/icon.png?width=315",
-    "birthday": "4月23日",
+    "birthday": "Apr 23",
     "height": "153cm",
     "threeSizes": "B78・W53・H77",
     "dorm": "Miho",
+    "schoolClass": "D組",
     "year": "中等部1年",
-    "slug": "curren-bouquetdor",
+    "slug": "curren-bouquetd-or",
     "sources": [
       {
         "name": "tools",
@@ -777,8 +540,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Curren_Bouquetd%27or"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Curren Chan",
@@ -789,6 +551,7 @@
     "height": "155cm",
     "threeSizes": "B83・W55・H79",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部2年",
     "profile": "When you think of \"cute,\" you think of Curren Chan, and when you think of Curren Chan, you think of the selfie goddess boasting over 3 million followers on Umastagram. Realizing just how adorable she was from the moment she was born, she's used her natural charm to bend her parents and seniors…",
     "slug": "curren-chan",
@@ -805,8 +568,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Curren_Chan"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Daiichi Ruby",
@@ -817,6 +579,7 @@
     "height": "141cm",
     "threeSizes": "B77・W53・H76",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部1年",
     "profile": "A refined Umamusume born into the family of magnificence, known far and wide for their opulent lineage. In accordance with her family's image, she strives to maintain noble mannerisms and tends to utilize a certain diction that keeps most at bay.",
     "slug": "daiichi-ruby",
@@ -833,18 +596,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Daiichi_Ruby"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Daisangen",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Daisangen_%28Icon%29.png&width=280",
-    "slug": "daisangen",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Daisangen"
-      }
     ]
   },
   {
@@ -856,6 +607,7 @@
     "height": "156cm",
     "threeSizes": "B82・W53・H85",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "高等部2年",
     "profile": "\"I'm so loud?! Well, DUH, if you're gonna do something, you gotta make it FUN! And if you wanna call that cringe, I'll just crank it up even louder! ♪\" That's the mindset of this bright, chatty runner. Get ready for smilemaxxing and par-tays, 'cause she's in it to enjoy it. Helios is never one to…",
     "slug": "daitaku-helios",
@@ -872,8 +624,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Daitaku_Helios"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Daiwa Scarlet",
@@ -884,6 +635,7 @@
     "height": "163cm",
     "threeSizes": "B90・W56・H82",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部2年",
     "profile": "Unyielding, strong-willed, and cheeky, she wants to be number one at everything she does. She usually plays the role of the perfect, mild-mannered honor student, but the truth is that she hates losing more than anything else. If it'll help her be number one, she'll go through any training—no matter…",
     "slug": "daiwa-scarlet",
@@ -900,28 +652,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Daiwa_Scarlet"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Dance Limerick",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Dance_Limerick_%28Icon%29.jpg&width=280",
-    "slug": "dance-limerick",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Dance_Limerick"
-      }
     ]
   },
   {
     "nameEn": "Dantsu Flame",
     "nameJp": "ダンツフレーム",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/dantsuflame/icon.png?width=315",
-    "birthday": "4月19日",
+    "birthday": "Apr 19",
     "height": "163cm",
     "threeSizes": "B90・W60・H88",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部1年",
     "slug": "dantsu-flame",
     "sources": [
@@ -933,17 +674,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Dantsu_Flame"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Daring Heart",
     "nameJp": "デアリングハート",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/daringheart/icon.png?width=315",
-    "birthday": "3月9日",
+    "birthday": "Mar 9",
     "height": "165cm",
     "threeSizes": "B82・W52・H84",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "中等部2年",
     "slug": "daring-heart",
     "sources": [
@@ -955,17 +696,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Daring_Heart"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Daring Tact",
     "nameJp": "デアリングタクト",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/daringtact/icon.png?width=315",
-    "birthday": "4月15日",
+    "birthday": "Apr 15",
     "height": "158cm",
     "threeSizes": "B80・W55・H82",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部1年",
     "slug": "daring-tact",
     "sources": [
@@ -977,67 +718,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Daring_Tact"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Darley Arabian",
-    "image": "https://en-portal.g.kuroco-img.app/v=1779951889/files/user/character/darleyarabian/darleyarabian_list.png",
-    "voiceActor": "Naomi Shindo",
-    "profile": "An AI programmed to be the embodiment of courage. She believes every Umamusume has their own weapon to hone—their individuality—and wishes to help them through that process. Although she gives off the outward impression that she is free and childishly uninhibited, internally, she always keeps her…",
-    "slug": "darley-arabian",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Darley_Arabian"
-      }
-    ]
-  },
-  {
-    "nameEn": "Dear Charlotte",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Dear_Charlotte_%28Icon%29.jpg&width=280",
-    "slug": "dear-charlotte",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Dear_Charlotte"
-      }
-    ]
-  },
-  {
-    "nameEn": "Dicta Striker",
-    "image": "https://umamusu.wiki/w/images/b/be/Dicta_Striker_%28Icon%29.png",
-    "slug": "dicta-striker",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Dicta_Striker"
-      }
-    ]
-  },
-  {
-    "nameEn": "Divinity",
-    "image": "https://umamusu.wiki/w/images/6/6a/Divinity_%28Icon%29.png",
-    "slug": "divinity",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Divinity"
-      }
     ]
   },
   {
     "nameEn": "Dream Journey",
     "nameJp": "ドリームジャーニー",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/dreamjourney/icon.png?width=315",
-    "birthday": "2月24日",
+    "birthday": "Feb 24",
     "height": "144cm",
     "threeSizes": "B66・W48・H69",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "高等部3年",
     "slug": "dream-journey",
     "sources": [
@@ -1049,17 +740,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Dream_Journey"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Duramente",
     "nameJp": "ドゥラメンテ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/duramente/icon.png?width=315",
-    "birthday": "3月22日",
+    "birthday": "Mar 22",
     "height": "166cm",
     "threeSizes": "B89・W57・H85",
     "dorm": "Miho",
+    "schoolClass": "B組",
     "year": "中等部3年",
     "slug": "duramente",
     "sources": [
@@ -1071,17 +762,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Duramente"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Durandal",
     "nameJp": "デュランダル",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/durandal/icon.png?width=315",
-    "birthday": "5月25日",
+    "birthday": "May 25",
     "height": "162cm",
     "threeSizes": "B89・W56・H85",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部1年",
     "slug": "durandal",
     "sources": [
@@ -1093,47 +784,13 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Durandal"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Dynamu Heroine",
-    "image": "https://umamusu.wiki/w/images/f/f4/Dynamu_Heroine_%28Icon%29.png",
-    "slug": "dynamu-heroine",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Dynamu_Heroine"
-      }
-    ]
-  },
-  {
-    "nameEn": "Dynamu Painter",
-    "image": "https://umamusu.wiki/w/images/9/98/Dynamu_Painter_%28Icon%29.png",
-    "slug": "dynamu-painter",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Dynamu_Painter"
-      }
-    ]
-  },
-  {
-    "nameEn": "Eastern Riddle",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Eastern_Riddle_%28Icon%29.png&width=280",
-    "slug": "eastern-riddle",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Eastern_Riddle"
-      }
     ]
   },
   {
     "nameEn": "Efforia",
     "nameJp": "エフフォーリア",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/efforia/icon.png?width=315",
-    "birthday": "3月10日",
+    "birthday": "Mar 10",
     "height": "164cm",
     "threeSizes": "B85・W57・H86",
     "slug": "efforia",
@@ -1157,6 +814,7 @@
     "height": "160cm",
     "threeSizes": "B88・W58・H86",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部2年",
     "profile": "A diligent and methodical exchange student from Germany. Everything she does is planned and scheduled down to the second. She likes to bake sweets as a hobby, and her precise nature may have arisen due to the unforgiving nature of measuring errors in baking. However, this same meticulousness makes…",
     "slug": "eishin-flash",
@@ -1173,8 +831,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Eishin_Flash"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "El Condor Pasa",
@@ -1185,6 +842,7 @@
     "height": "163cm",
     "threeSizes": "B89・W58・H86",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "中等部3年",
     "profile": "A masked luchadora, she's always hyped up and ready to wrestle. She has ultimate confidence that she's the world's strongest Umamusume, and loves to proclaim that fact to anyone who'll lend her an ear. Her mask is a present from her pro wrestler father and she insists on keeping it on at all…",
     "slug": "el-condor-pasa",
@@ -1201,28 +859,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/El_Condor_Pasa"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Ellerslie Pride",
-    "image": "https://umamusu.wiki/w/images/e/e5/Ellerslie_Pride_%28Icon%29.png",
-    "slug": "ellerslie-pride",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Ellerslie_Pride"
-      }
     ]
   },
   {
     "nameEn": "Epiphaneia",
     "nameJp": "エピファネイア",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/epiphaneia/icon.png?width=315",
-    "birthday": "2月11日",
+    "birthday": "Feb 11",
     "height": "159cm",
     "threeSizes": "B81・W56・H83",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "高等部1年",
     "slug": "epiphaneia",
     "sources": [
@@ -1234,17 +881,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Epiphaneia"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Espoir City",
     "nameJp": "エスポワールシチー",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/espoircity/icon.png?width=315",
-    "birthday": "4月22日",
+    "birthday": "Apr 22",
     "height": "153cm",
     "threeSizes": "B79・W55・H79",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部2年",
     "slug": "espoir-city",
     "sources": [
@@ -1256,56 +903,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Espoir_City"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Etsuko Otonashi",
-    "image": "https://en-portal.g.kuroco-img.app/v=1750404335/files/user/character/otonashietsuko/otonashietsuko_list.png",
-    "voiceActor": "Emiri Suyama",
-    "profile": "A reporter for the monthly \"Twinkle\" magazine. She pours her heart and soul into her reporting for the betterment of the racing world. She has just about as much knowledge as trainers do. When she gets too enthusiastic in her reports, she sometimes exaggerates things, but... it just goes to show…",
-    "slug": "etsuko-otonashi",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Etsuko_Otonashi"
-      }
-    ]
-  },
-  {
-    "nameEn": "Eve Binti",
-    "image": "https://umamusu.wiki/w/images/4/41/Eve_Binti_%28Icon%29.png",
-    "slug": "eve-binti",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Eve_Binti"
-      }
-    ]
-  },
-  {
-    "nameEn": "Face No More",
-    "image": "https://umamusu.wiki/w/images/e/ed/Face_No_More_%28Icon%29.png",
-    "slug": "face-no-more",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Face_No_More"
-      }
     ]
   },
   {
     "nameEn": "Fenomeno",
     "nameJp": "フェノーメノ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/fenomeno/icon.png?width=315",
-    "birthday": "4月20日",
+    "birthday": "Apr 20",
     "height": "171cm",
     "threeSizes": "B81・W59・H82",
     "dorm": "Miho",
+    "schoolClass": "B組",
     "year": "高等部2年",
     "slug": "fenomeno",
     "sources": [
@@ -1316,18 +924,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Fenomeno"
-      }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Final Third",
-    "image": "https://umamusu.wiki/w/images/f/f5/Final_Third_%28Icon%29.png",
-    "slug": "final-third",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Final_Third"
       }
     ]
   },
@@ -1340,6 +936,7 @@
     "height": "158cm",
     "threeSizes": "B79・W56・H83",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部1年",
     "profile": "An exchange student from Ireland who is said to come from a well-to-do family that traces its lineage back to the royalty of another country. Perhaps due to a sheltered childhood, she's very curious about everything, which can lead to some sticky situations. She hopes to make a lot of memories…",
     "slug": "fine-motion",
@@ -1356,25 +953,13 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Fine_Motion"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Folkqueen",
-    "image": "https://umamusu.wiki/w/images/e/e0/Folkqueen_%28Icon%29.png",
-    "slug": "folkqueen",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Folkqueen"
-      }
     ]
   },
   {
     "nameEn": "Forever Young",
     "nameJp": "フォーエバーヤング",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/foreveryoung/icon.png?width=315",
-    "birthday": "2月24日",
+    "birthday": "Feb 24",
     "height": "167cm",
     "threeSizes": "B90・W60・H89",
     "slug": "forever-young",
@@ -1398,6 +983,8 @@
     "height": "168cm",
     "threeSizes": "B84・W58・H82",
     "dorm": "Ritto",
+    "schoolClass": "B組",
+    "year": "高等部2年",
     "profile": "A dashing performer who never hesitates to take another runner gently by the hand. You won't catch her flirting, however. Instead, she helps her dear ponies in her capacity as leader of Ritto Dormitory. As a runner, she hopes to captivate audiences just like her mother, a stage actress. Her…",
     "slug": "fuji-kiseki",
     "sources": [
@@ -1413,40 +1000,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Fuji_Kiseki"
       }
-    ],
-    "schoolClass": "B組",
-    "year": "高等部2年"
-  },
-  {
-    "nameEn": "Fujimasa March",
-    "image": "https://umamusu.wiki/w/images/6/6b/Fujimasa_March_%28Icon%29.png",
-    "slug": "fujimasa-march",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Fujimasa_March"
-      }
-    ]
-  },
-  {
-    "nameEn": "Fumino Nase",
-    "image": "https://umamusu.wiki/w/images/a/ac/Fumino_Nase_%28Icon%29.png",
-    "slug": "fumino-nase",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Fumino_Nase"
-      }
     ]
   },
   {
     "nameEn": "Furioso",
     "nameJp": "フリオーソ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/furioso/icon.png?width=315",
-    "birthday": "5月1日",
+    "birthday": "May 1",
     "height": "161cm",
     "threeSizes": "B81・W53・H78",
     "dorm": "一人暮らし",
+    "schoolClass": "D組",
     "year": "高等部2年",
     "slug": "furioso",
     "sources": [
@@ -1458,17 +1022,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Furioso"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Fusaichi Pandora",
     "nameJp": "フサイチパンドラ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/fusaichipandora/icon.png?width=315",
-    "birthday": "2月27日",
+    "birthday": "Feb 27",
     "height": "165cm",
     "threeSizes": "B92・W61・H86",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部2年",
     "slug": "fusaichi-pandora",
     "sources": [
@@ -1480,39 +1044,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Fusaichi_Pandora"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Fuyuno Nakasumi",
-    "image": "https://umamusu.wiki/w/images/8/82/Fuyuno_Nakasumi_%28Icon%29.png",
-    "slug": "fuyuno-nakasumi",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Fuyuno_Nakasumi"
-      }
-    ]
-  },
-  {
-    "nameEn": "Genjitsu Steal",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Genjitsu_Steal_%28Icon%29.png&width=280",
-    "slug": "genjitsu-steal",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Genjitsu_Steal"
-      }
     ]
   },
   {
     "nameEn": "Gentildonna",
     "nameJp": "ジェンティルドンナ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/gentildonna/icon.png?width=315",
-    "birthday": "2月20日",
+    "birthday": "Feb 20",
     "height": "167cm",
     "threeSizes": "B95・W63・H87",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部2年",
     "slug": "gentildonna",
     "sources": [
@@ -1523,57 +1065,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Gentildonna"
-      }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Genuine",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Genuine_%28Icon%29.png&width=280",
-    "slug": "genuine",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Genuine"
-      }
-    ]
-  },
-  {
-    "nameEn": "Ginjirou Musaka",
-    "image": "https://umamusu.wiki/w/images/a/a3/Ginjirou_Musaka_%28Icon%29.png",
-    "slug": "ginjirou-musaka",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Ginjirou_Musaka"
-      }
-    ]
-  },
-  {
-    "nameEn": "God Hannibal",
-    "image": "https://umamusu.wiki/w/images/3/3a/God_Hannibal_%28Icon%29.png",
-    "slug": "god-hannibal",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/God_Hannibal"
-      }
-    ]
-  },
-  {
-    "nameEn": "Godolphin Barb",
-    "image": "https://en-portal.g.kuroco-img.app/v=1779951909/files/user/character/godolphinbarb/godolphinbarb_list.png",
-    "voiceActor": "Satomi Sato",
-    "profile": "An AI programmed to be the embodiment of love. She treasures all creation with understanding and sympathy, watching over it with the kindness one might expect from one of the Three Goddesses. Despite this, she doesn't just spoil others—out of affection, she also tests racers to their limits at…",
-    "slug": "godolphin-barb",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Godolphin_Barb"
       }
     ]
   },
@@ -1586,6 +1077,7 @@
     "height": "158cm",
     "threeSizes": "B85・W58・H82",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部1年",
     "profile": "A beauty the likes of which will only appear once every one hundred years. She's been a model for as long as she can remember, and has always acted the part. She realized one day, however, that running is her true heart's desire. Since then, she has raced ever forward so that she may be recognized…",
     "slug": "gold-city",
@@ -1602,8 +1094,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Gold_City"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Gold Ship",
@@ -1614,6 +1105,7 @@
     "height": "170cm",
     "threeSizes": "B88・W55・H88",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部2年",
     "profile": "An unpredictable firebrand born with an extra helping of free spirit. She's prone to some dramatic swings in mood and motivation—one moment she could be setting up an elaborate punchline, and in the next you would be hard-pressed to get her to move. She seems to get along with anyone and everyone…",
     "slug": "gold-ship",
@@ -1630,28 +1122,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Gold_Ship"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Gorou Akeishi",
-    "image": "https://umamusu.wiki/w/images/a/a3/Gorou_Akeishi_%28Icon%29.png",
-    "slug": "gorou-akeishi",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Gorou_Akeishi"
-      }
     ]
   },
   {
     "nameEn": "Gran Alegria",
     "nameJp": "グランアレグリア",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/granalegria/icon.png?width=315",
-    "birthday": "1月24日",
+    "birthday": "Jan 24",
     "height": "160cm",
     "threeSizes": "B84・W55・H85",
     "dorm": "Miho",
+    "schoolClass": "D組",
     "year": "中等部1年",
     "slug": "gran-alegria",
     "sources": [
@@ -1663,8 +1144,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Gran_Alegria"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Grass Wonder",
@@ -1675,6 +1155,7 @@
     "height": "152cm",
     "threeSizes": "B77・W53・H84",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "中等部3年",
     "profile": "Though born in America, her parents' love of Japanese culture influenced her to also love all things to do with the country—to the point of being called the spitting image of the ideal Japanese beauty. She speaks in a friendly manner and is easy to get along with, but her will is firm. Her…",
     "slug": "grass-wonder",
@@ -1691,57 +1172,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Grass_Wonder"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Haiseiko",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Haiseiko_%28Icon%29.png&width=280",
-    "slug": "haiseiko",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Haiseiko"
-      }
-    ]
-  },
-  {
-    "nameEn": "Hana Toujou",
-    "image": "https://umamusu.wiki/w/images/4/4d/Hana_Toujou_%28Icon%29.png",
-    "slug": "hana-toujou",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Hana_Toujou"
-      }
-    ]
-  },
-  {
-    "nameEn": "Happy Meek",
-    "image": "https://en-portal.g.kuroco-img.app/v=1744275438/files/user/character/happymeek/happymik_list.png",
-    "voiceActor": "Miyu Yoshizaki",
-    "profile": "Scatterbrained and absent-minded, she doesn't talk much and spaces out time and time again. It's hard to tell what she's thinking most of the time—probably because she isn't thinking of anything at all. Under the guidance of her trainer, Aoi Kiryuin, she strives to make a name for herself in the…",
-    "slug": "happy-meek",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Happy_Meek"
-      }
-    ]
-  },
-  {
-    "nameEn": "Hard Control",
-    "image": "https://umamusu.wiki/w/images/c/cd/Hard_Control_Icon.png",
-    "slug": "hard-control",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Hard_Control"
-      }
     ]
   },
   {
@@ -1753,6 +1183,7 @@
     "height": "140cm",
     "threeSizes": "B74・W51・H73",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "中等部3年",
     "profile": "She's on a losing streak... but she never gives up! While she may not be the most skilled, she experienced the excitement of racing back in Kochi and wanted more. While she completely flunked Tracen's entrance exam, her admissions officer was nonetheless impressed when they spoke by her boundless…",
     "slug": "haru-urara",
@@ -1769,18 +1200,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Haru_Urara"
       }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Hidehito Nase",
-    "image": "https://umamusu.wiki/w/images/2/26/Hidehito_Nase_%28Icon%29.png",
-    "slug": "hidehito-nase",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Hidehito_Nase"
-      }
     ]
   },
   {
@@ -1792,6 +1211,7 @@
     "height": "180cm",
     "threeSizes": "B99・W64・H88",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部3年",
     "profile": "A magnanimous chef who loves to feed others just as much as she loves to eat. She is a gentle soul who wishes to see the smiling faces of those around her. She was born abroad, and has come to be somewhat of a sumo fanatic, but ultimately decided upon a life on the track over one in the ring. It…",
     "slug": "hishi-akebono",
@@ -1808,8 +1228,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Hishi_Akebono"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Hishi Amazon",
@@ -1820,6 +1239,8 @@
     "height": "160cm",
     "threeSizes": "B92・W59・H89",
     "dorm": "Miho",
+    "schoolClass": "B組",
+    "year": "高等部2年",
     "profile": "A hot-blooded racer who loves nothing more than a one-on-one fight. Though seen by most as a fierce competitor, she has the good grace to congratulate her opponents should they win. She is the rather hot-tempered leader of Miho Dormitory, and is proficient at cooking, cleaning, and laundry…",
     "slug": "hishi-amazon",
     "sources": [
@@ -1835,18 +1256,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Hishi_Amazon"
       }
-    ],
-    "schoolClass": "B組",
-    "year": "高等部2年"
+    ]
   },
   {
     "nameEn": "Hishi Miracle",
     "nameJp": "ヒシミラクル",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/hishimiracle/icon.png?width=315",
-    "birthday": "3月31日",
+    "birthday": "Mar 31",
     "height": "156cm",
     "threeSizes": "B85・W62・H88",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部2年",
     "slug": "hishi-miracle",
     "sources": [
@@ -1857,18 +1277,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Hishi_Miracle"
-      }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Hiyori Kawamura",
-    "image": "https://umamusu.wiki/w/images/9/97/Hiyori_Kawamura_%28Icon%29.png",
-    "slug": "hiyori-kawamura",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Hiyori_Kawamura"
       }
     ]
   },
@@ -1881,6 +1289,7 @@
     "height": "162cm",
     "threeSizes": "B86・W56・H85",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部3年",
     "profile": "A local idol hailing from Tomakomai whose love of her hometown earned her an official appointment as a tourism ambassador. She hopes to attract attention to Tomakomai through her races and concerts, so she devotes her days to finding ways to improve her skills and appeal. However, that same zeal is…",
     "slug": "hokko-tarumae",
@@ -1897,8 +1306,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Hokko_Tarumae"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Ikuno Dictus",
@@ -1909,6 +1317,7 @@
     "height": "163cm",
     "threeSizes": "B75・W53・H82",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "中等部3年",
     "profile": "A straight-laced Umamusume with the organizational prowess of a secretary. She expertly manages her condition with cool, collected assessments, but is surprisingly personable despite her strictness. She's fiercely determined to keep herself running for as long as possible—inspired by a time in the…",
     "slug": "ikuno-dictus",
@@ -1925,8 +1334,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Ikuno_Dictus"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Inari One",
@@ -1937,6 +1345,7 @@
     "height": "139cm",
     "threeSizes": "B85・W51・H74",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "高等部3年",
     "profile": "An Umamusume with Edo pizzazz who grew up in an old-school Tokyo neighborhood, where the locals gave her toys, candy, and scoldings in equal measure. Despite being a bit of a troublemaker, she hates underhanded tricks beyond harmless fun. She may be small, but she runs in all the big races with…",
     "slug": "inari-one",
@@ -1953,8 +1362,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Inari_One"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Ines Fujin",
@@ -1965,6 +1373,7 @@
     "height": "167cm",
     "threeSizes": "B88・W58・H84",
     "dorm": "Miho",
+    "schoolClass": "C組",
     "year": "高等部2年",
     "profile": "An Umamusume with a friendly personality befitting an eldest daughter. She's known for her quick start and strong sense of responsibility. Despite working multiple part-time jobs to help support her two younger twin sisters, you will never find her complaining about it. Her mother granted her…",
     "slug": "ines-fujin",
@@ -1981,62 +1390,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Ines_Fujin"
       }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Iris Cider",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Iris_Cider_%28Icon%29.jpg&width=280",
-    "slug": "iris-cider",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Iris_Cider"
-      }
-    ]
-  },
-  {
-    "nameEn": "Ishigami Isao",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Ishigami_Isao_%28Icon%29.jpg&width=280",
-    "slug": "ishigami-isao",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Ishigami_Isao"
-      }
-    ]
-  },
-  {
-    "nameEn": "Jo Kitahara",
-    "image": "https://umamusu.wiki/w/images/6/6a/Jo_Kitahara_%28Icon%29.png",
-    "slug": "jo-kitahara",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Jo_Kitahara"
-      }
-    ]
-  },
-  {
-    "nameEn": "Joy Maker",
-    "image": "https://umamusu.wiki/w/images/5/5c/Joy_Maker_%28Icon%29.png",
-    "slug": "joy-maker",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Joy_Maker"
-      }
-    ]
-  },
-  {
-    "nameEn": "Julius Lucor",
-    "image": "https://umamusu.wiki/w/images/5/56/Julius_Lucor_Icon.png",
-    "slug": "julius-lucor",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Julius_Lucor"
-      }
     ]
   },
   {
@@ -2048,6 +1401,7 @@
     "height": "158cm",
     "threeSizes": "B77・W56・H80",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部1年",
     "profile": "A rough and tumble runner who aims to one day be the greatest ever. Before becoming smitten with Fuji Kiseki's running and entering the world of official racing, she acted as a leader to her rowdy crew of friends in the freestyle racing scene. Those same friends can still be heard loudly cheering…",
     "slug": "jungle-pocket",
@@ -2064,18 +1418,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Jungle_Pocket"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Junko Hosoe",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Junko_Hosoe_%28Icon%29.png&width=280",
-    "slug": "junko-hosoe",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Junko_Hosoe"
-      }
     ]
   },
   {
@@ -2087,6 +1429,7 @@
     "height": "156cm",
     "threeSizes": "B79・W51・H77",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "高等部2年",
     "profile": "Kind and gentle of heart, this Umamusume possesses a personality most calm. She has miraculously come back from the brink of death twice in her life, and feels indebted to those who helped her fight on. For that reason, she now runs to repay their kindness, and she's willing to put everything on…",
     "slug": "k-s-miracle",
@@ -2103,8 +1446,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/K.S.Miracle"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Katsuragi Ace",
@@ -2115,6 +1457,7 @@
     "height": "165cm",
     "threeSizes": "B81・W54・H77",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部3年",
     "profile": "A bright, forthright Umamusume who charged in straight from the countryside. Ace can't stand the preconceived notions people use to wall each other off, and swears she'll be the one to break the barriers down. She greatly admires Mr. C.B., while also recognizing her as a powerful rival she must…",
     "slug": "katsuragi-ace",
@@ -2131,8 +1474,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Katsuragi_Ace"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Kawakami Princess",
@@ -2143,6 +1485,7 @@
     "height": "154cm",
     "threeSizes": "B91・W57・H87",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部3年",
     "profile": "A scrappy girl who aspires to ascend from the confines of ordinary life into royalty. She was always a bundle of energy growing up, but after watching a certain anime in which a princess fights hand-in-hand with a prince, she's been able to channel her zeal toward her future dreams—the least of…",
     "slug": "kawakami-princess",
@@ -2159,8 +1502,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Kawakami_Princess"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "King Halo",
@@ -2171,6 +1513,7 @@
     "height": "159cm",
     "threeSizes": "B85・W60・H85",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部3年",
     "profile": "An Umamusume with an unbreakable spirit, King Halo is ready to overcome any challenge in order to be recognized by all as a first-class lady. Despite their strained relationship, she hopes to one day be recognized by her mother—a first-rate Umamusume and designer—and prove herself as a daughter…",
     "slug": "king-halo",
@@ -2187,17 +1530,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/King_Halo"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Kiseki",
     "nameJp": "キセキ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/kiseki/icon.png?width=315",
-    "birthday": "5月13日",
+    "birthday": "May 13",
     "height": "166cm",
     "threeSizes": "B86・W56・H84",
     "dorm": "Ritto",
+    "schoolClass": "E組",
     "year": "中等部2年",
     "slug": "kiseki",
     "sources": [
@@ -2209,8 +1552,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Kiseki"
       }
-    ],
-    "schoolClass": "E組"
+    ]
   },
   {
     "nameEn": "Kitasan Black",
@@ -2221,6 +1563,7 @@
     "height": "162cm",
     "threeSizes": "B85・W56・H88",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "中等部1年",
     "profile": "Ever bright and cheerful, she loves festivals more than anyone else. Her innate altruism makes her unable to ignore a person in need, and she's always ready to lend an ear. Her bottomless kindness has earned her the admiration of those around her, but when she gets too excited, her words take on a…",
     "slug": "kitasan-black",
@@ -2237,92 +1580,13 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Kitasan_Black"
       }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Kiyoko Hoshina",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Kiyoko_Hoshina_%28Icon%29.png&width=280",
-    "slug": "kiyoko-hoshina",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Kiyoko_Hoshina"
-      }
-    ]
-  },
-  {
-    "nameEn": "Kouichi Shibasaki",
-    "image": "https://umamusu.wiki/w/images/8/8f/Kouichi_Shibasaki_%28Icon%29.png",
-    "slug": "kouichi-shibasaki",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Kouichi_Shibasaki"
-      }
-    ]
-  },
-  {
-    "nameEn": "Kraft Univer",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Kraft_Univer_%28Icon%29.png&width=280",
-    "slug": "kraft-univer",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Kraft_Univer"
-      }
-    ]
-  },
-  {
-    "nameEn": "Kuronuma",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Kuronuma_icon.jpg&width=280",
-    "slug": "kuronuma",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Kuronuma"
-      }
-    ]
-  },
-  {
-    "nameEn": "Light Hello",
-    "image": "https://en-portal.g.kuroco-img.app/v=1768440217/files/user/character/lighthello/lighthello_list.png",
-    "voiceActor": "Kana Ueda",
-    "profile": "The producer behind the \"Grand Concert Reboot Project.\" Her passion for the prestigious event is unparalleled, making her the perfect candidate for managing its revitalization. Rumor has it she was once a Tracen Academy student herself, and may even have some racing experience of her own...",
-    "slug": "light-hello",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Light_Hello"
-      }
-    ]
-  },
-  {
-    "nameEn": "Little Cocon",
-    "image": "https://en-portal.g.kuroco-img.app/v=1779849329/files/user/character/littlecocon/littlecocon_list.png",
-    "voiceActor": "Saho Shirasu",
-    "profile": "A stoic Umamusume with a sharp tongue and a standoffish attitude. She detests having to change anything about herself, and is, thus, reluctant to join group activities. Combined with her harsh language, that may make her seem cynical, but in fact, she has a compassionate side as well. More than…",
-    "slug": "little-cocon",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Little_Cocon"
-      }
     ]
   },
   {
     "nameEn": "Logotype",
     "nameJp": "ロゴタイプ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/logotype/icon.png?width=315",
-    "birthday": "3月10日",
+    "birthday": "Mar 10",
     "height": "160cm",
     "threeSizes": "B83・W56・H84",
     "slug": "logotype",
@@ -2338,35 +1602,14 @@
     ]
   },
   {
-    "nameEn": "Long Live Free",
-    "image": "https://umamusu.wiki/w/images/7/7a/Long_Live_Free_%28Icon%29.png",
-    "slug": "long-live-free",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Long_Live_Free"
-      }
-    ]
-  },
-  {
-    "nameEn": "Lord Royal",
-    "image": "https://umamusu.wiki/w/images/f/fb/Road_Royal_%28Icon%29.png",
-    "slug": "lord-royal",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Lord_Royal"
-      }
-    ]
-  },
-  {
     "nameEn": "Loves Only You",
     "nameJp": "ラヴズオンリーユー",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/lovesonlyyou/icon.png?width=315",
-    "birthday": "3月26日",
+    "birthday": "Mar 26",
     "height": "158cm",
     "threeSizes": "B88・W58・H88",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "中等部1年",
     "slug": "loves-only-you",
     "sources": [
@@ -2378,17 +1621,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Loves_Only_You"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Lucky Lilac",
     "nameJp": "ラッキーライラック",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/luckylilac/icon.png?width=315",
-    "birthday": "4月3日",
+    "birthday": "Apr 3",
     "height": "162cm",
     "threeSizes": "B88・W57・H85",
     "dorm": "Ritto",
+    "schoolClass": "E組",
     "year": "中等部2年",
     "slug": "lucky-lilac",
     "sources": [
@@ -2399,29 +1642,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Lucky_Lilac"
-      }
-    ],
-    "schoolClass": "E組"
-  },
-  {
-    "nameEn": "Luna Swallow",
-    "image": "https://umamusu.wiki/w/images/5/55/Luna_Swallow_%28Icon%29.png",
-    "slug": "luna-swallow",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Luna_Swallow"
-      }
-    ]
-  },
-  {
-    "nameEn": "Mai",
-    "image": "https://umamusu.wiki/w/images/7/76/Mai_%28Icon%29.png",
-    "slug": "mai",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Mai"
       }
     ]
   },
@@ -2434,6 +1654,7 @@
     "height": "155cm",
     "threeSizes": "B73・W54・H78",
     "dorm": "Miho",
+    "schoolClass": "B組",
     "year": "高等部1年",
     "profile": "A mysterious girl who blends in with the shadows... and speaks with them. She can often be found sticking close to the walls, tracing odd patterns with her fingertips. According to her, however, she's always with her \"friend.\" She enjoys sipping a nice cup of coffee, as gulping it down too quickly…",
     "slug": "manhattan-cafe",
@@ -2450,14 +1671,13 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Manhattan_Cafe"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Marche Lorraine",
     "nameJp": "マルシュロレーヌ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/marchelorraine/icon.png?width=315",
-    "birthday": "2月4日",
+    "birthday": "Feb 4",
     "height": "157cm",
     "threeSizes": "B90・W59・H89",
     "dorm": "Ritto",
@@ -2483,6 +1703,7 @@
     "height": "164cm",
     "threeSizes": "B92・W58・H88",
     "dorm": "一人暮らし",
+    "schoolClass": "B組",
     "year": "高等部3年",
     "profile": "A dashing Umamusume with a sisterly demeanor and a retro way of speaking. She is a speed demon who adores the pure joy of the wind in her face. On the road, her hot rod is the one burning rubber, but in a race, it's her own two feet tearing up the track. Despite her tremendous power, she isn't…",
     "slug": "maruzensky",
@@ -2499,8 +1720,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Maruzensky"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Marvelous Sunday",
@@ -2511,6 +1731,7 @@
     "height": "145cm",
     "threeSizes": "B87・W52・H77",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "中等部2年",
     "profile": "Marvelous Sunday has always been gifted with an exuberant excess of energy, but didn't always have a purpose to channel that energy toward when she was a young child. Everything changed however, when she learned the word \"marvelous\" from her grandmother. From that day on, her eyes have seen the…",
     "slug": "marvelous-sunday",
@@ -2527,29 +1748,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Marvelous_Sunday"
       }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Masami Komiyama",
-    "image": "https://umamusu.wiki/w/images/f/f8/Masami_Komiyama_%28Icon%29.png",
-    "slug": "masami-komiyama",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Masami_Komiyama"
-      }
-    ]
-  },
-  {
-    "nameEn": "Massive Viking",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Massive_Viking_%28Icon%29.png&width=280",
-    "slug": "massive-viking",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Massive_Viking"
-      }
     ]
   },
   {
@@ -2561,6 +1759,7 @@
     "height": "158cm",
     "threeSizes": "B84・W59・H83",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部1年",
     "profile": "A fortune-telling fanatic and lover of the supernatural, she's content to leave the outcomes of races and many other things up to luck. If she's not divining for her own sake, then she's divining for someone else's. She places an immense faith in a revelation from a certain god stating that as long…",
     "slug": "matikanefukukitaru",
@@ -2577,8 +1776,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Matikanefukukitaru"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Matikanetannhauser",
@@ -2589,6 +1787,7 @@
     "height": "155cm",
     "threeSizes": "B80・W55・H80",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "中等部3年",
     "profile": "Straightforward and positive-thinking, this model student always gives 110 percent! But despite her efforts, her inner ditz often has her fumbling in crucial moments. The ups and downs balance out into results that are—according to her—completely average. She sometimes wishes she could be more like…",
     "slug": "matikanetannhauser",
@@ -2605,18 +1804,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Matikanetannhauser"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Matsukaze Ryu O",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Matsukaze_Ryu_O_%28Icon%29.jpg&width=280",
-    "slug": "matsukaze-ryu-o",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Matsukaze_Ryu_O"
-      }
     ]
   },
   {
@@ -2628,6 +1815,7 @@
     "height": "143cm",
     "threeSizes": "B75・W51・H73",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部1年",
     "profile": "A rambunctious young genius of an Umamusume who seeks affection from everyone she meets. Having a pilot for a father, Mayano Top Gun often mixes aviation lingo into her speech. Her tendency to obsess over whatever new and exciting thing is in front of her betrays how far she is from becoming the…",
     "slug": "mayano-top-gun",
@@ -2644,29 +1832,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Mayano_Top_Gun"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Mei Satake",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Mei_Satake_%28Icon%29.png&width=280",
-    "slug": "mei-satake",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Mei_Satake"
-      }
-    ]
-  },
-  {
-    "nameEn": "Meikun Tsukasa",
-    "image": "https://umamusu.wiki/w/images/0/0e/Meikun_Tsukasa_%28Icon%29.png",
-    "slug": "meikun-tsukasa",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Meikun_Tsukasa"
-      }
     ]
   },
   {
@@ -2678,6 +1843,7 @@
     "height": "164cm",
     "threeSizes": "B99・W61・H89",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "中等部3年",
     "profile": "Her self-esteem droops as low as her ears. Things never seem to go quite right for this clumsy girl. Even so, she's determined to change herself for the better and doesn't want to ever give up, all for the chance at securing a brighter future. She admires T.M. Opera O's grandiose self-confidence.",
     "slug": "meisho-doto",
@@ -2694,8 +1860,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Meisho_Doto"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Mejiro Ardan",
@@ -2706,6 +1871,7 @@
     "height": "162cm",
     "threeSizes": "B87・W56・H85",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "高等部3年",
     "profile": "A sheltered young lady—ephemeral, gentle, and thoughtful. Despite her fragile, \"glass\" legs putting her at a disadvantage when running, she refuses to let cynicism keep her down. As a child, her frail body kept her from most recreation and social activities, so she finds community life at the…",
     "slug": "mejiro-ardan",
@@ -2722,8 +1888,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Mejiro_Ardan"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Mejiro Bright",
@@ -2734,6 +1899,7 @@
     "height": "157cm",
     "threeSizes": "B84・W59・H81",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部1年",
     "profile": "A laid-back and easygoing lady of the Mejiro family. Her clumsy side means she does not shoulder the same level of expectation as other members of the estate, but some believe that within the right set of circumstances, she could prove to be one of the family's most influential figures.",
     "slug": "mejiro-bright",
@@ -2750,8 +1916,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Mejiro_Bright"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Mejiro Dober",
@@ -2762,6 +1927,7 @@
     "height": "157cm",
     "threeSizes": "B83・W57・H81",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "高等部1年",
     "profile": "While cool and reticent, she remains tense in many social situations, especially if men are present. Though she was raised in the prestigious Mejiro household, where visitors are never rare, she has nonetheless led a very sheltered life. Perhaps because of this, she can come off cold to strangers…",
     "slug": "mejiro-dober",
@@ -2778,8 +1944,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Mejiro_Dober"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Mejiro McQueen",
@@ -2790,6 +1955,7 @@
     "height": "159cm",
     "threeSizes": "B71・W54・H76",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部2年",
     "profile": "Born into a family of racing legends, Mejiro McQueen is a long-distance runner who is the envy of her peers. She has class and decorum befitting her prestige, and is determined to take first at the Tenno Sho like many Mejiro racers before her. On her days off, she enjoys having afternoon tea with…",
     "slug": "mejiro-mcqueen",
@@ -2806,8 +1972,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Mejiro_McQueen"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Mejiro Palmer",
@@ -2818,6 +1983,7 @@
     "height": "160cm",
     "threeSizes": "B84・W57・H86",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "高等部2年",
     "profile": "A young lady from the renowned Mejiro family, though you might not guess it from her casual, friendly attitude. She's quite a socialite and notices even little changes in the people around her, but having such talented relatives caused her to develop a bit of an inferiority complex. Eventually, she…",
     "slug": "mejiro-palmer",
@@ -2834,8 +2000,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Mejiro_Palmer"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Mejiro Ramonu",
@@ -2846,6 +2011,7 @@
     "height": "165cm",
     "threeSizes": "B87・W57・H90",
     "dorm": "Miho",
+    "schoolClass": "B組",
     "year": "高等部3年",
     "profile": "Such is her skill and grace, Ramonu outshines even those of her own prestigious family. Terrifying is her beauty, tantalizing is her charm, and countless are the fans wrapped around her devilish fingers. However, Ramonu's love is for the track alone. She devotes her heart to races so fully, none…",
     "slug": "mejiro-ramonu",
@@ -2862,8 +2028,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Mejiro_Ramonu"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Mejiro Ryan",
@@ -2874,6 +2039,7 @@
     "height": "163cm",
     "threeSizes": "B87・W57・H86",
     "dorm": "Miho",
+    "schoolClass": "C組",
     "year": "高等部2年",
     "profile": "A sporty girl who loves a good workout. Although born into the prestigious Mejiro family, her animated personality somewhat betrays that fact. She has something of an inferiority complex surrounding her childhood friend, Mejiro McQueen, and wishes to be as fast and pretty as her. Though physically…",
     "slug": "mejiro-ryan",
@@ -2890,40 +2056,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Mejiro_Ryan"
       }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Merry Beauty",
-    "image": "https://umamusu.wiki/w/images/0/05/Merry_Beauty_%28Icon%29.png",
-    "slug": "merry-beauty",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Merry_Beauty"
-      }
-    ]
-  },
-  {
-    "nameEn": "Meteor Selenus",
-    "image": "https://umamusu.wiki/w/images/8/89/Meteor_Selenus_%28Icon%29.png",
-    "slug": "meteor-selenus",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Meteor_Selenus"
-      }
-    ]
-  },
-  {
-    "nameEn": "Michelle My Baby",
-    "image": "https://umamusu.wiki/w/images/f/fb/Michelle_My_Baby_%28Icon%29.png",
-    "slug": "michelle-my-baby",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Michelle_My_Baby"
-      }
     ]
   },
   {
@@ -2935,6 +2067,7 @@
     "height": "160cm",
     "threeSizes": "B86・W54・H87",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "高等部1年",
     "profile": "An Umamusume also known as the \"Cyborg.\" She views the world through the lens of programming and databases, carrying out her objectives in an expressionless and robotic manner. Even so, she is not an emotionless machine—her constant training since her youth has simply resulted in less interactions…",
     "slug": "mihono-bourbon",
@@ -2951,117 +2084,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Mihono_Bourbon"
       }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Mill Wakaba",
-    "image": "https://umamusu.wiki/w/images/b/bf/Mill_Wakaba_%28Icon%29.png",
-    "slug": "mill-wakaba",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Mill_Wakaba"
-      }
-    ]
-  },
-  {
-    "nameEn": "Minamizaka",
-    "image": "https://umamusu.wiki/w/images/4/4f/Minamizaka_%28Icon%29.png",
-    "slug": "minamizaka",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Minamizaka"
-      }
-    ]
-  },
-  {
-    "nameEn": "Mini the Lady",
-    "image": "https://umamusu.wiki/w/images/c/c8/Mini_the_Lady_%28Icon%29.png",
-    "slug": "mini-the-lady",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Mini_the_Lady"
-      }
-    ]
-  },
-  {
-    "nameEn": "Misato Akasaka",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Misato_Akasaka_%28Icon%29.png&width=280",
-    "slug": "misato-akasaka",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Misato_Akasaka"
-      }
-    ]
-  },
-  {
-    "nameEn": "Miss Armagnac",
-    "image": "https://umamusu.wiki/w/images/3/37/Miss_Armagnac_%28Icon%29.png",
-    "slug": "miss-armagnac",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Miss_Armagnac"
-      }
-    ]
-  },
-  {
-    "nameEn": "Miyu Kuroda",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Miyu_Kuroda_%28Main%29.jpg&width=280",
-    "slug": "miyu-kuroda",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Miyu_Kuroda"
-      }
-    ]
-  },
-  {
-    "nameEn": "Momo",
-    "image": "https://umamusu.wiki/w/images/a/aa/Momo_%28Icon%29.png",
-    "slug": "momo",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Momo"
-      }
-    ]
-  },
-  {
-    "nameEn": "Monsieur Sucre",
-    "image": "https://umamusu.wiki/w/images/0/0a/Monsieur_Sucre_%28Icon%29.png",
-    "slug": "monsieur-sucre",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Monsieur_Sucre"
-      }
-    ]
-  },
-  {
-    "nameEn": "Montjeu",
-    "image": "https://umamusu.wiki/w/images/f/f6/Montjeu_%28Icon%29.png",
-    "slug": "montjeu",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Montjeu"
-      }
-    ]
-  },
-  {
-    "nameEn": "Moonlight Lunacy",
-    "image": "https://umamusu.wiki/w/images/3/34/Moonlight_Lunacy_%28Icon%29.png",
-    "slug": "moonlight-lunacy",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Moonlight_Lunacy"
-      }
     ]
   },
   {
@@ -3073,6 +2095,7 @@
     "height": "166cm",
     "threeSizes": "B84・W55・H80",
     "dorm": "一人暮らし",
+    "schoolClass": "B組",
     "year": "高等部3年",
     "profile": "A living legend and lover of the sense of freedom races bring her. Her ability to march to the beat of her own drum with unwavering confidence attracts others to her. Yet behind that free-spirited nature hides a stubbornness that prevents her from doing anything she doesn't believe in—in which…",
     "slug": "mr-c-b",
@@ -3089,8 +2112,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Mr._C.B."
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Nakayama Festa",
@@ -3101,6 +2123,7 @@
     "height": "159cm",
     "threeSizes": "B78・W54・H79",
     "dorm": "Miho",
+    "schoolClass": "D組",
     "year": "高等部1年",
     "profile": "A risk junkie and rule-breaker. She used to lack drive, but under the guidance of her elementary school mentor, she discovered the adrenaline-pumping thrill of racing. She can only live on the edge, and tends to cut corners in unremarkable, everyday situations. She's not pressed by newfangled fads…",
     "slug": "nakayama-festa",
@@ -3117,18 +2140,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Nakayama_Festa"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Nana Izumoto",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Nana_Izumoto_%28Icon%29.png&width=280",
-    "slug": "nana-izumoto",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Nana_Izumoto"
-      }
     ]
   },
   {
@@ -3140,6 +2151,7 @@
     "height": "160cm",
     "threeSizes": "B91・W58・H85",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部2年",
     "profile": "A lone wolf of few words and ample strength, Narita Brian is feared throughout the academy due to both her personality and her performance on the turf. She herself has little interest in anything besides running, which she does only to quench her own endless thirst. Off the racecourse, she is Biwa…",
     "slug": "narita-brian",
@@ -3156,8 +2168,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Narita_Brian"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Narita Taishin",
@@ -3168,6 +2179,7 @@
     "height": "145cm",
     "threeSizes": "B69・W50・H73",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部2年",
     "profile": "A rebellious soul who is sharp as a tack. She was often teased for her small stature, so now she runs to prove her true abilities. Her coarse nature is a by-product of her disdain of being looked down upon. She is good friends with schoolmates Winning Ticket and Biwa Hayahide.",
     "slug": "narita-taishin",
@@ -3184,8 +2196,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Narita_Taishin"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Narita Top Road",
@@ -3196,6 +2207,7 @@
     "height": "166cm",
     "threeSizes": "B86・W56・H83",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部2年",
     "profile": "A spirited competitor practically overflowing with positive energy. She wants nothing more than to meet the expectations of her fans and is determined to surmount any challenge to do so. Her willingness to acknowledge and compliment her competitors' strengths has earned her the popularity and…",
     "slug": "narita-top-road",
@@ -3212,19 +2224,19 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Narita_Top_Road"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
-    "nameEn": "neouniverse",
+    "nameEn": "Neo Universe",
     "nameJp": "ネオユニヴァース",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/neouniverse/icon.png?width=315",
-    "birthday": "5月21日",
+    "birthday": "May 21",
     "height": "160cm",
     "threeSizes": "B79・W52・H77",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部1年",
-    "slug": "neouniverse",
+    "slug": "neo-universe",
     "sources": [
       {
         "name": "tools",
@@ -3234,8 +2246,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Neo_Universe"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Nice Nature",
@@ -3246,6 +2257,7 @@
     "height": "157cm",
     "threeSizes": "B79・W56・H80",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "中等部3年",
     "profile": "An Umamusume of humble background with a penchant for being pessimistic. She tends to think of herself as a supporting character, and this causes her to shy away from high expectations—this sometimes leads to imperfect performances. She has quite the knack for cooking and cleaning due to her…",
     "slug": "nice-nature",
@@ -3262,8 +2274,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Nice_Nature"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Nishino Flower",
@@ -3274,6 +2285,7 @@
     "height": "135cm",
     "threeSizes": "B67・W48・H70",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部1年",
     "profile": "A softspoken, adorable, and innocent Umamusume. Though she's still a bit unsure of her future, she aims to bloom into an elegant lady. She's very thoughtful, and even if she's caught up with her own responsibilities, she's always considerate of those around her. The season of full bloom is surely…",
     "slug": "nishino-flower",
@@ -3290,17 +2302,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Nishino_Flower"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "No Reason",
     "nameJp": "ノーリーズン",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/noreason/icon.png?width=315",
-    "birthday": "6月4日",
+    "birthday": "Jun 4",
     "height": "160cm",
     "threeSizes": "B80・W56・H85",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部2年",
     "slug": "no-reason",
     "sources": [
@@ -3312,28 +2324,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/No_Reason"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Norn Ace",
-    "image": "https://umamusu.wiki/w/images/6/61/Norn_Ace_%28Icon%29.png",
-    "slug": "norn-ace",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Norn_Ace"
-      }
     ]
   },
   {
     "nameEn": "North Flight",
     "nameJp": "ノースフライト",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/northflight/icon.png?width=315",
-    "birthday": "4月12日",
+    "birthday": "Apr 12",
     "height": "156cm",
     "threeSizes": "B82・W51・H80",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "高等部1年",
     "slug": "north-flight",
     "sources": [
@@ -3344,29 +2345,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/North_Flight"
-      }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "North Flight's Trainer",
-    "image": "https://umamusu.wiki/w/images/0/05/North_Flight%27s_Trainer_%28Icon%29.png",
-    "slug": "north-flight-s-trainer",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/North_Flight%27s_Trainer"
-      }
-    ]
-  },
-  {
-    "nameEn": "Obey Your Master",
-    "image": "https://umamusu.wiki/w/images/4/4d/Obey_Your_Master_%28Icon%29.png",
-    "slug": "obey-your-master",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Obey_Your_Master"
       }
     ]
   },
@@ -3379,6 +2357,7 @@
     "height": "167cm",
     "threeSizes": "B82・W57・H82",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部3年",
     "profile": "Originally hailing from the countryside, she enrolled in Tracen Academy after dominating the racing scene back home. She works hard to make her hometown proud, but try as she might, her clumsy side always comes out. At the academy, she's known as a fearsome gourmand, able to empty an entire pot of…",
     "slug": "oguri-cap",
@@ -3395,28 +2374,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Oguri_Cap"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Okan Maker",
-    "image": "https://umamusu.wiki/w/images/4/4f/Okan_Maker_%28Icon%29.png",
-    "slug": "okan-maker",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Okan_Maker"
-      }
     ]
   },
   {
     "nameEn": "Orfevre",
     "nameJp": "オルフェーヴル",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/orfevre/icon.png?width=315",
-    "birthday": "5月14日",
+    "birthday": "May 14",
     "height": "165cm",
     "threeSizes": "B82・W55・H80",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部2年",
     "slug": "orfevre",
     "sources": [
@@ -3428,28 +2396,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Orfevre"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Perry Steam",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Perrysteam_icon.png&width=280",
-    "slug": "perry-steam",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Perry_Steam"
-      }
     ]
   },
   {
     "nameEn": "Phalaenopsis",
     "nameJp": "ファレノプシス",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/phalaenopsis/icon.png?width=315",
-    "birthday": "4月4日",
+    "birthday": "Apr 4",
     "height": "151cm",
     "threeSizes": "B76・W53・H78",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部3年",
     "slug": "phalaenopsis",
     "sources": [
@@ -3461,39 +2418,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Phalaenopsis"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Queen Berry",
-    "image": "https://umamusu.wiki/w/thumb.php?f=QueenBerry.Icon.png&width=280",
-    "slug": "queen-berry",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Queen_Berry"
-      }
-    ]
-  },
-  {
-    "nameEn": "Read Fantasy",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Read_Fantasy_%28Icon%29.png&width=280",
-    "slug": "read-fantasy",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Read_Fantasy"
-      }
     ]
   },
   {
     "nameEn": "Red Desire",
     "nameJp": "レッドディザイア",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/reddesire/icon.png?width=315",
-    "birthday": "4月19日",
+    "birthday": "Apr 19",
     "height": "160cm",
     "threeSizes": "B74・W55・H79",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部2年",
     "slug": "red-desire",
     "sources": [
@@ -3505,28 +2440,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Red_Desire"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Relic Earth",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Relic_Earth_Icon.png&width=280",
-    "slug": "relic-earth",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Relic_Earth"
-      }
     ]
   },
   {
     "nameEn": "Rhein Kraft",
     "nameJp": "ラインクラフト",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/rheinkraft/icon.png?width=315",
-    "birthday": "4月4日",
+    "birthday": "Apr 4",
     "height": "157cm",
     "threeSizes": "B85・W55・H83",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "中等部2年",
     "slug": "rhein-kraft",
     "sources": [
@@ -3537,18 +2461,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Rhein_Kraft"
-      }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Ribbon Pian",
-    "image": "https://umamusu.wiki/w/images/e/e1/Ribbon_Pia_%28Icon%29.png",
-    "slug": "ribbon-pian",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Ribbon_Pian"
       }
     ]
   },
@@ -3561,6 +2473,7 @@
     "height": "145cm",
     "threeSizes": "B75・W51・H76",
     "dorm": "Miho",
+    "schoolClass": "C組",
     "year": "高等部1年",
     "profile": "A timid Umamusume, she is under the impression that any misfortune befalling those around her is entirely her fault, when really, it's just bad timing. Nevertheless, she is determined to eradicate this supposed jinx of hers. She loves reading picture books in her spare time, especially \"The Blue…",
     "slug": "rice-shower",
@@ -3577,78 +2490,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Rice_Shower"
       }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Rigantona",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Rigantona_%28Icon%29.png&width=280",
-    "slug": "rigantona",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Rigantona"
-      }
-    ]
-  },
-  {
-    "nameEn": "Riko Kashimoto",
-    "image": "https://en-portal.g.kuroco-img.app/v=1753843592/files/user/character/kashimotoriko/kashimotoriko_list.png",
-    "voiceActor": "Romi Park",
-    "profile": "A veteran trainer from the URA, she came to assist Tracen Academy with a quiet zeal in her heart. Her direct and inflexible attitude may make her seem cold-hearted at first glance, but her passion for the well-being of Umamusume is second to none. While she excels thoroughly at her job, it would…",
-    "slug": "riko-kashimoto",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Riko_Kashimoto"
-      }
-    ]
-  },
-  {
-    "nameEn": "Rionatal",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Rionatal_Icon.png&width=280",
-    "slug": "rionatal",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Rionatal"
-      }
-    ]
-  },
-  {
-    "nameEn": "River Light",
-    "image": "https://umamusu.wiki/w/thumb.php?f=River_Light_%28Icon%29.png&width=280",
-    "slug": "river-light",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/River_Light"
-      }
-    ]
-  },
-  {
-    "nameEn": "Romance Bubbly",
-    "image": "https://umamusu.wiki/w/images/e/e1/Romance_Bubbly_%28Icon%29.png",
-    "slug": "romance-bubbly",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Romance_Bubbly"
-      }
     ]
   },
   {
     "nameEn": "Rose Kingdom",
     "nameJp": "ローズキングダム",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/rosekingdom/icon.png?width=315",
-    "birthday": "5月10日",
+    "birthday": "May 10",
     "height": "155cm",
     "threeSizes": "B74・W54・H77",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部1年",
     "slug": "rose-kingdom",
     "sources": [
@@ -3660,28 +2512,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Rose_Kingdom"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Royal Cherry",
-    "image": "https://umamusu.wiki/w/images/e/e8/Royal_Cherry_%28Icon%29.png",
-    "slug": "royal-cherry",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Royal_Cherry"
-      }
     ]
   },
   {
-    "nameEn": "Royce And Royce",
+    "nameEn": "Royce and Royce",
     "nameJp": "ロイスアンドロイス",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/royceandroyce/icon.png?width=315",
-    "birthday": "3月10日",
+    "birthday": "Mar 10",
     "height": "159cm",
     "threeSizes": "B83・W56・H82",
     "dorm": "Miho",
+    "schoolClass": "D組",
     "year": "中等部3年",
     "slug": "royce-and-royce",
     "sources": [
@@ -3693,39 +2534,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Royce_and_Royce"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Ru",
-    "image": "https://umamusu.wiki/w/images/7/7a/Ru_%28Icon%29.png",
-    "slug": "ru",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Ru"
-      }
-    ]
-  },
-  {
-    "nameEn": "Rudy Lemono",
-    "image": "https://umamusu.wiki/w/images/e/eb/Rudy_Lemono_%28Icon%29.png",
-    "slug": "rudy-lemono",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Rudy_Lemono"
-      }
     ]
   },
   {
     "nameEn": "Rulership",
     "nameJp": "ルーラーシップ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/rulership/icon.png?width=315",
-    "birthday": "5月15日",
+    "birthday": "May 15",
     "height": "160cm",
     "threeSizes": "B90・W57・H86",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部1年",
     "slug": "rulership",
     "sources": [
@@ -3736,51 +2555,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Rulership"
-      }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Run to the Top",
-    "image": "https://umamusu.wiki/w/images/1/1e/Run_to_the_Top_%28Icon%29.png",
-    "slug": "run-to-the-top",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Run_to_the_Top"
-      }
-    ]
-  },
-  {
-    "nameEn": "Ryoka Tsurugi",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Ryoka_Tsurugi_%28Icon%29.png&width=280",
-    "slug": "ryoka-tsurugi",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Ryoka_Tsurugi"
-      }
-    ]
-  },
-  {
-    "nameEn": "Saint Lite",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Saint_Lite_%28Icon%29.png&width=280",
-    "slug": "saint-lite",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Saint_Lite"
-      }
-    ]
-  },
-  {
-    "nameEn": "Saki Abukuma",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Saki_Abukuma_%28Main%29.jpg&width=280",
-    "slug": "saki-abukuma",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Saki_Abukuma"
       }
     ]
   },
@@ -3793,6 +2567,7 @@
     "height": "158cm",
     "threeSizes": "B83・W55・H83",
     "dorm": "Miho",
+    "schoolClass": "C組",
     "year": "高等部1年",
     "profile": "A class representative who'll rush recklessly into any situation. Once her mind is set on something, she'll bakushin dash straight to her goal—often causing more chaos than she helps resolve. She never acts out of self-righteousness, however, and tends to feel downhearted if no one is asking for…",
     "slug": "sakura-bakushin-o",
@@ -3809,25 +2584,13 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Sakura_Bakushin_O"
       }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Sakura Bakushin O's Sub-Trainer",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Sakura_Bakushin_O%27s_Trainer_%28Icon%29.png&width=280",
-    "slug": "sakura-bakushin-o-s-sub-trainer",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Sakura_Bakushin_O%27s_Sub-Trainer"
-      }
     ]
   },
   {
     "nameEn": "Sakura Chitose O",
     "nameJp": "サクラチトセオー",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/sakurachitoseo/icon.png?width=315",
-    "birthday": "5月11日",
+    "birthday": "May 11",
     "height": "164cm",
     "threeSizes": "B84・W56・H84",
     "slug": "sakura-chitose-o",
@@ -3851,6 +2614,7 @@
     "height": "156cm",
     "threeSizes": "B80・W55・H83",
     "dorm": "Miho",
+    "schoolClass": "C組",
     "year": "高等部1年",
     "profile": "A pure-hearted, honest Umamusume. She admires Maruzensky, and aims to be her equal in every way. She makes a habit out of filling her \"Chiyonotes\" with proverbs relevant to her daily experiences—though few but her are able to parse them.",
     "slug": "sakura-chiyono-o",
@@ -3867,8 +2631,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Sakura_Chiyono_O"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Sakura Laurel",
@@ -3879,6 +2642,7 @@
     "height": "162cm",
     "threeSizes": "B78・W54・H80",
     "dorm": "Miho",
+    "schoolClass": "B組",
     "year": "高等部2年",
     "profile": "A fearless optimist whose positive outlook is all the more striking given the fragile legs she was born with. No matter how many times injuries knock her down, she gets right back up, perhaps driven by her goal of one day defeating Narita Brian, whom she shares a special rivalry with.",
     "slug": "sakura-laurel",
@@ -3895,14 +2659,13 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Sakura_Laurel"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Samson Big",
     "nameJp": "サムソンビッグ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/samsonbig/icon.png?width=315",
-    "birthday": "4月14日",
+    "birthday": "Apr 14",
     "height": "143cm",
     "threeSizes": "B72・W51・H72",
     "dorm": "Ritto",
@@ -3920,41 +2683,14 @@
     ]
   },
   {
-    "nameEn": "Sasami Anshinzawa",
-    "image": "https://en-portal.g.kuroco-img.app/v=1750404940/files/user/character/anshinzawasasami/anshinzawasasami_list.png",
-    "voiceActor": "Kikuko Inoue",
-    "profile": "While it's unclear who would bestow such a title, she's (allegedly) a budding legend in the acupuncture sphere. She (claims to be) the sole apprentice of a master acupuncturist, and has learned the godly techniques for herself. It's said that any concern could hypothetically be cured by her…",
-    "slug": "sasami-anshinzawa",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Sasami_Anshinzawa"
-      }
-    ]
-  },
-  {
-    "nameEn": "Satias",
-    "image": "https://umamusu.wiki/w/images/5/53/Satias_%28Icon%29.png",
-    "slug": "satias",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Satias"
-      }
-    ]
-  },
-  {
     "nameEn": "Satono Crown",
     "nameJp": "サトノクラウン",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/satonocrown/icon.png?width=315",
-    "birthday": "3月10日",
+    "birthday": "Mar 10",
     "height": "163cm",
     "threeSizes": "B82・W53・H81",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "中等部1年",
     "slug": "satono-crown",
     "sources": [
@@ -3966,8 +2702,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Satono_Crown"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Satono Diamond",
@@ -3978,6 +2713,7 @@
     "height": "158cm",
     "threeSizes": "B87・W54・H84",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "中等部1年",
     "profile": "Born to an affluent house, she was showered with love and affection growing up. This sheltered upbringing has made her somewhat naive, but her gentle, honest demeanor hides a diamond-hard resolve. She trudges on resolutely, determined to break the Satono family's jinx and bring honor to her family.",
     "slug": "satono-diamond",
@@ -3994,29 +2730,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Satono_Diamond"
       }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Satono's Trainer",
-    "image": "https://umamusu.wiki/w/images/f/fc/Satono%27s_Trainer_%28Icon%29.jpg",
-    "slug": "satono-s-trainer",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Satono%27s_Trainer"
-      }
-    ]
-  },
-  {
-    "nameEn": "School Road",
-    "image": "https://umamusu.wiki/w/images/f/fa/School_Road_%28Icon%29.png",
-    "slug": "school-road",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/School_Road"
-      }
     ]
   },
   {
@@ -4028,6 +2741,7 @@
     "height": "168cm",
     "threeSizes": "B91・W57・H87",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "高等部3年",
     "profile": "An active older-sister type who insists on standing out and demonstrating that anything is possible on the world stage. Owing to the fact that she has lived in many countries growing up, she embodies confidence and has unique methods of self-expression. She is a talented soul who can accomplish all…",
     "slug": "seeking-the-pearl",
@@ -4044,8 +2758,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Seeking_the_Pearl"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Seiun Sky",
@@ -4056,6 +2769,7 @@
     "height": "155cm",
     "threeSizes": "B77・W55・H80",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "中等部3年",
     "profile": "As one of the most easygoing girls you'll meet, she lives life at her own pace. But on the inside, she's quite the schemer, and her laziness is just an act to get others to let down their guard... sometimes. Her hobbies include taking afternoon naps and fishing. She also loves cats and is often…",
     "slug": "seiun-sky",
@@ -4072,40 +2786,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Seiun_Sky"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Sekai Touha",
-    "image": "https://umamusu.wiki/w/images/2/20/Sekai_Touha_%28Icon%29.png",
-    "slug": "sekai-touha",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Sekai_Touha"
-      }
-    ]
-  },
-  {
-    "nameEn": "Sensuke Fujii",
-    "image": "https://umamusu.wiki/w/images/2/2d/Fujii_Sensuke_%28Icon%29.png",
-    "slug": "sensuke-fujii",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Sensuke_Fujii"
-      }
-    ]
-  },
-  {
-    "nameEn": "Shima",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Shima_%28Icon%29.png&width=280",
-    "slug": "shima",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Shima"
-      }
     ]
   },
   {
@@ -4117,6 +2797,7 @@
     "height": "152cm",
     "threeSizes": "B77・W57・H88",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "高等部2年",
     "profile": "A wild wolf who'll chomp ya good—or so she says. This Umamusume is a rascal who loves pranks, likely owing to the fact that she craves attention from others. Her vicious facade and munchy tendencies are clear pleas for affection, though she hasn't realized it herself. She also speaks with a…",
     "slug": "shinko-windy",
@@ -4133,40 +2814,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Shinko_Windy"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Shirley Sky",
-    "image": "https://umamusu.wiki/w/images/6/6a/Shirley_Sky_%28Icon%29.png",
-    "slug": "shirley-sky",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Shirley_Sky"
-      }
-    ]
-  },
-  {
-    "nameEn": "Shirogane Adieu",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Shirogane_Adieu_Icon.png&width=280",
-    "slug": "shirogane-adieu",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Shirogane_Adieu"
-      }
-    ]
-  },
-  {
-    "nameEn": "Shizuno Hayato",
-    "image": "https://umamusu.wiki/w/images/5/5f/Shizuno_Hayato_Icon.png",
-    "slug": "shizuno-hayato",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Shizuno_Hayato"
-      }
     ]
   },
   {
@@ -4178,6 +2825,7 @@
     "height": "161cm",
     "threeSizes": "B70・W53・H79",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部1年",
     "profile": "An Umamusume seen as a prodigy who's always ahead of the pack, both figuratively and literally. She gets so absorbed with running that she comes off as aloof, but most know that she is dedicated. She is roommates with Special Week and many find themselves attracted to her authentic personality.",
     "slug": "silence-suzuka",
@@ -4194,8 +2842,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Silence_Suzuka"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Sirius Symboli",
@@ -4206,6 +2853,7 @@
     "height": "167cm",
     "threeSizes": "B89・W55・H86",
     "dorm": "Miho",
+    "schoolClass": "B組",
     "year": "高等部3年",
     "profile": "\"The brightest star out there is Sirius.\" With unmatched confidence and the prowess to back it up, she dreams of winning big on the world stage. Her rough mannerisms and crude way of speaking exude a toughness and charisma that attracts many to her. She despises lies and ambiguity, so everyone…",
     "slug": "sirius-symboli",
@@ -4222,8 +2870,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Sirius_Symboli"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Smart Falcon",
@@ -4234,6 +2881,7 @@
     "height": "156cm",
     "threeSizes": "B78・W55・H80",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部2年",
     "profile": "An Umamusume idol, or Umadol for short. She's always focused on looking cute while winning, and aims to be the center at every winning concert. She loves to interact with her fans and participates in any event that may serve as good publicity. Despite being a proficient dirt racer, she has a slight…",
     "slug": "smart-falcon",
@@ -4250,39 +2898,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Smart_Falcon"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Snow in Hazard",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Snow_in_Hazard_%28Icon%29.png&width=280",
-    "slug": "snow-in-hazard",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Snow_in_Hazard"
-      }
     ]
   },
   {
-    "nameEn": "Sonon Elfie",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Sonon_Elfie_%28Icon%29.png&width=280",
-    "slug": "sonon-elfie",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Sonon_Elfie"
-      }
-    ]
-  },
-  {
-    "nameEn": "Sounds Of Earth",
+    "nameEn": "Sounds of Earth",
     "nameJp": "サウンズオブアース",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/soundsofearth/icon.png?width=315",
-    "birthday": "4月12日",
+    "birthday": "Apr 12",
     "height": "161cm",
     "threeSizes": "B80・W52・H81",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "中等部2年",
     "slug": "sounds-of-earth",
     "sources": [
@@ -4293,18 +2919,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Sounds_of_Earth"
-      }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "South Heroine",
-    "image": "https://umamusu.wiki/w/images/6/64/South_Heroine_%28Icon%29.png",
-    "slug": "south-heroine",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/South_Heroine"
       }
     ]
   },
@@ -4317,6 +2931,7 @@
     "height": "158cm",
     "threeSizes": "B81・W56・H81",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部3年",
     "profile": "Born in Hokkaido, Special Week is a bright and cheery, hardworking Umamusume. After losing her birth mother, Special Week was raised by her mother's friend. Now, she hopes to make both her moms proud by fulfilling her promise of becoming Japan's top racer. Though she may falter along the way, her…",
     "slug": "special-week",
@@ -4333,39 +2948,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Special_Week"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Speed Symboli",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Speed_Symboli_%28Icon%29.png&width=280",
-    "slug": "speed-symboli",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Speed_Symboli"
-      }
-    ]
-  },
-  {
-    "nameEn": "ST-2",
-    "image": "https://umamusu.wiki/w/thumb.php?f=ST-2_%28Icon%29.png&width=280",
-    "slug": "st-2",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/ST-2"
-      }
     ]
   },
   {
     "nameEn": "Stay Gold",
     "nameJp": "ステイゴールド",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/staygold/icon.png?width=315",
-    "birthday": "3月24日",
+    "birthday": "Mar 24",
     "height": "142cm",
     "threeSizes": "B67・W49・H68",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部3年",
     "slug": "stay-gold",
     "sources": [
@@ -4377,28 +2970,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Stay_Gold"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Stella Girl",
-    "image": "https://umamusu.wiki/w/images/b/ba/Dassadadsasddsaads.png",
-    "slug": "stella-girl",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Stella_Girl"
-      }
     ]
   },
   {
-    "nameEn": "Still In Love",
+    "nameEn": "Still in Love",
     "nameJp": "スティルインラブ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/stillinlove/icon.png?width=315",
-    "birthday": "5月2日",
+    "birthday": "May 2",
     "height": "153cm",
     "threeSizes": "B72・W50・H76",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "中等部2年",
     "slug": "still-in-love",
     "sources": [
@@ -4409,62 +2991,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Still_in_Love"
-      }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Sugar Lights",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Sugar_Lights_%28Icon%29.png&width=280",
-    "slug": "sugar-lights",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Sugar_Lights"
-      }
-    ]
-  },
-  {
-    "nameEn": "Sugar Nation",
-    "image": "https://umamusu.wiki/w/images/1/1d/Sugar_Nation_%28Icon%29.png",
-    "slug": "sugar-nation",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Sugar_Nation"
-      }
-    ]
-  },
-  {
-    "nameEn": "Sugar Safety",
-    "image": "https://umamusu.wiki/w/images/6/6e/Sugar_Safety_%28Icon%29.png",
-    "slug": "sugar-safety",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Sugar_Safety"
-      }
-    ]
-  },
-  {
-    "nameEn": "Sun Visor",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Sunvisor_icon.png&width=280",
-    "slug": "sun-visor",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Sun_Visor"
-      }
-    ]
-  },
-  {
-    "nameEn": "Sundance Blaze",
-    "image": "https://umamusu.wiki/w/images/4/4d/Sundance_Blaze_%28Icon%29.png",
-    "slug": "sundance-blaze",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Sundance_Blaze"
       }
     ]
   },
@@ -4477,6 +3003,7 @@
     "height": "168cm",
     "threeSizes": "B97・W61・H91",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部3年",
     "profile": "No matter how bad you were, this racer will forgive and comfort you before spoiling you rotten. Her tendency towards leniency sometimes extends to herself. She values the growth of others over even her own personal gains. She is rivals with both Oguri Cap and Tamamo Cross.",
     "slug": "super-creek",
@@ -4493,8 +3020,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Super_Creek"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Sweep Tosho",
@@ -4505,6 +3031,7 @@
     "height": "139cm",
     "threeSizes": "B72・W53・H73",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部1年",
     "profile": "A stubborn grandma's girl, she aspires to one day become a magical girl. Hoping to match her grandmother, a self-proclaimed witch, in magical prowess, she truly believes that if she keeps on winning races, her magic will also level up in turn. Since she's still learning magic, she often falls back…",
     "slug": "sweep-tosho",
@@ -4521,8 +3048,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Sweep_Tosho"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Symboli Kris S",
@@ -4533,6 +3059,7 @@
     "height": "170cm",
     "threeSizes": "B91・W58・H88",
     "dorm": "Miho",
+    "schoolClass": "D組",
     "year": "高等部2年",
     "profile": "A stoic foreign exchange student of few words who values efficiency and win probability above all when it comes to racing. She's firmly mission-oriented, and her focused demeanor often frightens others, but her obsession with results comes from a sense of duty to those who have helped her. In other…",
     "slug": "symboli-kris-s",
@@ -4549,8 +3076,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Symboli_Kris_S"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Symboli Rudolf",
@@ -4561,6 +3087,7 @@
     "height": "165cm",
     "threeSizes": "B86・W59・H85",
     "dorm": "Miho",
+    "schoolClass": "B組",
     "year": "高等部3年",
     "profile": "Well-versed in both the ways of racing and leadership through her work leading the student body, she serves as the evenhanded president of the student council at Tracen Academy. She seeks to be a model Umamusume, and as such, is keenly aware of the example that she sets. Her dream is to foster a…",
     "slug": "symboli-rudolf",
@@ -4577,8 +3104,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Symboli_Rudolf"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "T.M. Opera O",
@@ -4589,6 +3115,7 @@
     "height": "156cm",
     "threeSizes": "B76・W55・H80",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "中等部3年",
     "profile": "An opera queen who's so self-absorbed, it's comical. Her mannernisms are over-the-top, and you will often hear her proclaiming her greatness in some way or other. She truly believes that those who do not know their own beauty and strength are unhappy, and she works tirelessly every day to enlighten…",
     "slug": "t-m-opera-o",
@@ -4605,18 +3132,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/T.M._Opera_O"
       }
-    ],
-    "schoolClass": "C組"
-  },
-  {
-    "nameEn": "Tadashi Kouchi",
-    "image": "https://umamusu.wiki/w/images/2/29/Tadashi_Kouchi_%28Icon%29.png",
-    "slug": "tadashi-kouchi",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Tadashi_Kouchi"
-      }
     ]
   },
   {
@@ -4628,6 +3143,7 @@
     "height": "172cm",
     "threeSizes": "B94・W59・H90",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "高等部1年",
     "profile": "A cowgirl with a heart as big as her might. As friendly as they come, she's one heck of a hug machine. She tends to get lonely, however, so perhaps that's why she's one heck of a party planner too! Specializing in sprints, her powerful dash has even caught the eye of her friend, Silence Suzuka.",
     "slug": "taiki-shuttle",
@@ -4644,8 +3160,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Taiki_Shuttle"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Tamamo Cross",
@@ -4656,6 +3171,7 @@
     "height": "140cm",
     "threeSizes": "B71・W52・H73",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部3年",
     "profile": "A small girl with an unmistakable Kansai dialect. Despite her size, she's a bundle of energy and is always ready for action, be it in a race or in everyday life. She grew up in a less fortunate environment, but her power comes from her persistent spirit—you won't find much getting her down. She and…",
     "slug": "tamamo-cross",
@@ -4672,8 +3188,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Tamamo_Cross"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Tanino Gimlet",
@@ -4684,6 +3199,7 @@
     "height": "166cm",
     "threeSizes": "B77・W56・H79",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部2年",
     "profile": "This racer possesses an aesthetic all her own and treats it as a code to live by. Her speed grants her dominion over the mile, while her strength makes her a master of the medium-distance races—making her an overwhelming talent. Vodka looks up to her with eyes sparkling. She's earned herself a bit…",
     "slug": "tanino-gimlet",
@@ -4700,19 +3216,19 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Tanino_Gimlet"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
-    "nameEn": "tapdancecity",
+    "nameEn": "Tap Dance City",
     "nameJp": "タップダンスシチー",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/tapdancecity/icon.png?width=315",
-    "birthday": "3月16日",
+    "birthday": "Mar 16",
     "height": "170cm",
     "threeSizes": "B89・W55・H88",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "高等部1年",
-    "slug": "tapdancecity",
+    "slug": "tap-dance-city",
     "sources": [
       {
         "name": "tools",
@@ -4722,45 +3238,16 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Tap_Dance_City"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Tazuna Hayakawa",
-    "image": "https://en-portal.g.kuroco-img.app/v=1744275457/files/user/character/hayakawatazuna/hayakawatazuna_list.png",
-    "voiceActor": "Yukiyo Fujii",
-    "profile": "As secretary to the director of Tracen Academy, Tazuna aims to be a pillar of support not only for students, but also for trainers. She handles a wide range of administrative and managerial tasks in hopes of making campus life comfortable for all. That said, if you break curfew, you'd better hope…",
-    "slug": "tazuna-hayakawa",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Tazuna_Hayakawa"
-      }
     ]
   },
   {
-    "nameEn": "Thief Crow",
-    "image": "https://umamusu.wiki/w/images/8/80/Thief_Crow_%28Icon%29.png",
-    "slug": "thief-crow",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Thief_Crow"
-      }
-    ]
-  },
-  {
-    "nameEn": "Title Holder",
+    "nameEn": "Titleholder",
     "nameJp": "タイトルホルダー",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/titleholder/icon.png?width=315",
-    "birthday": "2月10日",
+    "birthday": "Feb 10",
     "height": "155cm",
     "threeSizes": "B79・W54・H83",
-    "slug": "title-holder",
+    "slug": "titleholder",
     "sources": [
       {
         "name": "tools",
@@ -4773,17 +3260,6 @@
     ]
   },
   {
-    "nameEn": "To-Car",
-    "image": "https://umamusu.wiki/w/thumb.php?f=To-Car_%28Icon%29.png&width=280",
-    "slug": "to-car",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/To-Car"
-      }
-    ]
-  },
-  {
     "nameEn": "Tokai Teio",
     "nameJp": "トウカイテイオー",
     "image": "https://en-portal.g.kuroco-img.app/v=1744884573/files/user/character/tokaiteio/tokaiteio_list.png",
@@ -4792,6 +3268,7 @@
     "height": "150cm",
     "threeSizes": "B77・W54・H76",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部2年",
     "profile": "A bright, bubbly Umamusume with a natural knack for racing. She's long looked up to the student council president, Symboli Rudolf, and this admiration serves as her ultimate motivation in becoming the number one racer. Fans can't get enough of Teio's boundless confidence, and have lovingly dubbed…",
     "slug": "tokai-teio",
@@ -4808,29 +3285,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Tokai_Teio"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Toni Bianca",
-    "image": "https://umamusu.wiki/w/images/2/21/Toni_Bianca_%28Icon-copy%29.png",
-    "slug": "toni-bianca",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Toni_Bianca"
-      }
-    ]
-  },
-  {
-    "nameEn": "Top Shunbetsu",
-    "image": "https://umamusu.wiki/w/images/3/3e/Top_Shunbetsu_%28Icon%29.png",
-    "slug": "top-shunbetsu",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Top_Shunbetsu"
-      }
     ]
   },
   {
@@ -4842,6 +3296,7 @@
     "height": "157cm",
     "threeSizes": "B82・W56・H84",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部1年",
     "profile": "A trendy city girl who dislikes wasting effort for the sake of the status quo. She'll often attempt to escape difficult situations by claiming that she's too stupid to understand what's going on, but she is fully capable of applying herself when she wants to. She once fell into a serious slump…",
     "slug": "tosen-jordan",
@@ -4858,72 +3313,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Tosen_Jordan"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Trainer",
-    "image": "https://umamusu.wiki/w/images/7/7d/Trainer_%28Icon%29.png",
-    "slug": "trainer",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Trainer"
-      }
-    ]
-  },
-  {
-    "nameEn": "Trainer Kawase",
-    "image": "https://umamusu.wiki/w/images/8/87/Trainer_Kawase_%28Icon%29.png",
-    "slug": "trainer-kawase",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Trainer_Kawase"
-      }
-    ]
-  },
-  {
-    "nameEn": "Trainer Okita",
-    "image": "https://umamusu.wiki/w/images/6/67/Trainer_Okita_%28Icon%29.png",
-    "slug": "trainer-okita",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Trainer_Okita"
-      }
-    ]
-  },
-  {
-    "nameEn": "Trainer Saruno",
-    "image": "https://umamusu.wiki/w/images/5/5d/Trainer_Saruno_%28Icon%29.png",
-    "slug": "trainer-saruno",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Trainer_Saruno"
-      }
-    ]
-  },
-  {
-    "nameEn": "Trainer Tanabe",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Trainer_Tanabe_%28Icon%29.png&width=280",
-    "slug": "trainer-tanabe",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Trainer_Tanabe"
-      }
     ]
   },
   {
     "nameEn": "Transcend",
     "nameJp": "トランセンド",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/transcend/icon.png?width=315",
-    "birthday": "3月9日",
+    "birthday": "Mar 9",
     "height": "164cm",
     "threeSizes": "B86・W57・H84",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部2年",
     "slug": "transcend",
     "sources": [
@@ -4934,18 +3334,6 @@
       {
         "name": "wiki",
         "url": "https://umamusu.wiki/Transcend"
-      }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Tsubaki Akeishi",
-    "image": "https://umamusu.wiki/w/images/1/18/Tsubaki_Akeishi_%28Icon%29.jpg",
-    "slug": "tsubaki-akeishi",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Tsubaki_Akeishi"
       }
     ]
   },
@@ -4958,6 +3346,7 @@
     "height": "160cm",
     "threeSizes": "B85・W58・H86",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部3年",
     "profile": "Pushing her limits further each day despite her delicate constitution, she wants nothing more than to achieve a Triple Crown legacy. She approaches life with a positive and energetic attitude, and those around her can tell that she puts her heart and soul into everything she does. Though her body…",
     "slug": "tsurumaru-tsuyoshi",
@@ -4974,18 +3363,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Tsurumaru_Tsuyoshi"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Tucker Bryne",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Tucker_Bryne_%28Icon%29.png&width=280",
-    "slug": "tucker-bryne",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Tucker_Bryne"
-      }
     ]
   },
   {
@@ -4997,6 +3374,7 @@
     "height": "146cm",
     "threeSizes": "B72・W51・H74",
     "dorm": "Miho",
+    "schoolClass": "A組",
     "year": "中等部2年",
     "profile": "A student brimming with youthful energy who just wants to run, run, run like crazy! She doesn't really know her own limits yet, so she has a tendency to hit them full-force. Even so, she seems to be enjoying life on the wild side. She's a bit immature compared to the other runners her age, and she…",
     "slug": "twin-turbo",
@@ -5013,39 +3391,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Twin_Turbo"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Ultra Ichiban",
-    "image": "https://umamusu.wiki/w/images/b/bf/Ultra_Ichiban_%28Icon%29.png",
-    "slug": "ultra-ichiban",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Ultra_Ichiban"
-      }
-    ]
-  },
-  {
-    "nameEn": "Venus Paques",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Venus_Paques_%28Icon%29.png&width=280",
-    "slug": "venus-paques",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Venus_Paques"
-      }
     ]
   },
   {
     "nameEn": "Verxina",
     "nameJp": "ヴィルシーナ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/verxina/icon.png?width=315",
-    "birthday": "3月5日",
+    "birthday": "Mar 5",
     "height": "158cm",
     "threeSizes": "B83・W53・H78",
     "dorm": "Ritto",
+    "schoolClass": "B組",
     "year": "中等部3年",
     "slug": "verxina",
     "sources": [
@@ -5057,17 +3413,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Verxina"
       }
-    ],
-    "schoolClass": "B組"
+    ]
   },
   {
     "nameEn": "Victoire Pisa",
     "nameJp": "ヴィクトワールピサ",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/victoirepisa/icon.png?width=315",
-    "birthday": "3月31日",
+    "birthday": "Mar 31",
     "height": "161cm",
     "threeSizes": "B80・W53・H78",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部1年",
     "slug": "victoire-pisa",
     "sources": [
@@ -5079,17 +3435,17 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Victoire_Pisa"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Vivlos",
     "nameJp": "ヴィブロス",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/vivlos/icon.png?width=315",
-    "birthday": "4月9日",
+    "birthday": "Apr 9",
     "height": "156cm",
     "threeSizes": "B81・W51・H86",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部1年",
     "slug": "vivlos",
     "sources": [
@@ -5101,8 +3457,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Vivlos"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Vodka",
@@ -5113,6 +3468,7 @@
     "height": "165cm",
     "threeSizes": "B76・W55・H78",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "中等部2年",
     "profile": "Dedicated to being the coolest, this Umamusume tries her best to act like a delinquent. She takes after her motorcycle-loving father, emulating his hobbies and attitudes down to the letter. Her grandstanding nature sees her charge daringly into any challenge, never afraid of what she might face…",
     "slug": "vodka",
@@ -5129,25 +3485,13 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Vodka"
       }
-    ],
-    "schoolClass": "A組"
-  },
-  {
-    "nameEn": "Walk Dancer",
-    "image": "https://umamusu.wiki/w/images/2/27/Walk_Dancer_%28Icon%29.png",
-    "slug": "walk-dancer",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Walk_Dancer"
-      }
     ]
   },
   {
     "nameEn": "Win Marilyn",
     "nameJp": "ウインマリリン",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/winmarilyn/icon.png?width=315",
-    "birthday": "5月23日",
+    "birthday": "May 23",
     "height": "158cm",
     "threeSizes": "B86・W56・H85",
     "slug": "win-marilyn",
@@ -5166,10 +3510,11 @@
     "nameEn": "Win Variation",
     "nameJp": "ウインバリアシオン",
     "image": "https://static.kouryaku.tools/umamusume/images/characters/winvariation/icon.png?width=315",
-    "birthday": "4月10日",
+    "birthday": "Apr 10",
     "height": "159cm",
     "threeSizes": "B76・W55・H80",
     "dorm": "Ritto",
+    "schoolClass": "C組",
     "year": "高等部2年",
     "slug": "win-variation",
     "sources": [
@@ -5181,8 +3526,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Win_Variation"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   },
   {
     "nameEn": "Winning Ticket",
@@ -5193,6 +3537,7 @@
     "height": "157cm",
     "threeSizes": "B88・W57・H85",
     "dorm": "Ritto",
+    "schoolClass": "A組",
     "year": "高等部2年",
     "profile": "Loud and proud, she's a straightforward soul who can get along well with anyone. She loves all sports, but holds special admiration for the Japanese Derby, a race that she dreams of winning one day, no matter the cost. She, Narita Taishin, and Biwa Hayahide are inseparable.",
     "slug": "winning-ticket",
@@ -5209,8 +3554,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Winning_Ticket"
       }
-    ],
-    "schoolClass": "A組"
+    ]
   },
   {
     "nameEn": "Wonder Acute",
@@ -5221,6 +3565,7 @@
     "height": "159cm",
     "threeSizes": "B75・W52・H78",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部1年",
     "profile": "A gentle Umamusume whose sweet attentiveness puts others at ease. Many even find themselves warmly recalling their grandmothers when speaking with her. As a race approaches, however, you can feel a stoic discipline well up from within as she faces the track with a steely resolve.",
     "slug": "wonder-acute",
@@ -5237,18 +3582,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Wonder_Acute"
       }
-    ],
-    "schoolClass": "D組"
-  },
-  {
-    "nameEn": "Xbalanque",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Xbalanque_%28Icon%29.png&width=280",
-    "slug": "xbalanque",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Xbalanque"
-      }
     ]
   },
   {
@@ -5260,6 +3593,7 @@
     "height": "159cm",
     "threeSizes": "B78・W54・H81",
     "dorm": "Ritto",
+    "schoolClass": "D組",
     "year": "高等部2年",
     "profile": "With fists that pierce the wind and kicks that shake the earth, this martial artist trains not to harm others but to succeed on the track. Though she strives to maintain discipline and decorum, her hotheaded side sometimes seeps to the surface. She loves her grandparents very much, and seeks to do…",
     "slug": "yaeno-muteki",
@@ -5276,8 +3610,7 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Yaeno_Muteki"
       }
-    ],
-    "schoolClass": "D組"
+    ]
   },
   {
     "nameEn": "Yamanin Zephyr",
@@ -5288,6 +3621,7 @@
     "height": "154cm",
     "threeSizes": "B85・W52・H77",
     "dorm": "Miho",
+    "schoolClass": "B組",
     "year": "中等部2年",
     "profile": "A breezy Umamusume grounded in nature with a particular fondness for the wind. When she enters a race, however, she overwhelms the competition with her tempestuous speed. As a child, she grew to admire a certain mile racer who blew past her rivals with overwhelming strength. Ever since, she has…",
     "slug": "yamanin-zephyr",
@@ -5304,46 +3638,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Yamanin_Zephyr"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Yamano Thousand",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Yamano_Thousand%27s_icon.png&width=280",
-    "slug": "yamano-thousand",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Yamano_Thousand"
-      }
-    ]
-  },
-  {
-    "nameEn": "Yayoi Akikawa",
-    "image": "https://en-portal.g.kuroco-img.app/v=1750733979/files/user/character/akikawayayoi/akikawayayoi_list.png",
-    "voiceActor": "Kaori Mizuhashi",
-    "profile": "Behold! Akikawa is the director of Tracen Academy. Behind her exuberant tone and behavior lies a strong will to support all Umamusume. Her generous out-of-pocket support has earned her the respect and gratitude of the students, as well as some stern talking-tos from her secretary Tazuna.",
-    "slug": "yayoi-akikawa",
-    "sources": [
-      {
-        "name": "official",
-        "url": "https://umamusume.com/characters"
-      },
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Yayoi_Akikawa"
-      }
-    ]
-  },
-  {
-    "nameEn": "Yoshino Prevail",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Yoshino_Prevail_%28Icon%29.png&width=280",
-    "slug": "yoshino-prevail",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Yoshino_Prevail"
-      }
     ]
   },
   {
@@ -5355,6 +3649,7 @@
     "height": "156cm",
     "threeSizes": "B80・W55・H80",
     "dorm": "Miho",
+    "schoolClass": "B組",
     "year": "中等部2年",
     "profile": "A simple girl from the Iwate countryside, she would often lend a hand on the family farm. Her rural northern upbringing has made her a sincere Umamusume who doesn't back down from a challenge, yet despite her humble country background, her true desire is to be a cosmopolitan city girl and compete…",
     "slug": "yukino-bijin",
@@ -5371,18 +3666,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Yukino_Bijin"
       }
-    ],
-    "schoolClass": "B組"
-  },
-  {
-    "nameEn": "Yunohana Bloom",
-    "image": "https://umamusu.wiki/w/thumb.php?f=Yunohana_Bloom_%28Icon%29.png&width=280",
-    "slug": "yunohana-bloom",
-    "sources": [
-      {
-        "name": "wiki",
-        "url": "https://umamusu.wiki/Yunohana_Bloom"
-      }
     ]
   },
   {
@@ -5394,6 +3677,7 @@
     "height": "140cm",
     "threeSizes": "B89・W56・H78",
     "dorm": "Miho",
+    "schoolClass": "C組",
     "year": "中等部2年",
     "profile": "A bibliophile who serves as a student library assistant at Tracen Academy. Though she comes off as quiet and reserved, within her burns the desire to embody the hero of an epic tale. She had always overcome most hurdles with ease, but rarely stood out. Ever since winning a certain freestyle race…",
     "slug": "zenno-rob-roy",
@@ -5410,7 +3694,6 @@
         "name": "wiki",
         "url": "https://umamusu.wiki/Zenno_Rob_Roy"
       }
-    ],
-    "schoolClass": "C組"
+    ]
   }
 ]

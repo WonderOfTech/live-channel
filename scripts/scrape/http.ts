@@ -50,7 +50,7 @@ export function isAllowedByRobots(robotsTxt: string, path: string, userAgent: st
     }
   }
   const token = (userAgent.split("/")[0] || UA_TOKEN).toLowerCase();
-  const own = groups.filter((g) => g.agents.some((a) => a !== "*" && token.includes(a)));
+  const own = groups.filter((g) => g.agents.some((a) => a !== "*" && (token === a || token.startsWith(a))));
   const chosen = own.length ? own : groups.filter((g) => g.agents.includes("*"));
   let best: { len: number; allow: boolean } | null = null;
   for (const g of chosen) {
@@ -76,12 +76,12 @@ export function createHttp(opts: HttpOptions = {}) {
   const robots = new Map<string, Promise<string | null>>(); // null = everything disallowed
 
   async function throttle(host: string) {
+    // Reserve the slot synchronously so concurrent callers on the same host get distinct, spaced slots.
     const last = lastRequest.get(host);
-    if (last !== undefined) {
-      const wait = last + minInterval - now();
-      if (wait > 0) await sleep(wait);
-    }
-    lastRequest.set(host, now());
+    const next = last === undefined ? now() : Math.max(now(), last + minInterval);
+    lastRequest.set(host, next);
+    const wait = next - now();
+    if (wait > 0) await sleep(wait);
   }
 
   async function request(url: string, method: "GET" | "HEAD"): Promise<Response> {
@@ -97,7 +97,7 @@ export function createHttp(opts: HttpOptions = {}) {
       p = (async () => {
         try {
           const res = await request(`${origin}/robots.txt`, "GET");
-          if (res.status === 401 || res.status === 403 || res.status >= 500) return null; // blocked / unavailable: stay away
+          if (res.status === 401 || res.status === 403 || res.status === 429 || res.status >= 500) return null; // blocked / unavailable: stay away
           if (!res.ok) return ""; // 404 etc: no rules
           return await res.text();
         } catch {
@@ -141,13 +141,13 @@ export function createHttp(opts: HttpOptions = {}) {
     return res.text();
   }
 
-  /** Status of a HEAD request (no referer), or null if robots disallow it / it cannot be checked. */
-  async function headStatus(url: string): Promise<number | null> {
+  /** HEAD (no referer): the status, "robots" if disallowed, or "error" if it could not be checked. */
+  async function headStatus(url: string): Promise<number | "robots" | "error"> {
     try {
-      if (!(await allowed(url))) return null;
+      if (!(await allowed(url))) return "robots";
       return (await withRetries(url, "HEAD")).status;
     } catch {
-      return null;
+      return "error";
     }
   }
 

@@ -30,12 +30,16 @@ async function protectImages(characters: Character[], http: ReturnType<typeof cr
   let sharp: typeof import("sharp").default | null = null;
   const out: Character[] = [];
   let blocked = 0;
+  let checked = 0;
+  let skipped = 0;
   for (const c of characters) {
     if (!/^https?:/.test(c.image)) {
       out.push(c);
       continue;
     }
     const status = await http.headStatus(c.image);
+    if (typeof status === "number") checked++;
+    else skipped++;
     if (status !== 403) {
       out.push(c);
       continue;
@@ -52,9 +56,13 @@ async function protectImages(characters: Character[], http: ReturnType<typeof cr
       out.push(c);
     }
   }
-  console.log(`[images] checked ${characters.length}, hotlink blocked: ${blocked}`);
+  console.log(`[images] total ${characters.length}: checked ${checked}, blocked (403) ${blocked}, skipped (robots-disallowed or unreachable) ${skipped}`);
   return out;
 }
+
+// Shrink guard: refuse to overwrite with fewer characters than before. Override deliberately with
+// `npm run scrape -- --allow-shrink` (or SCRAPE_ALLOW_SHRINK=1), e.g. after tightening the character filter.
+const ALLOW_SHRINK = process.argv.includes("--allow-shrink") || process.env.SCRAPE_ALLOW_SHRINK === "1";
 
 async function main() {
   const http = createHttp();
@@ -72,8 +80,8 @@ async function main() {
   for (const [name, n] of Object.entries(counts)) if (n === 0) console.warn(`[degraded] ${name} returned nothing; previous data is kept for its fields.`);
 
   const merged = merge({ official, tools, wiki, fandom }, previous);
-  if (previous.length > 0 && merged.length < previous.length) {
-    console.error(`Refusing to write: merged ${merged.length} characters < previous ${previous.length}. Keeping existing files.`);
+  if (previous.length > 0 && merged.length < previous.length && !ALLOW_SHRINK) {
+    console.error(`Refusing to write: merged ${merged.length} characters < previous ${previous.length}. Keeping existing files (use --allow-shrink to override).`);
     process.exit(1);
   }
   if (merged.length === 0) {

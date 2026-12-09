@@ -15,7 +15,8 @@ type Raw = {
 export async function scrapeOfficial(fetchHtml: FetchHtml): Promise<Scraped[]> {
   try {
     const json = JSON.parse(await fetchHtml(OFFICIAL_API)) as { umamusume?: Raw[]; other?: Raw[] };
-    const raws = [...(json.umamusume ?? []), ...(json.other ?? [])];
+    // Structural signal: the CMS puts playable characters in `umamusume` and staff/sires/mascots in `other`.
+    const raws = json.umamusume ?? [];
     const out: Scraped[] = [];
     for (const r of raws) {
       const nameEn = r.subject?.trim();

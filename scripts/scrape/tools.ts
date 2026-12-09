@@ -6,6 +6,13 @@ export const TOOLS_LIST_URL = `${TOOLS_BASE}/characters`;
 
 const DORMS: Record<string, string> = { 栗東寮: "Ritto", 美浦寮: "Miho" };
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "5月2日" -> "May 2" (same format as the official site). Unknown formats pass through. */
+export function normalizeBirthday(v: string | undefined): string | undefined {
+  const m = v && /^(\d{1,2})月(\d{1,2})日$/.exec(v);
+  return m ? `${MONTHS[Number(m[1]) - 1] ?? m[1]} ${Number(m[2])}` : v;
+}
+
 export function parseToolsList(html: string): { slug: string; nameJp: string; image?: string }[] {
   const $ = cheerio.load(html);
   const out: { slug: string; nameJp: string; image?: string }[] = [];
@@ -36,7 +43,7 @@ export function parseToolsDetail(html: string): Partial<Scraped> & { nameEn?: st
   const dorm = fields.get("寮");
   return {
     nameEn,
-    birthday: fields.get("誕生日"),
+    birthday: normalizeBirthday(fields.get("誕生日")),
     height: height ? (/^\d+$/.test(height) ? `${height}cm` : height) : undefined,
     threeSizes: fields.get("スリーサイズ"),
     dorm: dorm ? (DORMS[dorm] ?? dorm) : undefined,
