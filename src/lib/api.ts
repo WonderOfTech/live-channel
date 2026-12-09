@@ -85,18 +85,28 @@ export async function callFn<T>(name: string, body: object | FormData): Promise<
   return data as T;
 }
 
+const safeUrl = (u: unknown): string | null => {
+  if (typeof u !== "string") return null;
+  try {
+    const p = new URL(u).protocol;
+    return p === "http:" || p === "https:" ? u : null;
+  } catch { return null; }
+};
+
 export function mapPost(r: any): Post {
   return {
     id: r.id,
     source: r.source,
     artistId: r.artist_id ?? null,
     tweetId: r.tweet_id ?? null,
-    tweetUrl: r.tweet_url ?? null,
+    tweetUrl: safeUrl(r.tweet_url),
     authorHandle: r.author_handle ?? null,
     textOriginal: r.text_original ?? "",
     textVi: r.text_vi ?? null,
     translationStatus: r.translation_status,
-    media: Array.isArray(r.media) ? r.media : [],
+    media: Array.isArray(r.media)
+      ? r.media.filter((m: any) => safeUrl(m?.url)).map((m: any) => ({ ...m, thumb: safeUrl(m.thumb) ?? m.url }))
+      : [],
     postedAt: r.posted_at ?? null,
     addedBy: r.added_by ?? null,
     createdAt: r.created_at,

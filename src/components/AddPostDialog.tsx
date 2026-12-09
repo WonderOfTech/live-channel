@@ -19,12 +19,16 @@ export default function AddPostDialog({ source, artistHandle, onAdded }: Props) 
   const [busy, setBusy] = useState(false);
   const requirePasscode = useRequirePasscode();
 
-  const close = () => setOpen(false);
   const reset = () => { setUrl(""); setText(""); setMediaUrls(""); setManual(false); setError(""); setInfo(""); };
+  const close = () => { setOpen(false); reset(); };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(""); setInfo("");
+    if (manual && !text.trim() && !mediaUrls.trim()) {
+      setError("Hãy nhập nội dung hoặc link ảnh để lưu bài");
+      return;
+    }
     if (!(await requirePasscode())) return;
     setBusy(true);
     try {
@@ -38,7 +42,7 @@ export default function AddPostDialog({ source, artistHandle, onAdded }: Props) 
       const dupe = Date.now() - Date.parse(post.createdAt) > 60_000;
       onAdded(post);
       if (dupe) { setInfo("Bài này đã có rồi"); }
-      else { close(); reset(); }
+      else close();
     } catch (err) {
       const code = err instanceof ApiError ? err.code : "";
       if (code === "fetch_failed" || code === "tweet_unavailable") setManual(true);

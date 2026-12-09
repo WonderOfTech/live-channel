@@ -28,16 +28,20 @@ export function PasscodeDialog({ onSubmit, onCancel }: Props) {
   );
 }
 
+let pending: Promise<boolean> | null = null;
+
 /** Resolves true once a passcode is stored (asking via dialog if needed), false on cancel. */
 export function useRequirePasscode(): () => Promise<boolean> {
   return useCallback(
-    () =>
-      new Promise<boolean>((resolve) => {
-        if (getPasscode()) return resolve(true);
+    () => {
+      if (getPasscode()) return Promise.resolve(true);
+      if (pending) return pending;
+      pending = new Promise<boolean>((resolve) => {
         const host = document.createElement("div");
         document.body.appendChild(host);
         const root = createRoot(host);
         const done = (ok: boolean) => {
+          pending = null;
           resolve(ok);
           setTimeout(() => { root.unmount(); host.remove(); }, 250);
         };
@@ -47,7 +51,9 @@ export function useRequirePasscode(): () => Promise<boolean> {
             onCancel={() => done(false)}
           />,
         );
-      }),
+      });
+      return pending;
+    },
     [],
   );
 }

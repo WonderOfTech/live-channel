@@ -77,4 +77,15 @@ describe("AddPostDialog", () => {
     expect(await screen.findByLabelText("Nội dung bài (nhập tay)")).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Không lấy được"));
   });
+
+  it("typing in manual textarea keeps focus and full value", async () => {
+    vi.mocked(api.callFn).mockRejectedValue(new api.ApiError("fetch_failed", "Không lấy được bài đăng từ X."));
+    const user = await open();
+    await user.click(screen.getByRole("button", { name: "Lưu bài" }));
+    const ta = await screen.findByLabelText("Nội dung bài (nhập tay)");
+    await user.click(ta);
+    await user.type(ta, "xin chào");
+    expect(ta).toHaveValue("xin chào");
+    expect(ta).toHaveFocus();
+  });
 });
