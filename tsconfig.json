@@ -16,5 +16,5 @@
     "types": ["node", "vite/client", "vitest/globals", "@testing-library/jest-dom"]
   },
   "include": ["src", "tests", "vite.config.ts", "supabase/functions/_shared"],
-  "exclude": ["supabase/functions/_shared/db.ts"]
+  "exclude": ["supabase/functions/_shared/db.ts", "supabase/functions/_shared/server.ts", "supabase/functions/_shared/artists.ts"]
 }
