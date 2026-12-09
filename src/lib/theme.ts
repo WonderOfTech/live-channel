@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 export type ThemeColors = { primary: string; accent: string; background: string };
 export type PresetId = "pinkRose" | "sakura" | "nightRose" | "lavender";
@@ -101,9 +101,10 @@ export function loadTheme(): ThemeState {
     if (!raw) return DEFAULT_THEME;
     const p = JSON.parse(raw);
     const modeOk = ["light", "dark", "system"].includes(p?.mode);
-    const presetOk = p?.preset === "custom" || (p?.preset in PRESETS);
+    const presetOk = p?.preset === "custom" || (typeof p?.preset === "string" && Object.hasOwn(PRESETS, p.preset));
     const cu = p?.custom;
-    const customOk = cu && ["primary", "accent", "background"].every((k) => typeof cu[k] === "string");
+    const customOk =
+      cu && ["primary", "accent", "background"].every((k) => typeof cu[k] === "string" && /^#[0-9a-fA-F]{6}$/.test(cu[k]));
     if (!modeOk || !presetOk || !customOk) return DEFAULT_THEME;
     return { mode: p.mode, preset: p.preset, custom: cu };
   } catch {
@@ -132,18 +133,57 @@ export function systemPrefersDark(): boolean {
     : false;
 }
 
-export function useTheme(): [ThemeState, (s: ThemeState) => void] {
-  const [state, setState] = useState<ThemeState>(() => loadTheme());
+export function useSystemDark(): boolean {
   const [systemDark, setSystemDark] = useState<boolean>(() => systemPrefersDark());
-
   useEffect(() => {
-    if (state.mode !== "system" || typeof window.matchMedia !== "function") return;
+    if (typeof window.matchMedia !== "function") return;
     const mq = window.matchMedia(DARK_QUERY);
     const onChange = (e: MediaQueryListEvent) => setSystemDark(e.matches);
     setSystemDark(mq.matches);
     mq.addEventListener?.("change", onChange);
     return () => mq.removeEventListener?.("change", onChange);
-  }, [state.mode]);
+  }, []);
+  return systemDark;
+}
+
+// Shared store: every useTheme instance sees the same state.
+const listeners = new Set<() => void>();
+let cachedRaw: string | null | undefined;
+let cachedState: ThemeState = DEFAULT_THEME;
+
+function getSnapshot(): ThemeState {
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    cachedState = loadTheme();
+  }
+  return cachedState;
+}
+
+function notify() {
+  listeners.forEach((l) => l());
+}
+
+function subscribe(l: () => void): () => void {
+  listeners.add(l);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === null || e.key === STORAGE_KEY) l();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(l);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+export function useTheme(): [ThemeState, (s: ThemeState) => void] {
+  const state = useSyncExternalStore(subscribe, getSnapshot, () => DEFAULT_THEME);
+  const systemDark = useSystemDark();
 
   useEffect(() => {
     applyTheme(resolveTokens(state, systemDark));
@@ -151,7 +191,7 @@ export function useTheme(): [ThemeState, (s: ThemeState) => void] {
 
   const set = useCallback((s: ThemeState) => {
     saveTheme(s);
-    setState(s);
+    notify();
   }, []);
 
   return [state, set];

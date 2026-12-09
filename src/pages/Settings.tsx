@@ -1,4 +1,4 @@
-import { DEFAULT_THEME, PRESETS, useTheme, type PresetId, type ThemeColors, type ThemeState } from "../lib/theme";
+import { DEFAULT_THEME, PRESETS, useSystemDark, useTheme, type PresetId, type ThemeColors, type ThemeState } from "../lib/theme";
 
 const MODES: { id: ThemeState["mode"]; label: string }[] = [
   { id: "light", label: "Sáng" },
@@ -14,9 +14,8 @@ const FIELDS: { key: keyof ThemeColors; label: string }[] = [
 
 export default function Settings() {
   const [theme, setTheme] = useTheme();
-  const previewIsDark =
-    theme.mode === "dark" ||
-    (theme.mode === "system" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const systemDark = useSystemDark();
+  const previewIsDark = theme.mode === "dark" || (theme.mode === "system" && systemDark);
 
   return (
     <section className="settings">

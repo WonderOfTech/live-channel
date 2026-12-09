@@ -55,3 +55,18 @@ describe("theme", () => {
     expect(loadTheme()).toEqual(DEFAULT_THEME);
   });
 });
+
+describe("theme hardening", () => {
+  beforeEach(() => localStorage.clear());
+
+  it("loadTheme rejects prototype-key preset and bad colors", () => {
+    const custom = DEFAULT_THEME.custom;
+    localStorage.setItem("lyc.theme", JSON.stringify({ mode: "light", preset: "constructor", custom }));
+    expect(loadTheme()).toEqual(DEFAULT_THEME);
+    localStorage.setItem(
+      "lyc.theme",
+      JSON.stringify({ mode: "light", preset: "custom", custom: { ...custom, primary: "red" } }),
+    );
+    expect(loadTheme()).toEqual(DEFAULT_THEME);
+  });
+});
