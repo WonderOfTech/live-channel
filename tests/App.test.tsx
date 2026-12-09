@@ -6,6 +6,11 @@ const labels = ["Trang chủ", "News", "Permissions", "Details", "Class", "Lịc
 describe("App", () => {
   beforeEach(() => {
     window.location.hash = "";
+    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve({ ok: true, text: () => Promise.resolve("") })));
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it("renders all nav links", () => {

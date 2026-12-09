@@ -70,3 +70,13 @@ a { color: var(--color-primary); }
 @media (prefers-reduced-motion: reduce) {
   .runner-run, .runner-anim, .loading-bar-fill { animation: none; }
 }
+.schedule-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
+.table-wrap { overflow-x: auto; }
+.worklog { border-collapse: collapse; width: 100%; background: var(--color-surface); }
+.worklog th, .worklog td { border: 1px solid var(--color-border); padding: 0.4rem 0.6rem; text-align: center; }
+.worklog tbody th { text-align: left; }
+.worklog th.today, .worklog td.today { background: var(--color-accent); color: var(--color-on-primary); }
+.worklog tr.current { outline: 2px solid var(--color-primary); outline-offset: -2px; font-weight: 700; }
+.worklog td.muted, .muted { color: var(--color-muted); }
+.worklog td.today.muted { color: var(--color-on-primary); opacity: 0.7; }
+.on-duty ul { margin: 0; padding-left: 1.2rem; }
