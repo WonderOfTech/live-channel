@@ -1,0 +1,226 @@
+{
+ "umamusume": [
+  {
+   "subject": "Special Week",
+   "slug": "specialweek",
+   "color": {
+    "main": "#EE6DCB",
+    "sub": "#FFDEF9"
+   },
+   "profile": {
+    "catch": "I gotta make my moms proud!  I'll become the top Umamusume in all of Japan!",
+    "va": "Azumi Waki",
+    "birthday": "May 2",
+    "height": "158cm",
+    "weight": "Slight decrease (pre-race nerves)",
+    "detail": "Born in Hokkaido, Special Week is a bright and cheery, hardworking Umamusume. After losing her birth mother, Special Week was raised by her mother's friend. Now, she hopes to make both her moms proud by fulfilling her promise of becoming Japan's top racer. Though she may falter along the way, her indomitable spirit ensures that she runs ever forward.",
+    "movie_id": "FoNCACZr3z0"
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744884538/files/user/character/specialweek/specialweek_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744884539/files/user/character/specialweek/specialweek_top.png"
+  },
+  {
+   "subject": "Silence Suzuka",
+   "slug": "silencesuzuka",
+   "color": {
+    "main": "#29BD70",
+    "sub": "#FFCE48"
+   },
+   "profile": {
+    "catch": "I just want to see... that scenery from the lead.",
+    "va": "Marika Kohno",
+    "birthday": "May 1",
+    "height": "161cm",
+    "weight": "No change",
+    "detail": "An Umamusume seen as a prodigy who's always ahead of the pack, both figuratively and literally. She gets so absorbed with running that she comes off as aloof, but most know that she is dedicated. She is roommates with Special Week and many find themselves attracted to her authentic personality.",
+    "movie_id": "jg585yXtHbk"
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744884593/files/user/character/silencesuzuka/silencesuzuka_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744884593/files/user/character/silencesuzuka/silencesuzuka_top.png"
+  },
+  {
+   "subject": "Tokai Teio",
+   "slug": "tokaiteio",
+   "color": {
+    "main": "#3376D2",
+    "sub": "#FF99D0"
+   },
+   "profile": {
+    "catch": "Here begins the legend of the invincible Teio!",
+    "va": "Machico",
+    "birthday": "Apr 20",
+    "height": "150cm",
+    "weight": "No change",
+    "detail": "A bright, bubbly Umamusume with a natural knack for racing. She's long looked up to the student council president, Symboli Rudolf, and this admiration serves as her ultimate motivation in becoming the number one racer. Fans can't get enough of Teio's boundless confidence, and have lovingly dubbed her upbeat march the \"Teio Step.\"",
+    "movie_id": "3Ggj8Q0N6O8"
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744884573/files/user/character/tokaiteio/tokaiteio_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744884574/files/user/character/tokaiteio/tokaiteio_top.png"
+  },
+  {
+   "subject": "Maruzensky",
+   "slug": "maruzensky",
+   "color": {
+    "main": "#EA504A",
+    "sub": "#FFCD00"
+   },
+   "profile": {
+    "catch": "The track's like a dance floor, and I'm feelin' groovy today!",
+    "va": "Lynn",
+    "birthday": "May 19",
+    "height": "164cm",
+    "weight": "Totally tubular!",
+    "detail": "A dashing Umamusume with a sisterly demeanor and a retro way of speaking. She is a speed demon who adores the pure joy of the wind in her face. On the road, her hot rod is the one burning rubber, but in a race, it's her own two feet tearing up the track. Despite her tremendous power, she isn't pompous, and is well-liked by everyone.",
+    "movie_id": "HKJTXYWqxtM"
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744885689/files/user/character/maruzensky/maruzensky_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744885689/files/user/character/maruzensky/maruzensky_top.png"
+  },
+  {
+   "subject": "Fuji Kiseki",
+   "slug": "fujikiseki",
+   "color": {
+    "main": "#444745",
+    "sub": "#33B839"
+   },
+   "profile": {
+    "catch": "Don't cry, my darling pony. If there's something on your mind, speak!",
+    "va": "Eriko Matsui",
+    "birthday": "Apr 15",
+    "height": "168cm",
+    "weight": "No change",
+    "detail": "A dashing performer who never hesitates to take another runner gently by the hand. You won't catch her flirting, however. Instead, she helps her dear ponies in her capacity as leader of Ritto Dormitory. As a runner, she hopes to captivate audiences just like her mother, a stage actress. Her ultimate stage: the Triple Crown.",
+    "movie_id": "hcHD615n70w"
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744944239/files/user/character/fujikiseki/fujikiseki_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744944239/files/user/character/fujikiseki/fujikiseki_top.png"
+  },
+  {
+   "subject": "Oguri Cap",
+   "slug": "oguricap",
+   "color": {
+    "main": "#3A7AD2",
+    "sub": "#ECE7E7"
+   },
+   "profile": {
+    "catch": "I'm going to win this for the folks back home... But first, sustenance.",
+    "va": "Tomoyo Takayanagi",
+    "birthday": "Mar 27",
+    "height": "167cm",
+    "weight": "Slight increase (overate)",
+    "detail": "Originally hailing from the countryside, she enrolled in Tracen Academy after dominating the racing scene back home. She works hard to make her hometown proud, but try as she might, her clumsy side always comes out. At the academy, she's known as a fearsome gourmand, able to empty an entire pot of rice in the blink of an eye.",
+    "movie_id": "zR4nC4d43Ig"
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744944401/files/user/character/oguricap/oguricap_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744944401/files/user/character/oguricap/oguricap_top.png"
+  },
+  {
+   "subject": "Gold Ship",
+   "slug": "goldship",
+   "color": {
+    "main": "#DA3C57",
+    "sub": "#E9DA36"
+   },
+   "profile": {
+    "catch": "So long as it's fun, right? Right?!",
+    "va": "Hitomi Ueda",
+    "birthday": "Mar 6",
+    "height": "170cm",
+    "weight": "Unmeasurable",
+    "detail": "An unpredictable firebrand born with an extra helping of free spirit. She's prone to some dramatic swings in mood and motivation—one moment she could be setting up an elaborate punchline, and in the next you would be hard-pressed to get her to move. She seems to get along with anyone and everyone, but it is unclear just how she views her bonds with others. Truly, one could call her Tracen's greatest mischief-maker.",
+    "movie_id": "4Ntt2iHviTk"
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744944608/files/user/character/goldship/goldship_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744944608/files/user/character/goldship/goldship_top.png"
+  },
+  {
+   "subject": "Vodka",
+   "slug": "vodka",
+   "color": {
+    "main": "#D4C200",
+    "sub": "#3DD1D7"
+   },
+   "profile": {
+    "catch": "I've just gotta be the coolest to ever do it!",
+    "va": "Ayaka Ohashi",
+    "birthday": "Apr 4",
+    "height": "165cm",
+    "weight": "No change",
+    "detail": "Dedicated to being the coolest, this Umamusume tries her best to act like a delinquent. She takes after her motorcycle-loving father, emulating his hobbies and attitudes down to the letter. Her grandstanding nature sees her charge daringly into any challenge, never afraid of what she might face. She has a bit of a cat-and-dog relationship with her roommate, Daiwa Scarlet.",
+    "movie_id": "qeaxXgINND8"
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744944761/files/user/character/vodka/vodka_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744944761/files/user/character/vodka/vodka_top.png"
+  },
+  {
+   "subject": "Daiwa Scarlet",
+   "slug": "daiwascarlet",
+   "color": {
+    "main": "#4F64D8",
+    "sub": "#E73472"
+   },
+   "profile": {
+    "catch": "Second-best won't cut it. Everything I do is for the sake of being number one!",
+    "va": "Chisa Kimura",
+    "birthday": "May 13",
+    "height": "163cm",
+    "weight": "Unclear (refused measurement)",
+    "detail": "Unyielding, strong-willed, and cheeky, she wants to be number one at everything she does. She usually plays the role of the perfect, mild-mannered honor student, but the truth is that she hates losing more than anything else. If it'll help her be number one, she'll go through any training—no matter how grueling. She sees her rather showy roommate Vodka as both her motivation and her rival.",
+    "movie_id": "elRaDn1reCw"
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744944627/files/user/character/daiwascarlet/daiwascarlet_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744944627/files/user/character/daiwascarlet/daiwascarlet_top.png"
+  },
+  {
+   "subject": "Taiki Shuttle",
+   "slug": "taikishuttle",
+   "color": {
+    "main": "#73C032",
+    "sub": "#FFAC42"
+   },
+   "profile": {
+    "catch": "BANG! ☆ Who's ready for a round of sharpshootin'?!",
+    "va": "Yuka Otsubo",
+    "birthday": "Mar 23",
+    "height": "172cm",
+    "weight": "Slight increase (but it's no problem!)",
+    "detail": "A cowgirl with a heart as big as her might. As friendly as they come, she's one heck of a hug machine. She tends to get lonely, however, so perhaps that's why she's one heck of a party planner too! Specializing in sprints, her powerful dash has even caught the eye of her friend, Silence Suzuka.",
+    "movie_id": "F6IMfmxjnNg"
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744944734/files/user/character/taikishuttle/taikishuttle_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744944734/files/user/character/taikishuttle/taikishuttle_top.png"
+  }
+ ],
+ "other": [
+  {
+   "subject": "Happy Meek",
+   "slug": "happymeek",
+   "color": {
+    "main": "#729cdb",
+    "sub": "#b8b2b9"
+   },
+   "profile": {
+    "catch": "I’ll run a ton... and win. Yay.",
+    "va": "Miyu Yoshizaki",
+    "detail": "Scatterbrained and absent-minded, she doesn't talk much and spaces out time and time again. It's hard to tell what she's thinking most of the time—probably because she isn't thinking of anything at all. Under the guidance of her trainer, Aoi Kiryuin, she strives to make a name for herself in the Twinkle Series."
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1744275438/files/user/character/happymeek/happymik_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1744275439/files/user/character/happymeek/happymik_top.png"
+  },
+  {
+   "subject": "Bitter Glasse",
+   "slug": "bitterglasse",
+   "color": {
+    "main": "#ed4f44",
+    "sub": "#674445"
+   },
+   "profile": {
+    "catch": "Guts! Glory! And gumptiooon!",
+    "va": "Aino Shimada",
+    "detail": "This Umamusume lives to compete. She boasts tremendous strength and a permanent excess of energy, but her fanatic love of training puts distance between herself and others. Though ill-suited to teamwork, she doesn't let that or anything else get in the way of becoming stronger. Her favorite pastime is seeing how long she can stand the heat of a sauna."
+   },
+   "list_thumb": "https://en-portal.g.kuroco-img.app/v=1779849319/files/user/character/bitterglasse/bitterglasse_list.png",
+   "top_thumb": "https://en-portal.g.kuroco-img.app/v=1779849319/files/user/character/bitterglasse/bitterglasse_top.png"
+  }
+ ]
+}
