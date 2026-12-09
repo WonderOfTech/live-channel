@@ -1,0 +1,26 @@
+{
+  "code": 200,
+  "message": "OK",
+  "tweet": {
+    "id": "1850000000000000002",
+    "url": "https://x.com/umamusume_eng/status/1850000000000000002",
+    "text": "",
+    "created_at": "Tue Dec 09 12:00:00 +0000 2025",
+    "created_timestamp": 1765281600,
+    "author": {
+      "screen_name": "umamusume_eng",
+      "name": "Umamusume: Pretty Derby",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2/avatar.jpg"
+    },
+    "media": {
+      "videos": [
+        { "type": "video", "url": "https://video.twimg.com/v1.mp4", "thumbnail_url": "https://pbs.twimg.com/media/V1.jpg" },
+        { "type": "gif", "url": "https://video.twimg.com/g1.mp4", "thumbnail_url": "https://pbs.twimg.com/media/G1.jpg" }
+      ],
+      "all": [
+        { "type": "video", "url": "https://video.twimg.com/v1.mp4", "thumbnail_url": "https://pbs.twimg.com/media/V1.jpg" },
+        { "type": "gif", "url": "https://video.twimg.com/g1.mp4", "thumbnail_url": "https://pbs.twimg.com/media/G1.jpg" }
+      ]
+    }
+  }
+}
