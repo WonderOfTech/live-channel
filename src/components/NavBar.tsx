@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { to: "/", label: "Trang chủ", end: true },
@@ -18,6 +19,7 @@ export default function NavBar() {
           {l.label}
         </NavLink>
       ))}
+      <ThemeToggle />
     </nav>
   );
 }
