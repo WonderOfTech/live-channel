@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  SHEET_URL, EMPTY_MARK, collectNames, currentSlotIndex, dayIndex, fetchWorklog, weekStart,
+  SHEET_URL, EMPTY_MARK, ERROR_TEXT, collectNames, currentSlotIndex, dayIndex, fetchWorklog, weekStart,
   type WorklogResult,
 } from "../lib/schedule";
 
@@ -57,7 +57,7 @@ export default function Schedule({ now, fetchFn }: Props) {
       </div>
       {!result && <p>Đang tải lịch…</p>}
       {result?.status === "missing" && <p>Chưa có lịch tuần này</p>}
-      {result?.status === "error" && <p>Không đọc được Google Sheet (kiểm tra quyền chia sẻ)</p>}
+      {result?.status === "error" && <p>{ERROR_TEXT}</p>}
       {data && (
         <>
           <p className="muted">{data.title}</p>

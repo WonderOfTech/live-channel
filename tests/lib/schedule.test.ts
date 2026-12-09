@@ -47,6 +47,16 @@ describe("parseWorklog", () => {
     expect(parseWorklog(rows)!.umaday).toBe("Lan");
     expect(parseWorklog(rows)!.slots).toHaveLength(4);
   });
+  it("handles title merged into the header cell", () => {
+    const rows = [
+      ["Worklog 07/12/2026 - 13/12/2026 Khung giờ / Ca", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Umaday"],
+      ...fixtureRows.slice(2),
+    ];
+    const w = parseWorklog(rows)!;
+    expect(w.title).toContain("07/12/2026");
+    expect(w.slots).toHaveLength(4);
+    expect(w.days).toHaveLength(7);
+  });
   it("returns null when header label absent", () => {
     expect(parseWorklog([["Worklog"], ["foo", "bar"]])).toBeNull();
   });
@@ -88,7 +98,7 @@ describe("fetchWorklog", () => {
     const r = await fetchWorklog(d, f as unknown as typeof fetch);
     expect(r.status).toBe("ok");
     expect(f.mock.calls[0][0]).toBe(
-      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("07/12 - 13/12")}`,
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent("07/12 - 13/12")}`,
     );
   });
   it("error on HTML body", async () => {

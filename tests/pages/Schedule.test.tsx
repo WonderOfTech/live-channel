@@ -57,8 +57,8 @@ describe("TodayOnDuty", () => {
     expect(await screen.findByText(/Chrono/)).toBeInTheDocument();
     expect(screen.getByText(/Merlin/)).toBeInTheDocument();
   });
-  it("shows fallback on error", async () => {
+  it("shows sheet error message on error", async () => {
     render(<TodayOnDuty now={NOW} fetchFn={okFetch("<html>") as unknown as typeof fetch} />);
-    expect(await screen.findByText("Chưa có lịch hôm nay")).toBeInTheDocument();
+    expect(await screen.findByText("Không đọc được Google Sheet (kiểm tra quyền chia sẻ)")).toBeInTheDocument();
   });
 });

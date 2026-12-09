@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { dayIndex, fetchWorklog, EMPTY_MARK, type WorklogResult } from "../lib/schedule";
+import { dayIndex, fetchWorklog, EMPTY_MARK, ERROR_TEXT, type WorklogResult } from "../lib/schedule";
 
 type Props = { now?: Date; fetchFn?: typeof fetch };
 
@@ -24,12 +24,14 @@ export default function TodayOnDuty({ now, fetchFn }: Props) {
   return (
     <section className="card on-duty">
       <h2>Hôm nay ai trực</h2>
-      {items.length === 0 ? (
+      {result.status === "error" ? (
+        <p>{ERROR_TEXT}</p>
+      ) : items.length === 0 ? (
         <p>Chưa có lịch hôm nay</p>
       ) : (
         <ul>
-          {items.map((s) => (
-            <li key={s.label}>
+          {items.map((s, i) => (
+            <li key={`${s.label}-${i}`}>
               <strong>{s.label}:</strong> {s.who}
             </li>
           ))}

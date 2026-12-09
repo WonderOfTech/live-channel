@@ -3,6 +3,7 @@ export const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edi
 export const HEADER_LABEL = "Khung giờ / Ca";
 export const UMADAY_LABEL = "Umaday của tuần này:";
 export const EMPTY_MARK = "-";
+export const ERROR_TEXT = "Không đọc được Google Sheet (kiểm tra quyền chia sẻ)";
 
 export type Worklog = { title: string; days: string[]; slots: { label: string; cells: string[] }[]; umaday: string };
 export type WorklogResult = { status: "ok"; data: Worklog } | { status: "missing" } | { status: "error" };
@@ -52,9 +53,12 @@ export function parseCsv(text: string): string[][] {
 const isBlank = (r: string[]) => r.every((c) => c.trim() === "");
 
 export function parseWorklog(rows: string[][]): Worklog | null {
-  const h = rows.findIndex((r) => (r[0] ?? "").trim() === HEADER_LABEL);
+  const first = (r: string[]) => (r[0] ?? "").trim();
+  const h = rows.findIndex((r) => first(r) === HEADER_LABEL || first(r).endsWith(HEADER_LABEL));
   if (h < 0) return null;
-  const title = (rows.find((r) => (r[0] ?? "").trim() !== "")?.[0] ?? "").trim();
+  // Merged case: gviz may glue the title row and the header row into one cell.
+  const merged = first(rows[h]).slice(0, first(rows[h]).length - HEADER_LABEL.length).trim();
+  const title = (rows.slice(0, h).find((r) => first(r) !== "")?.[0] ?? merged).trim();
   const fit = (r: string[]) => Array.from({ length: 7 }, (_, i) => (r[i + 1] ?? "").trim());
   const days = fit(rows[h]);
   const slots: Worklog["slots"] = [];
@@ -75,7 +79,7 @@ export function parseWorklog(rows: string[][]): Worklog | null {
 }
 
 export async function fetchWorklog(d: Date, fetchFn: typeof fetch = fetch): Promise<WorklogResult> {
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(weekTabName(d))}`;
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(weekTabName(d))}`;
   let text: string;
   try {
     const res = await fetchFn(url);
