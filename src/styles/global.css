@@ -102,3 +102,23 @@ a { color: var(--color-primary); }
 .modal h2 { margin-top: 0; }
 .modal label { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.5rem; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.toolbar { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+.toolbar input[type="search"] { flex: 1 1 200px; font: inherit; padding: 0.4rem 0.6rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-bg); color: var(--color-text); }
+.artist-grid, .proof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
+.artist-card { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; text-align: center; text-decoration: none; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--color-border); }
+.avatar-lg { width: 88px; height: 88px; }
+.artist-head { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.artist-head h1 { margin: 0; }
+.artist-head .btn { margin-left: auto; }
+.locked-image { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.proof-thumb { padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; background: none; cursor: pointer; }
+.proof-thumb img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.lightbox-img { max-width: 100%; max-height: 60vh; object-fit: contain; }
+.dropzone { border: 2px dashed var(--color-border); border-radius: var(--radius); padding: 0.75rem; text-align: center; }
+.thumb-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
+.thumb-list li { position: relative; }
+.thumb-list img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }
+.thumb-list .btn { position: absolute; top: -6px; right: -6px; padding: 0 0.4rem; }
+.trash-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.trash-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }

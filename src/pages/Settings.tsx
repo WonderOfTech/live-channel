@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { DEFAULT_THEME, PRESETS, useSystemDark, useTheme, type PresetId, type ThemeColors, type ThemeState } from "../lib/theme";
 
 const MODES: { id: ThemeState["mode"]; label: string }[] = [
@@ -88,6 +89,9 @@ export default function Settings() {
           Khôi phục mặc định
         </button>
       </p>
+
+      <h2>Dữ liệu</h2>
+      <p><Link to="/trash">Thùng rác</Link></p>
     </section>
   );
 }

@@ -146,3 +146,34 @@ export async function getArtist(handle: string): Promise<Artist | null> {
   if (error) throw new ApiError("db", "Không tải được artist");
   return data ? mapArtist(data) : null;
 }
+
+export type Proof = { id: string; note: string | null; uploadedBy: string | null; createdAt: string; url: string };
+export type TrashItem = { table: "posts" | "permission_proofs" | "artists"; id: string; label: string; deletedAt: string };
+
+export async function uploadProof(form: FormData): Promise<{ artist: Artist; proofs: Omit<Proof, "url">[] }> {
+  const res = await callFn<{ artist: any; proofs: any[] }>("upload-proof", form);
+  return { artist: mapArtist({ ...res.artist, proof_count: res.proofs?.length ?? 0 }), proofs: res.proofs ?? [] };
+}
+
+export async function listProofs(handle: string): Promise<Proof[]> {
+  const res = await callFn<{ proofs: Proof[] }>("list-proofs", { handle });
+  return (res.proofs ?? []).filter((p) => safeUrl(p.url));
+}
+
+export async function upsertArtist(url: string, displayName?: string): Promise<Artist> {
+  const res = await callFn<{ artist: any }>("upsert-artist", { url, displayName });
+  return mapArtist(res.artist);
+}
+
+export async function listTrash(): Promise<TrashItem[]> {
+  const res = await callFn<{ items: TrashItem[] }>("restore-item", { list: true });
+  return res.items ?? [];
+}
+
+export async function restoreItem(table: TrashItem["table"], id: string): Promise<void> {
+  await callFn("restore-item", { table, id });
+}
+
+export async function deleteItem(table: TrashItem["table"], id: string): Promise<void> {
+  await callFn("delete-item", { table, id });
+}
