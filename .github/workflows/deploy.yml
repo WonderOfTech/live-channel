@@ -23,6 +23,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Check Supabase config
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL }}
+          KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "::warning::VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY chưa được đặt trong repo variables. Site sẽ được build nhưng các tính năng Supabase sẽ không hoạt động."
+          fi
       - run: npm ci
       - run: npm test
       - run: npm run build

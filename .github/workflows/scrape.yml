@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   scrape:
@@ -21,6 +22,7 @@ jobs:
       # Fails (non-zero) if characters.json would shrink; no --allow-shrink on purpose.
       - run: npm run scrape
       - name: Commit if changed
+        id: commit
         run: |
           git add public/data
           if git diff --cached --quiet; then
@@ -31,3 +33,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(data): cập nhật dữ liệu nhân vật"
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows, so dispatch deploy explicitly.
+      - name: Trigger deploy
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref "${{ github.ref_name }}"

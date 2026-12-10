@@ -28,20 +28,20 @@ Vào Google AI Studio (https://aistudio.google.com/apikey), tạo API key.
 
 ### 6. Cài Supabase CLI và deploy functions
 ```bash
-npm i -g supabase        # hoặc xem hướng dẫn cài CLI của Supabase
-supabase login
-supabase link --project-ref <project-ref>
+# Không cần cài đặt: dùng npx (trên Windows cũng có thể cài bằng scoop, xem docs của Supabase)
+npx supabase login
+npx supabase link --project-ref <project-ref>
 
-supabase secrets set GEMINI_API_KEY=<gemini-key> TEAM_PASSCODE=<mat-khau-nhom>
+npx supabase secrets set GEMINI_API_KEY=<gemini-key> TEAM_PASSCODE=<mat-khau-nhom>
 
-supabase functions deploy add-post
-supabase functions deploy retranslate-post
-supabase functions deploy upsert-artist
-supabase functions deploy upload-proof
-supabase functions deploy list-proofs
-supabase functions deploy delete-item
-supabase functions deploy restore-item
-supabase functions deploy purge-trash
+npx supabase functions deploy add-post
+npx supabase functions deploy retranslate-post
+npx supabase functions deploy upsert-artist
+npx supabase functions deploy upload-proof
+npx supabase functions deploy list-proofs
+npx supabase functions deploy delete-item
+npx supabase functions deploy restore-item
+npx supabase functions deploy purge-trash
 ```
 `supabase/config.toml` đã đặt `verify_jwt = false` cho từng function (xác thực bằng header `x-team-passcode`), nên không cần thêm `--no-verify-jwt`. Nếu CLI của bạn không đọc config, hãy thêm `--no-verify-jwt` vào từng lệnh deploy.
 
@@ -49,7 +49,7 @@ supabase functions deploy purge-trash
 - Tab **Variables**: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
 - Tab **Secrets**: `TEAM_PASSCODE` (cùng giá trị đã đặt ở Supabase)
 
-Sau đó push lên `main` (hoặc chạy tay workflow **Deploy**) để xuất bản site.
+**Hãy đặt xong các biến này trước lần deploy đầu tiên.** Nếu thiếu, workflow vẫn build nhưng hiện cảnh báo và site sẽ báo "Chưa cấu hình Supabase". Sau đó push lên `main` (hoặc chạy tay workflow **Deploy**) để xuất bản site.
 
 ### 8. Chia sẻ Google Sheet worklog
 Mở sheet `1w-RnsChsVtOMnlryi_hcmSSNGZt0vZUnhf5Z6Hkunag` > Chia sẻ > **Anyone with the link: Viewer**. Nếu không, trang Lịch sẽ không tải được.
@@ -59,7 +59,7 @@ Thay `public/loading/runner.svg` bằng ảnh chibi bạn có quyền sử dụn
 
 ## Workflows
 - `deploy.yml`: push `main` -> test, build, deploy Pages.
-- `scrape.yml`: thứ Hai hàng tuần 03:00 UTC (và chạy tay) -> `npm run scrape`, commit `public/data` nếu có thay đổi. Scraper từ chối làm giảm số nhân vật; khi đó workflow báo lỗi để bạn kiểm tra.
+- `scrape.yml`: thứ Hai hàng tuần 03:00 UTC (và chạy tay) -> `npm run scrape`, commit `public/data` nếu có thay đổi, rồi tự kích hoạt workflow Deploy (push bằng `GITHUB_TOKEN` không tự chạy workflow khác nên scrape gọi `gh workflow run deploy.yml`). Scraper từ chối làm giảm số nhân vật; khi đó workflow báo lỗi để bạn kiểm tra.
 - `keepalive.yml`: hằng ngày, ping REST và gọi `purge-trash` để project Free không bị tạm dừng và dọn Thùng rác.
 
 ## Phát triển cục bộ
