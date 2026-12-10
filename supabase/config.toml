@@ -1,0 +1,27 @@
+# Minimal Supabase CLI config. Replace project_id with your own.
+project_id = "kenh-live"
+
+# Auth is our shared team passcode (x-team-passcode), not Supabase JWT.
+[functions.add-post]
+verify_jwt = false
+
+[functions.retranslate-post]
+verify_jwt = false
+
+[functions.upsert-artist]
+verify_jwt = false
+
+[functions.upload-proof]
+verify_jwt = false
+
+[functions.list-proofs]
+verify_jwt = false
+
+[functions.delete-item]
+verify_jwt = false
+
+[functions.restore-item]
+verify_jwt = false
+
+[functions.purge-trash]
+verify_jwt = false
