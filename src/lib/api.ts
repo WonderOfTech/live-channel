@@ -177,3 +177,29 @@ export async function restoreItem(table: TrashItem["table"], id: string): Promis
 export async function deleteItem(table: TrashItem["table"], id: string): Promise<void> {
   await callFn("delete-item", { table, id });
 }
+
+export type AddPostBody = {
+  url: string;
+  source: Post["source"];
+  artistHandle?: string;
+  addedBy?: string;
+  manual?: { text: string; mediaUrls: string[] };
+};
+
+export type PostPreview = Omit<TweetData, "media"> & { media: TweetData["media"] };
+
+/** Fetches the tweet without saving. Returns an existing post instead when the tweet was already saved. */
+export async function previewPost(body: Omit<AddPostBody, "manual">): Promise<{ preview?: PostPreview; post?: Post }> {
+  const res = await callFn<{ preview?: any; post?: unknown }>("add-post", { ...body, preview: true });
+  if (res.post) return { post: mapPost(res.post) };
+  const t = res.preview;
+  const media = Array.isArray(t?.media)
+    ? t.media.filter((m: any) => safeUrl(m?.url)).map((m: any) => ({ ...m, thumb: safeUrl(m.thumb) ?? m.url }))
+    : [];
+  return { preview: { ...t, media } };
+}
+
+export async function addPost(body: AddPostBody): Promise<Post> {
+  const res = await callFn<{ post: unknown }>("add-post", body);
+  return mapPost(res.post);
+}

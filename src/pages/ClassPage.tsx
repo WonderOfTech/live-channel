@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import PageLoading from "../components/PageLoading";
 import { loadClasses, type ClassGroup } from "../lib/characters";
 import { useCharacters } from "../lib/useCharacters";
 import { classLabel, yearLabel } from "../lib/charView";
@@ -25,6 +26,7 @@ export default function ClassPage() {
 
   return (
     <section>
+      <PageLoading loading={classes === null} />
       <h1>Class</h1>
       {error && <p role="alert" className="error">{error}</p>}
       {classes === null && <p className="muted">Đang tải…</p>}

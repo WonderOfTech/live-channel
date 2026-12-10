@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import Home from "../../src/pages/Home";
 import * as api from "../../src/lib/api";
@@ -35,5 +36,19 @@ describe("Home", () => {
     vi.mocked(api.listPosts).mockRejectedValue(new api.ApiError("not_configured", api.NOT_CONFIGURED));
     render(<MemoryRouter><Home /></MemoryRouter>);
     expect(await screen.findByText(/Chưa tải được tin mới/)).toBeInTheDocument();
+  });
+
+  it("reloads posts after deleting a card", async () => {
+    localStorage.setItem("lyc.passcode", "pw");
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    vi.mocked(api.callFn).mockResolvedValue({});
+    vi.mocked(api.listPosts)
+      .mockResolvedValueOnce([mk(1, "uma_jp")]).mockResolvedValueOnce([])
+      .mockResolvedValueOnce([]).mockResolvedValueOnce([]);
+    const user = userEvent.setup();
+    render(<MemoryRouter><Home /></MemoryRouter>);
+    await user.click(await screen.findByRole("button", { name: "Xóa" }));
+    await waitFor(() => expect(screen.queryByRole("article")).not.toBeInTheDocument());
+    expect(screen.getByText("Chưa có bài nào được lưu.")).toBeInTheDocument();
   });
 });

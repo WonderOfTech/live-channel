@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import PageLoading from "../components/PageLoading";
 import CharImage from "../components/CharImage";
 import { useCharacters } from "../lib/useCharacters";
 import { normalizeName } from "../lib/characters";
@@ -21,6 +22,7 @@ export default function Details() {
 
   return (
     <section>
+      <PageLoading loading={chars === null} />
       <h1>Details</h1>
       <div className="toolbar">
         <input type="search" role="searchbox" aria-label="Tìm nhân vật" placeholder="Tìm nhân vật…" value={q} onChange={(e) => setQ(e.target.value)} />

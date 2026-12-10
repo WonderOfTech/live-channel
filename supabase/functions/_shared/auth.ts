@@ -52,7 +52,18 @@ export function clientIp(req: Request): string {
     h.get("cf-connecting-ip")?.trim() ||
     h.get("x-real-ip")?.trim() ||
     h.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (!ip) console.warn("clientIp: no client IP header found; using shared 'unknown' bucket");
   return ip || "unknown";
+}
+
+/** 500 Response when the server-side passcode secret is empty (config error, not a client failure); else null. */
+export function notConfiguredResponse(expected: string): Response | null {
+  if (expected) return null;
+  return errorJson(
+    "not_configured",
+    "Máy chủ chưa được cấu hình mã team (thiếu TEAM_PASSCODE). Hãy báo quản trị viên.",
+    500,
+  );
 }
 
 /** Returns an error Response (401/429) or null when the request is authorised. */

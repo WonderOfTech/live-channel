@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { checkPasscode, clientIp, lockRemainingSec, verifyRequest, type AuthDb } from "../../supabase/functions/_shared/auth.ts";
+import { checkPasscode, clientIp, notConfiguredResponse, lockRemainingSec, verifyRequest, type AuthDb } from "../../supabase/functions/_shared/auth.ts";
 
 const now = new Date("2026-01-01T12:00:00Z");
 const ago = (min: number) => new Date(now.getTime() - min * 60_000);
@@ -86,5 +86,27 @@ describe("clientIp", () => {
     expect(clientIp(r({ "x-real-ip": "2.2.2.2", "x-forwarded-for": "3.3.3.3" }))).toBe("2.2.2.2");
     expect(clientIp(r({ "x-forwarded-for": " 3.3.3.3 , 4.4.4.4" }))).toBe("3.3.3.3");
     expect(clientIp(r({}))).toBe("unknown");
+  });
+});
+
+describe("notConfiguredResponse", () => {
+  it("null when the passcode is set", () => {
+    expect(notConfiguredResponse("secret")).toBeNull();
+  });
+  it("500 not_configured when empty", async () => {
+    const res = notConfiguredResponse("");
+    expect(res!.status).toBe(500);
+    const body = await res!.json();
+    expect(body.error).toBe("not_configured");
+    expect(body.message).toContain("TEAM_PASSCODE");
+  });
+});
+
+describe("clientIp warning", () => {
+  it("warns when it resolves to unknown", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(clientIp(new Request("https://x.test"))).toBe("unknown");
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
   });
 });

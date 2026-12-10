@@ -16,7 +16,7 @@ Settings > Pages > **Source: GitHub Actions**.
 > [Ảnh chụp: cài đặt Pages]
 
 ### 3. Tạo project Supabase
-Vào https://supabase.com, tạo project mới (gói Free). Ghi lại **Project URL** và **anon key** (Settings > API).
+Vào https://supabase.com, tạo project mới (gói Free). Ghi lại **Project URL** và **anon key** (Settings > API; ở giao diện Supabase mới, key này có thể được gọi là **publishable key**).
 
 > [Ảnh chụp: Settings > API]
 
@@ -43,11 +43,12 @@ npx supabase functions deploy delete-item
 npx supabase functions deploy restore-item
 npx supabase functions deploy purge-trash
 ```
+Nên dùng một cụm mật khẩu dài (ít nhất 4 từ) cho `TEAM_PASSCODE`, và chỉ gửi riêng tư cho từng thành viên team (tin nhắn riêng, không đăng nơi công khai). Nếu quên đặt `TEAM_PASSCODE`, các function trả lỗi `not_configured` (500).
 `supabase/config.toml` đã đặt `verify_jwt = false` cho từng function (xác thực bằng header `x-team-passcode`), nên không cần thêm `--no-verify-jwt`. Nếu CLI của bạn không đọc config, hãy thêm `--no-verify-jwt` vào từng lệnh deploy.
 
 ### 7. Cấu hình GitHub (Settings > Secrets and variables > Actions)
 - Tab **Variables**: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
-- Tab **Secrets**: `TEAM_PASSCODE` (cùng giá trị đã đặt ở Supabase)
+- Tab **Secrets**: `TEAM_PASSCODE` (cùng giá trị đã đặt ở Supabase; nếu sai, workflow keepalive sẽ gửi sai mã và làm kích hoạt cơ chế khóa nhập sai)
 
 **Hãy đặt xong các biến này trước lần deploy đầu tiên.** Nếu thiếu, workflow vẫn build nhưng hiện cảnh báo và site sẽ báo "Chưa cấu hình Supabase". Sau đó push lên `main` (hoặc chạy tay workflow **Deploy**) để xuất bản site.
 
@@ -73,8 +74,8 @@ Tạo `.env.local` với `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY` (khôn
 
 ## Kiểm tra sau khi cài đặt
 - [ ] Đã chạy migration `0001_init.sql` không lỗi.
-- [ ] Đã deploy đủ 8 functions.
-- [ ] Xác định header IP mà Supabase thực sự chuyển tiếp (`cf-connecting-ip`, `x-real-ip` hay `x-forwarded-for`) để cơ chế khóa nhập sai passcode đúng người (xem `supabase/functions/_shared/auth.ts`).
+- [ ] Đã deploy đủ 8 functions và đã đặt secret `TEAM_PASSCODE` (cụm mật khẩu dài).
+- [ ] **Bắt buộc:** xác định header IP mà Supabase thực sự chuyển tiếp (`cf-connecting-ip`, `x-real-ip` hay `x-forwarded-for`). Cách làm: tạm thêm `console.log([...req.headers])` vào `clientIp` trong `supabase/functions/_shared/auth.ts`, deploy, gọi một function, xem log (Dashboard > Edge Functions > Logs), rồi gỡ dòng log. Sau đó gửi 6 lần mã sai kèm header giả `x-forwarded-for: 9.9.9.9` (đổi giá trị mỗi lần) và kiểm tra lần thứ 6 vẫn bị khóa; nếu không bị khóa nghĩa là header giả đang được tin, cần đổi thứ tự ưu tiên trong `clientIp`. Nếu log cảnh báo `no client IP header` xuất hiện, mọi người dùng chung một nhóm "unknown" và 5 lần sai của bất kỳ ai sẽ khóa cả team.
 - [ ] Trang Lịch tải được dữ liệu sau khi sheet được chia sẻ.
 - [ ] Thêm một bài JP bằng link.
 - [ ] Thêm một quyền (permission) kèm ảnh.

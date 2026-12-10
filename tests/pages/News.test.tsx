@@ -7,7 +7,7 @@ import type { Post } from "../../src/lib/api";
 
 vi.mock("../../src/lib/api", async () => {
   const actual = await vi.importActual<typeof import("../../src/lib/api")>("../../src/lib/api");
-  return { ...actual, listPosts: vi.fn(), callFn: vi.fn() };
+  return { ...actual, listPosts: vi.fn(), callFn: vi.fn(), previewPost: vi.fn(), addPost: vi.fn() };
 });
 
 const base: Post = {
@@ -22,6 +22,8 @@ beforeEach(() => {
   localStorage.setItem("lyc.passcode", "pw");
   vi.mocked(api.listPosts).mockReset();
   vi.mocked(api.callFn).mockReset();
+  vi.mocked(api.previewPost).mockReset();
+  vi.mocked(api.addPost).mockReset();
 });
 
 describe("News", () => {
@@ -47,6 +49,22 @@ describe("News", () => {
     expect(await screen.findByRole("button", { name: "Dịch lại" })).toBeInTheDocument();
   });
 
+  it("shows who added the post", async () => {
+    vi.mocked(api.listPosts).mockResolvedValue([{ ...base, addedBy: "Lan" }]);
+    render(<News />);
+    expect(await screen.findByText("Thêm bởi Lan")).toBeInTheDocument();
+  });
+
+  it("reloads the list even when retranslate fails", async () => {
+    vi.mocked(api.listPosts).mockResolvedValue([base]);
+    vi.mocked(api.callFn).mockRejectedValue(new api.ApiError("translate_quota", "Hết quota"));
+    const user = userEvent.setup();
+    render(<News />);
+    await user.click(await screen.findByRole("button", { name: "Dịch lại" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Hết quota");
+    await waitFor(() => expect(api.listPosts).toHaveBeenCalledTimes(2));
+  });
+
   it("empty text post shows (Không có chữ)", async () => {
     vi.mocked(api.listPosts).mockResolvedValue([{ ...base, textOriginal: "", textVi: null }]);
     render(<News />);
@@ -55,37 +73,64 @@ describe("News", () => {
 });
 
 describe("AddPostDialog", () => {
-  const open = async () => {
+  const preview = {
+    id: "1", handle: "uma_musu", authorName: "Uma Official", text: "Tweet body", postedAt: "2026-01-01T00:00:00Z",
+    media: [{ type: "photo" as const, url: "https://pbs.twimg.com/a.jpg", thumb: "https://pbs.twimg.com/a_s.jpg" }],
+    url: "https://x.com/uma_musu/status/1",
+  };
+  const open = async (onAdded = vi.fn()) => {
     const user = userEvent.setup();
-    render(<AddPostDialog source="uma_jp" onAdded={vi.fn()} />);
+    render(<AddPostDialog source="uma_jp" onAdded={onAdded} />);
     await user.click(screen.getByRole("button", { name: "Thêm bài" }));
     await user.type(screen.getByLabelText("Link bài đăng X"), "https://x.com/foo/status/1");
     return user;
   };
 
-  it("AddPostDialog shows server message for wrong_source", async () => {
-    vi.mocked(api.callFn).mockRejectedValue(new api.ApiError("wrong_source", "Link này không phải của @uma_musu"));
+  it("previews first, then saves without the preview flag", async () => {
+    vi.mocked(api.previewPost).mockResolvedValue({ preview });
+    vi.mocked(api.addPost).mockResolvedValue({ ...base, createdAt: new Date().toISOString() });
+    const onAdded = vi.fn();
+    const user = await open(onAdded);
+    await user.click(screen.getByRole("button", { name: "Xem trước" }));
+    expect(await screen.findByText("Tweet body")).toBeInTheDocument();
+    expect(screen.getByText("Uma Official", { exact: false })).toBeInTheDocument();
+    expect(screen.getByAltText("Ảnh trong bài")).toHaveAttribute("src", "https://pbs.twimg.com/a_s.jpg");
+    expect(api.addPost).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Lưu" }));
+    await waitFor(() => expect(onAdded).toHaveBeenCalled());
+    expect(api.addPost).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(api.addPost).mock.calls[0][0]).not.toHaveProperty("preview");
+  });
+
+  it("shows server message for wrong_source on preview", async () => {
+    vi.mocked(api.previewPost).mockRejectedValue(new api.ApiError("wrong_source", "Link này không phải của @uma_musu"));
     const user = await open();
-    await user.click(screen.getByRole("button", { name: "Lưu bài" }));
+    await user.click(screen.getByRole("button", { name: "Xem trước" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Link này không phải của @uma_musu");
+    expect(api.addPost).not.toHaveBeenCalled();
   });
 
-  it("when FxTwitter fails (error tweet_unavailable) dialog offers manual text entry", async () => {
-    vi.mocked(api.callFn).mockRejectedValue(new api.ApiError("tweet_unavailable", "Không lấy được bài đăng từ X."));
+  it("when FxTwitter fails dialog offers manual entry, saved without preview", async () => {
+    vi.mocked(api.previewPost).mockRejectedValue(new api.ApiError("fetch_failed", "Không lấy được bài đăng từ X."));
+    vi.mocked(api.addPost).mockResolvedValue({ ...base, createdAt: new Date().toISOString() });
     const user = await open();
-    await user.click(screen.getByRole("button", { name: "Lưu bài" }));
-    expect(await screen.findByLabelText("Nội dung bài (nhập tay)")).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Không lấy được"));
-  });
-
-  it("typing in manual textarea keeps focus and full value", async () => {
-    vi.mocked(api.callFn).mockRejectedValue(new api.ApiError("fetch_failed", "Không lấy được bài đăng từ X."));
-    const user = await open();
-    await user.click(screen.getByRole("button", { name: "Lưu bài" }));
+    await user.click(screen.getByRole("button", { name: "Xem trước" }));
     const ta = await screen.findByLabelText("Nội dung bài (nhập tay)");
     await user.click(ta);
     await user.type(ta, "xin chào");
     expect(ta).toHaveValue("xin chào");
     expect(ta).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Lưu bài" }));
+    await waitFor(() => expect(api.addPost).toHaveBeenCalled());
+    expect(vi.mocked(api.addPost).mock.calls[0][0].manual?.text).toBe("xin chào");
+  });
+
+  it("duplicate returned from preview is reported, not previewed", async () => {
+    vi.mocked(api.previewPost).mockResolvedValue({ post: { ...base, createdAt: "2020-01-01T00:00:00Z" } });
+    const onAdded = vi.fn();
+    const user = await open(onAdded);
+    await user.click(screen.getByRole("button", { name: "Xem trước" }));
+    expect(await screen.findByText("Bài này đã có rồi")).toBeInTheDocument();
+    expect(onAdded).toHaveBeenCalled();
   });
 });

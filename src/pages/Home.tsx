@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import PageLoading from "../components/PageLoading";
 import PostCard from "../components/PostCard";
 import TodayOnDuty from "../components/TodayOnDuty";
 import { listPosts, type Post } from "../lib/api";
@@ -17,6 +18,8 @@ const when = (p: Post) => Date.parse(p.postedAt ?? p.createdAt) || 0;
 export default function Home() {
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [version, setVersion] = useState(0);
+  const reload = useCallback(() => setVersion((v) => v + 1), []);
 
   useEffect(() => {
     let alive = true;
@@ -27,10 +30,11 @@ export default function Home() {
       setPosts(ok.sort((x, y) => when(y) - when(x)).slice(0, 5));
     });
     return () => { alive = false; };
-  }, []);
+  }, [version]);
 
   return (
     <section>
+      <PageLoading loading={posts === null} />
       <h1>Trang chủ</h1>
       <p className="greeting">Chào mừng về Kênh Live của Loves Only You</p>
       <div className="tile-grid">
@@ -46,7 +50,7 @@ export default function Home() {
       {posts === null ? <p className="muted">Đang tải…</p>
         : failed ? <p className="muted">Chưa tải được tin mới (có thể chưa cấu hình Supabase). Bạn vẫn có thể dùng các trang khác.</p>
         : posts.length === 0 ? <p className="muted">Chưa có bài nào được lưu.</p>
-        : <div className="news-posts">{posts.map((p) => <PostCard key={p.id} post={p} onChanged={() => {}} />)}</div>}
+        : <div className="news-posts">{posts.map((p) => <PostCard key={p.id} post={p} onChanged={reload} />)}</div>}
     </section>
   );
 }

@@ -27,15 +27,16 @@ Deno.serve((req) =>
     // Validate every file (size + magic bytes) before touching the db or storage.
     const prepared: { bytes: Uint8Array; ext: string; mime: string }[] = [];
     for (const f of files) {
+      const fname = f.name.slice(0, 60);
       if (f.size > MAX_FILE_BYTES) {
-        throw new HttpError(400, "file_too_large", `Ảnh "${f.name}" quá lớn (tối đa 5MB)`);
+        throw new HttpError(400, "file_too_large", `Ảnh "${fname}" quá lớn (tối đa 5MB)`);
       }
       const bytes = new Uint8Array(await f.arrayBuffer());
       if (bytes.length > MAX_FILE_BYTES) {
-        throw new HttpError(400, "file_too_large", `Ảnh "${f.name}" quá lớn (tối đa 5MB)`);
+        throw new HttpError(400, "file_too_large", `Ảnh "${fname}" quá lớn (tối đa 5MB)`);
       }
       const kind = detectImage(bytes);
-      if (!kind) throw new HttpError(400, "invalid_file_type", `"${f.name}" không phải ảnh JPG, PNG hoặc WebP`);
+      if (!kind) throw new HttpError(400, "invalid_file_type", `"${fname}" không phải ảnh JPG, PNG hoặc WebP`);
       prepared.push({ bytes, ext: kind.ext, mime: kind.mime });
     }
 

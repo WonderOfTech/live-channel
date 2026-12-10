@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import PageLoading from "../components/PageLoading";
 import {
   SHEET_URL, EMPTY_MARK, ERROR_TEXT, collectNames, currentSlotIndex, dayIndex, fetchWorklog, weekStart,
   type WorklogResult,
@@ -40,6 +41,7 @@ export default function Schedule({ now, fetchFn }: Props) {
 
   return (
     <section className="page schedule">
+      <PageLoading loading={!result} />
       <h1>Lịch</h1>
       <div className="schedule-controls">
         <button className="btn" type="button" onClick={() => shift(-7)}>◀ Tuần trước</button>

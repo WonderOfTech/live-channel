@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import PageLoading from "../components/PageLoading";
 import AddPermissionDialog from "./AddPermissionDialog";
 import { listArtists, type Artist } from "../lib/api";
 
@@ -27,6 +28,7 @@ export default function Permissions() {
 
   return (
     <section>
+      <PageLoading loading={artists === null} />
       <h1>Permissions</h1>
       <div className="toolbar">
         <input

@@ -28,9 +28,9 @@ export default function PostCard({ post, onChanged }: Props) {
     setError("");
     if (!(await requirePasscode())) return;
     setBusy(true);
-    try { await fn(); onChanged(); }
+    try { await fn(); }
     catch (e) { setError(e instanceof Error ? e.message : "Có lỗi xảy ra"); }
-    finally { setBusy(false); }
+    finally { setBusy(false); onChanged(); }
   };
 
   const retranslate = () => run(() => callFn("retranslate-post", { id: post.id }));
@@ -50,6 +50,7 @@ export default function PostCard({ post, onChanged }: Props) {
       <header className="post-head">
         {post.authorHandle && <strong>@{post.authorHandle}</strong>}
         <time dateTime={when} title={new Date(when).toLocaleString("vi-VN")}>{relativeTime(when)}</time>
+        {post.addedBy && <span className="muted">Thêm bởi {post.addedBy}</span>}
         {post.tweetUrl && <a href={post.tweetUrl} target="_blank" rel="noreferrer noopener">Xem trên X</a>}
       </header>
 

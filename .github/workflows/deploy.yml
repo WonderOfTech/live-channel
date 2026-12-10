@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -33,6 +33,7 @@ jobs:
           fi
       - run: npm ci
       - run: npm test
+      - run: npx tsc --noEmit -p supabase/functions
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/

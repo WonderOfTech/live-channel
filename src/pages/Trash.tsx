@@ -10,16 +10,19 @@ export default function Trash() {
   const [items, setItems] = useState<TrashItem[] | null>(null);
   const [needPass, setNeedPass] = useState(() => !getPasscode());
   const [error, setError] = useState("");
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const load = useCallback(async () => {
     setError("");
+    setLoadFailed(false);
     try {
       setItems(await listTrash());
       setNeedPass(false);
     } catch (e) {
       const code = e instanceof ApiError ? e.code : "";
       if (code === "wrong" || code === "missing" || code === "locked") setNeedPass(true);
-      setItems([]);
+      setItems(null);
+      setLoadFailed(true);
       setError(e instanceof Error ? e.message : "Không tải được Thùng rác");
     }
   }, []);
@@ -47,6 +50,8 @@ export default function Trash() {
       {error && <p role="alert" className="error">{error}</p>}
       {needPass ? (
         <p><button type="button" className="btn" onClick={unlock}>Nhập mã team để xem</button></p>
+      ) : loadFailed ? (
+        <p><button type="button" className="btn" onClick={() => void load()}>Thử lại</button></p>
       ) : items === null ? (
         <p className="muted">Đang tải…</p>
       ) : items.length === 0 ? (

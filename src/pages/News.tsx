@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import AddPostDialog from "../components/AddPostDialog";
+import PageLoading from "../components/PageLoading";
 import PostCard from "../components/PostCard";
 import XTimeline from "../components/XTimeline";
 import { listPosts, type Post } from "../lib/api";
@@ -30,6 +31,7 @@ export default function News() {
 
   return (
     <section>
+      <PageLoading loading={posts === null} />
       <h1>Tin tức</h1>
       <div role="tablist" className="tabs">
         {TABS.map((t, i) => (

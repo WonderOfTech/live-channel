@@ -68,6 +68,17 @@ Deno.serve((req) =>
     if (tweet && tweet.handle && tweet.handle !== expected) {
       throw new HttpError(400, "wrong_source", wrongSourceMessage(expected));
     }
+    if (body.preview === true) {
+      // Preview only: nothing is saved or translated.
+      if (!tweet) {
+        return errorJson(
+          "fetch_failed",
+          "Không lấy được bài đăng từ X. Bạn có thể nhập tay nội dung và ảnh để lưu bài.",
+          502,
+        );
+      }
+      return json({ preview: tweet });
+    }
     const manual = parseManual(body.manual);
     if (!tweet && !manual) {
       return errorJson(

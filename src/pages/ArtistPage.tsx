@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import AddPostDialog from "../components/AddPostDialog";
+import PageLoading from "../components/PageLoading";
 import LockedImage from "../components/LockedImage";
 import Modal from "../components/Modal";
 import { useRequirePasscode } from "../components/PasscodeDialog";
@@ -20,6 +21,7 @@ export default function ArtistPage() {
   const [proofs, setProofs] = useState<Proof[] | null>(null);
   const [locked, setLocked] = useState(() => !getPasscode());
   const [proofError, setProofError] = useState("");
+  const [proofLoadFailed, setProofLoadFailed] = useState(false);
   const [error, setError] = useState("");
   const [viewing, setViewing] = useState<number | null>(null);
   const [version, setVersion] = useState(0);
@@ -45,12 +47,15 @@ export default function ArtistPage() {
 
   const loadProofs = useCallback(async () => {
     setProofError("");
+    setProofLoadFailed(false);
     try {
       setProofs(await listProofs(handle));
       setLocked(false);
     } catch (e) {
       const code = e instanceof ApiError ? e.code : "";
       if (code === "wrong" || code === "missing" || code === "locked") setLocked(true);
+      setProofs([]);
+      setProofLoadFailed(true);
       setProofError(e instanceof Error ? e.message : "Không tải được minh chứng");
     }
   }, [handle]);
@@ -87,7 +92,7 @@ export default function ArtistPage() {
     }
   };
 
-  if (artist === undefined) return <section><p className="muted">Đang tải…</p></section>;
+  if (artist === undefined) return <section><PageLoading loading /><p className="muted">Đang tải…</p></section>;
   if (artist === null) {
     return (
       <section>
@@ -101,6 +106,7 @@ export default function ArtistPage() {
 
   return (
     <section>
+      <PageLoading loading={posts === null} />
       <p><Link to="/permissions">← Danh sách artist</Link></p>
       <header className="artist-head">
         {artist.avatarUrl && <img className="avatar avatar-lg" src={artist.avatarUrl} alt={`Ảnh đại diện ${artist.displayName}`} />}
@@ -121,6 +127,8 @@ export default function ArtistPage() {
         <LockedImage onUnlock={unlock} />
       ) : proofs === null ? (
         <p className="muted">Đang tải…</p>
+      ) : proofLoadFailed ? (
+        <p><button type="button" className="btn" onClick={() => void loadProofs()}>Thử lại</button></p>
       ) : proofs.length === 0 ? (
         <p className="muted">Chưa có minh chứng nào.</p>
       ) : (
