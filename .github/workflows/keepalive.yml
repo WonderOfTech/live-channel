@@ -1,0 +1,32 @@
+name: Keepalive
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      TEAM_PASSCODE: ${{ secrets.TEAM_PASSCODE }}
+    steps:
+      - name: Ping REST (giữ project không bị tạm dừng)
+        run: |
+          curl --fail --silent --show-error \
+            -H "apikey: $ANON_KEY" \
+            -H "Authorization: Bearer $ANON_KEY" \
+            "$SUPABASE_URL/rest/v1/artists?select=id&limit=1"
+      - name: Purge trash
+        run: |
+          curl --fail --silent --show-error -X POST \
+            -H "Authorization: Bearer $ANON_KEY" \
+            -H "apikey: $ANON_KEY" \
+            -H "x-team-passcode: $TEAM_PASSCODE" \
+            -H "Content-Type: application/json" \
+            -d '{}' \
+            "$SUPABASE_URL/functions/v1/purge-trash"
