@@ -12,7 +12,7 @@ vi.mock("../../src/lib/api", async () => {
   return {
     ...actual,
     listArtists: vi.fn(), getArtist: vi.fn(), listPosts: vi.fn(), listProofs: vi.fn(), uploadProof: vi.fn(),
-    callFn: vi.fn(),
+    upsertArtist: vi.fn(), callFn: vi.fn(),
   };
 });
 vi.mock("../../src/components/XTimeline", () => ({ default: () => <div data-testid="timeline" /> }));
@@ -24,7 +24,7 @@ const artist = (o: Partial<Artist>): Artist => ({
 
 beforeEach(() => {
   localStorage.clear();
-  for (const k of ["listArtists", "getArtist", "listPosts", "listProofs", "uploadProof"] as const) {
+  for (const k of ["listArtists", "getArtist", "listPosts", "listProofs", "uploadProof", "upsertArtist"] as const) {
     (vi.mocked(api[k]) as any).mockReset();
   }
 });
@@ -60,8 +60,36 @@ describe("AddPermissionDialog", () => {
     render(<AddPermissionDialog onDone={vi.fn()} />);
     await user.click(screen.getByRole("button", { name: /Thêm permission/ }));
     await user.type(screen.getByLabelText(/Link X của artist/), "https://x.com/foo/status/123");
-    await user.click(screen.getByRole("button", { name: "Tải lên" }));
+    await user.click(screen.getByRole("button", { name: "Lưu" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/link trang cá nhân/i);
+    expect(api.uploadProof).not.toHaveBeenCalled();
+  });
+
+  it("saves the artist without images (images are optional)", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("lyc.passcode", "pw");
+    vi.mocked(api.upsertArtist).mockResolvedValue(artist({ proofCount: 0 }));
+    const onDone = vi.fn();
+    render(<AddPermissionDialog onDone={onDone} />);
+    await user.click(screen.getByRole("button", { name: /Thêm permission/ }));
+    await user.type(screen.getByLabelText(/Link X của artist/), "https://x.com/nd_dokutokage");
+    await user.type(screen.getByLabelText(/Tên hiển thị/), "ND");
+    await user.click(screen.getByRole("button", { name: "Lưu" }));
+    await waitFor(() => expect(onDone).toHaveBeenCalled());
+    expect(api.upsertArtist).toHaveBeenCalledWith("https://x.com/nd_dokutokage", "ND");
+    expect(api.uploadProof).not.toHaveBeenCalled();
+  });
+
+  it("refuses a note without images instead of dropping it", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("lyc.passcode", "pw");
+    render(<AddPermissionDialog onDone={vi.fn()} />);
+    await user.click(screen.getByRole("button", { name: /Thêm permission/ }));
+    await user.type(screen.getByLabelText(/Link X của artist/), "https://x.com/nd_dokutokage");
+    await user.type(screen.getByLabelText(/Ghi chú/), "Được dịch");
+    await user.click(screen.getByRole("button", { name: "Lưu" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Ghi chú được lưu kèm ảnh/);
+    expect(api.upsertArtist).not.toHaveBeenCalled();
     expect(api.uploadProof).not.toHaveBeenCalled();
   });
 });

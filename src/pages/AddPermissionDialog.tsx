@@ -59,8 +59,27 @@ export default function AddPermissionDialog({ onDone }: { onDone: () => void }) 
       setError("Hãy nhập link trang cá nhân của artist (ví dụ https://x.com/ten_artist), không phải link bài đăng");
       return;
     }
-    if (items.length === 0) { setError("Hãy chọn ít nhất một ảnh minh chứng"); return; }
+    const noImages = items.length === 0;
+    if (noImages && note.trim()) {
+      setError("Ghi chú được lưu kèm ảnh minh chứng. Hãy thêm ảnh hoặc xóa ghi chú.");
+      return;
+    }
     if (!(await requirePasscode())) return;
+    if (noImages) {
+      // No proof images: just create (or update) the artist entry.
+      try {
+        setStage("upload");
+        await upsertArtist(url.trim(), name.trim() || undefined);
+        try { localStorage.setItem(NAME_KEY, me.trim()); } catch { /* storage unavailable */ }
+        setStage("idle");
+        setOpen(false); setUrl(""); setName(""); setNote("");
+        onDone();
+      } catch (err) {
+        setStage("idle");
+        setError(err instanceof ApiError || err instanceof Error ? err.message : "Có lỗi xảy ra");
+      }
+      return;
+    }
     try {
       setStage("compress"); setProgress(0);
       const blobs: Blob[] = [];
@@ -110,7 +129,7 @@ export default function AddPermissionDialog({ onDone }: { onDone: () => void }) 
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => { e.preventDefault(); addFiles(Array.from(e.dataTransfer.files)); }}
           >
-            <p>Kéo thả, dán (Ctrl+V) hoặc chọn ảnh minh chứng</p>
+            <p>Kéo thả, dán (Ctrl+V) hoặc chọn ảnh minh chứng (không bắt buộc)</p>
             <label className="btn btn-ghost">
               Chọn ảnh
               <input
@@ -130,7 +149,7 @@ export default function AddPermissionDialog({ onDone }: { onDone: () => void }) 
             </ul>
           )}
           <label>
-            Ghi chú (phạm vi được phép)
+            Ghi chú (phạm vi được phép, lưu kèm ảnh)
             <textarea rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} disabled={busy} />
           </label>
           <label>
@@ -139,13 +158,13 @@ export default function AddPermissionDialog({ onDone }: { onDone: () => void }) 
           </label>
           {busy && (
             <p role="status">
-              {stage === "compress" ? `Đang nén ảnh… (${progress}/${items.length})` : "Đang tải lên…"}
+              {stage === "compress" ? `Đang nén ảnh… (${progress}/${items.length})` : items.length ? "Đang tải lên…" : "Đang lưu…"}
             </p>
           )}
           {error && <p role="alert" className="error">{error}</p>}
           <div className="modal-actions">
             <button type="button" className="btn btn-ghost" onClick={close} disabled={busy}>Đóng</button>
-            <button type="submit" className="btn" disabled={busy}>Tải lên</button>
+            <button type="submit" className="btn" disabled={busy}>{items.length ? "Tải lên" : "Lưu"}</button>
           </div>
         </form>
       </Modal>
