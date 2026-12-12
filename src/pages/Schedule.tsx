@@ -48,13 +48,23 @@ export default function Schedule({ now, fetchFn }: Props) {
         <button className="btn" type="button" onClick={() => shift(7)}>Tuần sau ▶</button>
         <a href={SHEET_URL} target="_blank" rel="noopener noreferrer">Mở Google Sheet</a>
         {names.length > 0 && (
-          <label>
-            Chỉ xem ca của tôi{" "}
-            <select value={filter} onChange={(e) => onName(e.target.value)}>
-              <option value="">Tất cả</option>
-              {names.map((n) => <option key={n} value={n}>{n}</option>)}
-            </select>
-          </label>
+          <div className="name-filter">
+            <span className="name-filter-label" id="name-filter-label">Chỉ xem ca của</span>
+            <div className="chip-group" role="radiogroup" aria-labelledby="name-filter-label">
+              {["", ...names].map((n) => (
+                <button
+                  key={n || "all"}
+                  type="button"
+                  role="radio"
+                  aria-checked={filter === n}
+                  className={`chip${filter === n ? " chip-active" : ""}`}
+                  onClick={() => onName(n)}
+                >
+                  {n || "Tất cả"}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
       </div>
       {!result && <p>Đang tải lịch…</p>}

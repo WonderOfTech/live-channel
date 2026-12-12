@@ -40,7 +40,10 @@ describe("Schedule page", () => {
     const f = okFetch(toCsv(fixtureRows));
     render(<Schedule now={NOW} fetchFn={f as unknown as typeof fetch} />);
     await screen.findByText("10h trưa");
-    await user.selectOptions(screen.getByLabelText("Chỉ xem ca của tôi"), "Chrono");
+    const group = screen.getByRole("radiogroup", { name: "Chỉ xem ca của" });
+    expect(within(group).getByRole("radio", { name: "Tất cả" })).toHaveAttribute("aria-checked", "true");
+    await user.click(within(group).getByRole("radio", { name: "Chrono" }));
+    expect(within(group).getByRole("radio", { name: "Chrono" })).toHaveAttribute("aria-checked", "true");
     expect(localStorage.getItem("lyc.myName")).toBe("Chrono");
     const rows = screen.getAllByRole("row");
     expect(rows.some((r) => within(r).queryByText("7h sáng"))).toBe(false);
