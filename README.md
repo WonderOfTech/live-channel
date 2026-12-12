@@ -28,20 +28,16 @@ Vào Google AI Studio (https://aistudio.google.com/apikey), tạo API key.
 
 ### 6. Cài Supabase CLI và deploy functions
 ```bash
-# Không cần cài đặt: dùng npx (trên Windows cũng có thể cài bằng scoop, xem docs của Supabase)
+# Supabase CLI v3 đã có sẵn trong devDependencies (sau `npm install`), chạy qua npx
 npx supabase login
 npx supabase link --project-ref <project-ref>
 
-npx supabase secrets set GEMINI_API_KEY=<gemini-key> TEAM_PASSCODE=<mat-khau-nhom>
+# CLI v3 hỏi xác nhận (mặc định No) trước mọi thay đổi trên project; --yes để đồng ý luôn
+npx supabase secrets set GEMINI_API_KEY=<gemini-key> TEAM_PASSCODE=<mat-khau-nhom> --yes
 
-npx supabase functions deploy add-post
-npx supabase functions deploy retranslate-post
-npx supabase functions deploy upsert-artist
-npx supabase functions deploy upload-proof
-npx supabase functions deploy list-proofs
-npx supabase functions deploy delete-item
-npx supabase functions deploy restore-item
-npx supabase functions deploy purge-trash
+# Deploy tất cả function trong supabase/functions
+npx supabase functions deploy --yes
+# Hoặc từng function: npx supabase functions deploy add-post --yes
 ```
 Nên dùng một cụm mật khẩu dài (ít nhất 4 từ) cho `TEAM_PASSCODE`, và chỉ gửi riêng tư cho từng thành viên team (tin nhắn riêng, không đăng nơi công khai). Nếu quên đặt `TEAM_PASSCODE`, các function trả lỗi `not_configured` (500).
 `supabase/config.toml` đã đặt `verify_jwt = false` cho từng function (xác thực bằng header `x-team-passcode`), nên không cần thêm `--no-verify-jwt`. Nếu CLI của bạn không đọc config, hãy thêm `--no-verify-jwt` vào từng lệnh deploy.
@@ -72,10 +68,32 @@ npm run build
 ```
 Tạo `.env.local` với `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY` (không commit).
 
+## Xem log từ terminal (Supabase CLI v3)
+Cần `npx supabase login` và `npx supabase link` trước. Với CLI v3, `logs` mặc định đọc stack local; thêm `--remote` để đọc project đã link.
+```bash
+# Trình xem tương tác (mũi tên chọn, Enter xem chi tiết, L tải thêm, q thoát)
+npx supabase logs --remote
+
+# Log của Edge Functions (console.log / lỗi) trong 1 giờ qua, in ra text một lần
+npx supabase logs --remote --service functions --since 1h --output-format text
+
+# Request tới functions (method | status | URL), ví dụ tìm lỗi 500
+npx supabase logs --remote --service function-edge --since 1h --output-format text
+
+# Lỗi Postgres trong 30 phút qua
+npx supabase logs --remote --service postgres --level error --since 30m
+
+# Tìm theo nội dung (chỉ hosted)
+npx supabase logs --remote --search "no client IP header" --output-format text
+
+# Danh sách nguồn log (service) hỗ trợ
+npx supabase logs sources --remote
+```
+
 ## Kiểm tra sau khi cài đặt
 - [ ] Đã chạy migration `0001_init.sql` không lỗi.
 - [ ] Đã deploy đủ 8 functions và đã đặt secret `TEAM_PASSCODE` (cụm mật khẩu dài).
-- [ ] **Bắt buộc:** xác định header IP mà Supabase thực sự chuyển tiếp (`cf-connecting-ip`, `x-real-ip` hay `x-forwarded-for`). Cách làm: tạm thêm `console.log(["cf-connecting-ip","x-real-ip","x-forwarded-for"].map(h => [h, req.headers.get(h)]))` (chỉ log các header IP, không log toàn bộ header vì sẽ lộ `x-team-passcode` và `Authorization`) vào `clientIp` trong `supabase/functions/_shared/auth.ts`, deploy, gọi một function, xem log (Dashboard > Edge Functions > Logs), rồi gỡ dòng log. Sau đó gửi 6 lần mã sai kèm header giả `x-forwarded-for: 9.9.9.9` (đổi giá trị mỗi lần) và kiểm tra lần thứ 6 vẫn bị khóa; nếu không bị khóa nghĩa là header giả đang được tin, cần đổi thứ tự ưu tiên trong `clientIp`. Nếu log cảnh báo `no client IP header` xuất hiện, mọi người dùng chung một nhóm "unknown" và 5 lần sai của bất kỳ ai sẽ khóa cả team.
+- [ ] **Bắt buộc:** xác định header IP mà Supabase thực sự chuyển tiếp (`cf-connecting-ip`, `x-real-ip` hay `x-forwarded-for`). Cách làm: tạm thêm `console.log(["cf-connecting-ip","x-real-ip","x-forwarded-for"].map(h => [h, req.headers.get(h)]))` (chỉ log các header IP, không log toàn bộ header vì sẽ lộ `x-team-passcode` và `Authorization`) vào `clientIp` trong `supabase/functions/_shared/auth.ts`, deploy, gọi một function, xem log (Dashboard > Edge Functions > Logs, hoặc `npx supabase logs --remote --service functions --since 15m --output-format text`), rồi gỡ dòng log. Sau đó gửi 6 lần mã sai kèm header giả `x-forwarded-for: 9.9.9.9` (đổi giá trị mỗi lần) và kiểm tra lần thứ 6 vẫn bị khóa; nếu không bị khóa nghĩa là header giả đang được tin, cần đổi thứ tự ưu tiên trong `clientIp`. Nếu log cảnh báo `no client IP header` xuất hiện, mọi người dùng chung một nhóm "unknown" và 5 lần sai của bất kỳ ai sẽ khóa cả team.
 - [ ] Trang Lịch tải được dữ liệu sau khi sheet được chia sẻ.
 - [ ] Thêm một bài JP bằng link.
 - [ ] Thêm một quyền (permission) kèm ảnh.

@@ -1,4 +1,4 @@
--- Kênh Live: initial schema. Run once in the Supabase SQL editor (or via `supabase db push`).
+-- Kênh Live: initial schema. Run once in the Supabase SQL editor (or via `supabase db push --remote --yes`).
 
 create extension if not exists pgcrypto;
 
