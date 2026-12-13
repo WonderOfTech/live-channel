@@ -4,6 +4,7 @@ import PageLoading from "../components/PageLoading";
 import CharImage from "../components/CharImage";
 import { useCharacters } from "../lib/useCharacters";
 import { normalizeName } from "../lib/characters";
+import { dormLabel } from "../lib/charView";
 
 export default function Details() {
   const { chars, error } = useCharacters();
@@ -26,12 +27,30 @@ export default function Details() {
       <h1>Details</h1>
       <div className="toolbar">
         <input type="search" role="searchbox" aria-label="Tìm nhân vật" placeholder="Tìm nhân vật…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <label>Ký túc xá{" "}
-          <select value={dorm} onChange={(e) => setDorm(e.target.value)}>
-            <option value="">Tất cả</option>
-            {dorms.map((d) => <option key={d} value={d}>{d}</option>)}
-          </select>
-        </label>
+        {dorms.length > 0 && (
+          <div className="name-filter">
+            <span className="name-filter-label" id="dorm-filter-label">Ký túc xá</span>
+            <div className="chip-group" role="radiogroup" aria-labelledby="dorm-filter-label">
+              {["", ...dorms].map((d) => {
+                const { name, note } = d ? dormLabel(d) : { name: "Tất cả", note: undefined };
+                return (
+                  <button
+                    key={d || "all"}
+                    type="button"
+                    role="radio"
+                    aria-checked={dorm === d}
+                    title={note ? d : undefined}
+                    className={`chip${dorm === d ? " chip-active" : ""}`}
+                    onClick={() => setDorm(d)}
+                  >
+                    {name}
+                    {note && <>{" "}<span className="chip-note">({note})</span></>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
       {error && <p role="alert" className="error">{error}</p>}
       {chars === null ? <p className="muted">Đang tải…</p>

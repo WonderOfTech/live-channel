@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import Details from "../../src/pages/Details";
@@ -16,6 +16,7 @@ const list: Character[] = [
   { slug: "special-week", nameEn: "Special Week", nameJp: "スペシャルウィーク", image: "data/img/special-week.webp", dorm: "Miho", year: "高等部1年", schoolClass: "A組", birthday: "May 2",
     sources: [{ name: "wiki", url: "https://umamusu.wiki/Special_Week" }, { name: "official", url: "https://umamusume.com/characters" }] },
   { slug: "oguri-cap", nameEn: "Oguri Cap", image: "https://x.test/o.png", dorm: "Ritto", sources: [] },
+  { slug: "loner", nameEn: "Loner Uma", image: "x.png", dorm: "一人暮らし", sources: [] },
 ];
 
 beforeEach(() => {
@@ -38,9 +39,22 @@ describe("Details", () => {
   it("filters by dorm (options derived from data)", async () => {
     render(<MemoryRouter><Details /></MemoryRouter>);
     await screen.findByText("Oguri Cap");
-    await userEvent.selectOptions(screen.getByLabelText("Ký túc xá"), "Ritto");
+    const group = screen.getByRole("radiogroup", { name: "Ký túc xá" });
+    expect(within(group).getByRole("radio", { name: "Tất cả" })).toHaveAttribute("aria-checked", "true");
+    await userEvent.click(within(group).getByRole("radio", { name: "Ritto" }));
+    expect(within(group).getByRole("radio", { name: "Ritto" })).toHaveAttribute("aria-checked", "true");
     expect(screen.queryByText("Special Week")).not.toBeInTheDocument();
     expect(screen.getByText("Oguri Cap")).toBeInTheDocument();
+  });
+
+  it("shows Japanese dorm names as romaji with a Vietnamese note", async () => {
+    render(<MemoryRouter><Details /></MemoryRouter>);
+    await screen.findByText("Oguri Cap");
+    const chip = screen.getByRole("radio", { name: "Hitorigurashi (Sống một mình)" });
+    expect(chip).toHaveAttribute("title", "一人暮らし");
+    await userEvent.click(chip);
+    expect(screen.getByText("Loner Uma")).toBeInTheDocument();
+    expect(screen.queryByText("Oguri Cap")).not.toBeInTheDocument();
   });
 
   it("prefixes relative image paths with BASE_URL", async () => {

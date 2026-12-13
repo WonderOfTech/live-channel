@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import CharImage from "../components/CharImage";
 import { useCharacters } from "../lib/useCharacters";
-import { SOURCE_LABELS, classLabel, yearLabel } from "../lib/charView";
+import { SOURCE_LABELS, classLabel, formatDorm, yearLabel } from "../lib/charView";
 
 export default function CharacterPage() {
   const { slug } = useParams();
@@ -21,7 +21,7 @@ export default function CharacterPage() {
   }
   const rows: [string, string | undefined][] = [
     ["Tên tiếng Nhật", c.nameJp], ["Seiyuu", c.voiceActor], ["Sinh nhật", c.birthday], ["Chiều cao", c.height],
-    ["Số đo ba vòng", c.threeSizes], ["Ký túc xá", c.dorm],
+    ["Số đo ba vòng", c.threeSizes], ["Ký túc xá", c.dorm && formatDorm(c.dorm)],
     ["Khối", c.year ? yearLabel(c.year) : undefined], ["Lớp", c.schoolClass ? classLabel(c.schoolClass) : undefined],
   ];
   return (
