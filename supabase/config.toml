@@ -25,3 +25,6 @@ verify_jwt = false
 
 [functions.purge-trash]
 verify_jwt = false
+
+[functions.register-shift]
+verify_jwt = false

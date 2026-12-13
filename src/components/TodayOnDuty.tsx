@@ -29,13 +29,14 @@ export default function TodayOnDuty({ now, fetchFn }: Props) {
       ) : items.length === 0 ? (
         <p>Chưa có lịch hôm nay</p>
       ) : (
-        <ul>
+        <ol className="lanes">
           {items.map((s, i) => (
-            <li key={`${s.label}-${i}`}>
-              <strong>{s.label}:</strong> {s.who}
+            <li key={`${s.label}-${i}`} className="lane">
+              <span className="lane-gate">{s.label}</span>
+              <span className="lane-who">{s.who}</span>
             </li>
           ))}
-        </ul>
+        </ol>
       )}
     </section>
   );
