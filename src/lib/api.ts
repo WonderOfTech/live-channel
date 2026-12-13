@@ -165,6 +165,13 @@ export async function upsertArtist(url: string, displayName?: string): Promise<A
   return mapArtist(res.artist);
 }
 
+export type ShiftRequest = { tab: string; day: number; slot: string; name: string };
+
+/** Writes `name` into the empty worklog cell (tab, day, slot) of the Google Sheet. */
+export async function registerShift(body: ShiftRequest): Promise<void> {
+  await callFn("register-shift", body);
+}
+
 export async function listTrash(): Promise<TrashItem[]> {
   const res = await callFn<{ items: TrashItem[] }>("restore-item", { list: true });
   return res.items ?? [];

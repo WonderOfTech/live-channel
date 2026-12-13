@@ -117,6 +117,16 @@ export function currentSlotIndex(labels: string[], nowHour: number): number {
   return best >= 0 ? best : next;
 }
 
+/** A cell anyone can sign up for: truly empty ("-" means "no shift here"). */
+export const isFreeCell = (c: string) => c.trim() === "";
+
+/** True when day `i` (Mon=0) of the week containing `anchor` is before `today`'s date. */
+export function isPastDay(anchor: Date, i: number, today: Date): boolean {
+  const s = weekStart(anchor);
+  const d = new Date(s.getFullYear(), s.getMonth(), s.getDate() + i);
+  return d < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+}
+
 export function collectNames(w: Worklog): string[] {
   const set = new Set<string>();
   for (const s of w.slots) for (const c of s.cells) if (c && c !== EMPTY_MARK) set.add(c);

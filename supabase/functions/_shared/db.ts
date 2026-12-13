@@ -36,6 +36,13 @@ export function teamPasscode(): string {
   return Deno.env.get("TEAM_PASSCODE") ?? "";
 }
 
+export function sheetScriptConfig(): { url: string; secret: string } {
+  return {
+    url: Deno.env.get("SHEET_SCRIPT_URL") ?? "",
+    secret: Deno.env.get("SHEET_SCRIPT_SECRET") ?? "",
+  };
+}
+
 export function geminiConfig(): { apiKey: string; model: string } {
   return {
     apiKey: Deno.env.get("GEMINI_API_KEY") ?? "",

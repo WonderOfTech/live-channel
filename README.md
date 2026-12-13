@@ -51,7 +51,20 @@ Nên dùng một cụm mật khẩu dài (ít nhất 4 từ) cho `TEAM_PASSCODE`
 ### 8. Chia sẻ Google Sheet worklog
 Mở sheet `1w-RnsChsVtOMnlryi_hcmSSNGZt0vZUnhf5Z6Hkunag` > Chia sẻ > **Anyone with the link: Viewer**. Nếu không, trang Lịch sẽ không tải được.
 
-### 9. Thay ảnh chibi loading
+### 9. Bật đăng ký lịch (ghi vào Google Sheet)
+Nút "Đăng ký ca" trên trang Lịch ghi tên vào ô trống của tab tuần qua một Google Apps Script (chạy bằng tài khoản chủ sheet, sheet vẫn chỉ cho xem công khai). Ô đã có tên hoặc có "-" sẽ không bị ghi đè.
+
+1. Mở sheet > **Extensions > Apps Script**, dán toàn bộ nội dung `google-apps-script/dang-ky-lich.gs`, lưu.
+2. **Project Settings > Script Properties**: thêm `SECRET` = một chuỗi ngẫu nhiên dài (tự tạo, ví dụ `openssl rand -hex 32`).
+3. **Deploy > New deployment > Web app**: Execute as **Me**, Who has access **Anyone**. Cấp quyền, rồi copy URL `.../exec`.
+4. Đặt secret cho function và deploy:
+```bash
+npx supabase secrets set SHEET_SCRIPT_URL=<url .../exec> SHEET_SCRIPT_SECRET=<cùng giá trị SECRET> --yes
+npx supabase functions deploy register-shift --yes
+```
+Sửa script sau này: **Deploy > Manage deployments > Edit > New version** để giữ nguyên URL.
+
+### 10. Thay ảnh chibi loading
 Thay `public/loading/runner.svg` bằng ảnh chibi bạn có quyền sử dụng.
 
 ## Workflows
@@ -92,9 +105,10 @@ npx supabase logs sources --remote
 
 ## Kiểm tra sau khi cài đặt
 - [ ] Đã chạy migration `0001_init.sql` không lỗi.
-- [ ] Đã deploy đủ 8 functions và đã đặt secret `TEAM_PASSCODE` (cụm mật khẩu dài).
+- [ ] Đã deploy đủ 9 functions và đã đặt secret `TEAM_PASSCODE` (cụm mật khẩu dài).
 - [ ] **Bắt buộc:** xác định header IP mà Supabase thực sự chuyển tiếp (`cf-connecting-ip`, `x-real-ip` hay `x-forwarded-for`). Cách làm: tạm thêm `console.log(["cf-connecting-ip","x-real-ip","x-forwarded-for"].map(h => [h, req.headers.get(h)]))` (chỉ log các header IP, không log toàn bộ header vì sẽ lộ `x-team-passcode` và `Authorization`) vào `clientIp` trong `supabase/functions/_shared/auth.ts`, deploy, gọi một function, xem log (Dashboard > Edge Functions > Logs, hoặc `npx supabase logs --remote --service functions --since 15m --output-format text`), rồi gỡ dòng log. Sau đó gửi 6 lần mã sai kèm header giả `x-forwarded-for: 9.9.9.9` (đổi giá trị mỗi lần) và kiểm tra lần thứ 6 vẫn bị khóa; nếu không bị khóa nghĩa là header giả đang được tin, cần đổi thứ tự ưu tiên trong `clientIp`. Nếu log cảnh báo `no client IP header` xuất hiện, mọi người dùng chung một nhóm "unknown" và 5 lần sai của bất kỳ ai sẽ khóa cả team.
 - [ ] Trang Lịch tải được dữ liệu sau khi sheet được chia sẻ.
+- [ ] Đăng ký thử một ca trống trên trang Lịch, tên hiện ra trong sheet (cần bước 9).
 - [ ] Thêm một bài JP bằng link.
 - [ ] Thêm một quyền (permission) kèm ảnh.
 - [ ] Xem proofs bằng passcode.

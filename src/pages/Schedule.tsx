@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import PageLoading from "../components/PageLoading";
 import {
-  SHEET_URL, EMPTY_MARK, ERROR_TEXT, collectNames, currentSlotIndex, dayIndex, fetchWorklog, weekStart,
-  type WorklogResult,
+  SHEET_URL, EMPTY_MARK, ERROR_TEXT, collectNames, currentSlotIndex, dayIndex, fetchWorklog, isFreeCell, isPastDay,
+  weekStart, weekTabName, type WorklogResult,
 } from "../lib/schedule";
+import RegisterShiftDialog, { type ShiftTarget } from "./RegisterShiftDialog";
 
 const NAME_KEY = "lyc.myName";
 
@@ -18,10 +19,14 @@ export default function Schedule({ now, fetchFn }: Props) {
   const [anchor, setAnchor] = useState(today);
   const [result, setResult] = useState<WorklogResult | null>(null);
   const [myName, setMyName] = useState(readName);
+  const [regOpen, setRegOpen] = useState(false);
+  const [regTarget, setRegTarget] = useState<ShiftTarget | null>(null);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     let alive = true;
     setResult(null);
+    setNotice("");
     fetchWorklog(anchor, fetchFn).then((r) => alive && setResult(r));
     return () => { alive = false; };
   }, [anchor, fetchFn]);
@@ -38,6 +43,20 @@ export default function Schedule({ now, fetchFn }: Props) {
   const todayCol = isThisWeek ? dayIndex(today) : -1;
   const currentIdx = data && isThisWeek ? currentSlotIndex(data.slots.map((s) => s.label), today.getHours()) : -1;
   const filter = myName && names.includes(myName) ? myName : "";
+  const openDays = data ? data.days.map((d, i) => (d && !isPastDay(anchor, i, today) ? i : -1)).filter((i) => i >= 0) : [];
+  const canRegister = (si: number, i: number) => openDays.includes(i) && isFreeCell(data?.slots[si].cells[i] ?? "-");
+
+  const openRegister = (t: ShiftTarget | null) => { setRegTarget(t); setNotice(""); setRegOpen(true); };
+  const onRegistered = (t: ShiftTarget, name: string) => {
+    setRegOpen(false);
+    setResult((r) => {
+      if (r?.status !== "ok") return r;
+      const slots = r.data.slots.map((s, si) =>
+        si === t.slot ? { ...s, cells: s.cells.map((c, i) => (i === t.day ? name : c)) } : s);
+      return { status: "ok", data: { ...r.data, slots } };
+    });
+    if (data) setNotice(`Đã đăng ký ${data.slots[t.slot].label} – ${data.days[t.day]} cho ${name}`);
+  };
 
   return (
     <section className="page schedule">
@@ -47,6 +66,9 @@ export default function Schedule({ now, fetchFn }: Props) {
         <button className="btn" type="button" onClick={() => shift(-7)}>◀ Tuần trước</button>
         <button className="btn" type="button" onClick={() => shift(7)}>Tuần sau ▶</button>
         <a href={SHEET_URL} target="_blank" rel="noopener noreferrer">Mở Google Sheet</a>
+        {data && openDays.length > 0 && (
+          <button className="btn btn-ghost" type="button" onClick={() => openRegister(null)}>+ Đăng ký ca</button>
+        )}
         {names.length > 0 && (
           <div className="name-filter">
             <span className="name-filter-label" id="name-filter-label">Chỉ xem ca của</span>
@@ -67,6 +89,7 @@ export default function Schedule({ now, fetchFn }: Props) {
           </div>
         )}
       </div>
+      {notice && <p className="notice" role="status">{notice}</p>}
       {!result && <p>Đang tải lịch…</p>}
       {result?.status === "missing" && <p>Chưa có lịch tuần này</p>}
       {result?.status === "error" && <p>{ERROR_TEXT}</p>}
@@ -91,6 +114,20 @@ export default function Schedule({ now, fetchFn }: Props) {
                       <th scope="row">{s.label}</th>
                       {s.cells.map((c, i) => {
                         const cls = [i === todayCol ? "today" : "", c === EMPTY_MARK ? "muted" : ""].filter(Boolean).join(" ");
+                        if (canRegister(si, i)) {
+                          return (
+                            <td key={i} className={[cls, "free"].filter(Boolean).join(" ")}>
+                              <button
+                                type="button"
+                                className="cell-register"
+                                aria-label={`Đăng ký ${s.label} – ${data.days[i]}`}
+                                onClick={() => openRegister({ day: i, slot: si })}
+                              >
+                                + Đăng ký
+                              </button>
+                            </td>
+                          );
+                        }
                         return <td key={i} className={cls || undefined}>{c}</td>;
                       })}
                     </tr>
@@ -100,6 +137,17 @@ export default function Schedule({ now, fetchFn }: Props) {
             </table>
           </div>
           {data.umaday && <p>Umaday của tuần này: <strong>{data.umaday}</strong></p>}
+          <RegisterShiftDialog
+            open={regOpen}
+            data={data}
+            tab={weekTabName(anchor)}
+            openDays={openDays}
+            names={names}
+            defaultName={myName}
+            initial={regTarget}
+            onClose={() => setRegOpen(false)}
+            onDone={onRegistered}
+          />
         </>
       )}
     </section>

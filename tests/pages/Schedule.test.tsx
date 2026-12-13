@@ -3,13 +3,22 @@ import userEvent from "@testing-library/user-event";
 import Schedule from "../../src/pages/Schedule";
 import TodayOnDuty from "../../src/components/TodayOnDuty";
 import { fixtureRows } from "../fixtures/worklog";
+import * as api from "../../src/lib/api";
+
+vi.mock("../../src/lib/api", async () => {
+  const actual = await vi.importActual<typeof import("../../src/lib/api")>("../../src/lib/api");
+  return { ...actual, registerShift: vi.fn() };
+});
 
 const toCsv = (rows: string[][]) => rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
 const okFetch = (body: string) =>
   vi.fn((_url: string) => Promise.resolve({ ok: true, text: () => Promise.resolve(body) } as Response));
 const NOW = new Date(2026, 11, 9, 11, 0); // Wednesday 11:00
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  vi.mocked(api.registerShift).mockReset();
+});
 
 describe("Schedule page", () => {
   it("renders heading immediately and the table after load", async () => {
@@ -51,6 +60,59 @@ describe("Schedule page", () => {
     await user.click(screen.getByRole("button", { name: "◀ Tuần trước" }));
     expect(f).toHaveBeenCalledTimes(2);
     expect(String(f.mock.calls[1][0])).toContain(encodeURIComponent("30/11 - 06/12"));
+  });
+});
+
+describe("Schedule sign-up", () => {
+  const renderPage = async () => {
+    render(<Schedule now={NOW} fetchFn={okFetch(toCsv(fixtureRows)) as unknown as typeof fetch} />);
+    await screen.findByText("10h trưa");
+  };
+
+  it("offers sign-up only on empty cells of today or later", async () => {
+    await renderPage();
+    expect(screen.getByRole("button", { name: "Đăng ký 10h trưa – Thứ 6" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Đăng ký 10h trưa – Umaday" })).toBeInTheDocument();
+    // "-" means no shift; filled cells are not offered.
+    expect(screen.queryByRole("button", { name: "Đăng ký 17h (Riêng Umaday) – Thứ 6" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Đăng ký 7h sáng/ })).toBeNull();
+  });
+
+  it("registers a cell, writes the name and shows a notice", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("lyc.passcode", "pass");
+    vi.mocked(api.registerShift).mockResolvedValue(undefined);
+    await renderPage();
+    await user.click(screen.getByRole("button", { name: "Đăng ký 10h trưa – Thứ 6" }));
+    const dialog = await screen.findByRole("dialog", { name: "Đăng ký ca trực" });
+    expect(within(dialog).getByLabelText("Ngày")).toHaveValue("4");
+    await user.type(within(dialog).getByLabelText("Tên của bạn"), "Merlin");
+    await user.click(within(dialog).getByRole("button", { name: "Đăng ký" }));
+    expect(api.registerShift).toHaveBeenCalledWith({ tab: "07/12 - 13/12", day: 4, slot: "10h trưa", name: "Merlin" });
+    expect(await screen.findByRole("status")).toHaveTextContent("Đã đăng ký 10h trưa – Thứ 6 cho Merlin");
+    expect(screen.queryByRole("button", { name: "Đăng ký 10h trưa – Thứ 6" })).toBeNull();
+  });
+
+  it("shows the server error and keeps the dialog open", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("lyc.passcode", "pass");
+    vi.mocked(api.registerShift).mockRejectedValue(new api.ApiError("taken", "Ô này đã có người đăng ký: Chrono"));
+    await renderPage();
+    await user.click(screen.getByRole("button", { name: "+ Đăng ký ca" }));
+    const dialog = await screen.findByRole("dialog", { name: "Đăng ký ca trực" });
+    await user.type(within(dialog).getByLabelText("Tên của bạn"), "Merlin");
+    await user.click(within(dialog).getByRole("button", { name: "Đăng ký" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("Ô này đã có người đăng ký: Chrono");
+  });
+
+  it("requires a name", async () => {
+    const user = userEvent.setup();
+    await renderPage();
+    await user.click(screen.getByRole("button", { name: "Đăng ký 10h trưa – Thứ 6" }));
+    const dialog = await screen.findByRole("dialog", { name: "Đăng ký ca trực" });
+    await user.click(within(dialog).getByRole("button", { name: "Đăng ký" }));
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("Hãy nhập tên của bạn");
+    expect(api.registerShift).not.toHaveBeenCalled();
   });
 });
 
