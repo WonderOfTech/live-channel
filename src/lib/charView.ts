@@ -16,6 +16,22 @@ export function classLabel(name: string): string {
   return m ? `${name} (Lớp ${m[1]})` : name;
 }
 
+/** Japanese dorm values from the data: romaji + Vietnamese gloss. Latin names (Miho, Ritto) pass through. */
+const DORM_LABELS: Record<string, { romaji: string; vi: string }> = {
+  "一人暮らし": { romaji: "Hitorigurashi", vi: "Sống một mình" },
+};
+
+export function dormLabel(dorm: string): { name: string; note?: string } {
+  const l = DORM_LABELS[dorm.trim()];
+  return l ? { name: l.romaji, note: l.vi } : { name: dorm };
+}
+
+/** "Hitorigurashi (Sống một mình)" */
+export function formatDorm(dorm: string): string {
+  const { name, note } = dormLabel(dorm);
+  return note ? `${name} (${note})` : name;
+}
+
 /** Relative paths get the Vite base prefix; absolute http(s) URLs are untouched. */
 export function imageSrc(path: string): string {
   if (!path || /^(https?:)?\/\//.test(path) || path.startsWith("data:")) return path;
