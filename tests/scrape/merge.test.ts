@@ -123,4 +123,27 @@ describe("merge", () => {
     const out = merge({ ...empty, tools: [{ nameEn: "C Three", image: "c.png", sources: src("tools") }] }, previous);
     expect(out.map((c) => c.slug).sort()).toEqual(["a-one", "c-three"]);
   });
+
+  it("keeps a tools-only character when tools fails but wiki still lists it", () => {
+    const previous: Character[] = [
+      { slug: "special-week", nameEn: "Special Week", image: "o.png", sources: [...src("official"), ...src("tools"), ...src("wiki")] },
+      { slug: "gold-ship", nameEn: "Gold Ship", image: "t.png", height: "170cm", sources: [...src("tools"), ...src("wiki")] },
+    ];
+    const out = merge(
+      {
+        ...empty,
+        official: [{ nameEn: "Special Week", image: "o.png", sources: src("official") }],
+        wiki: [
+          { nameEn: "Special Week", image: "w.png", sources: src("wiki") },
+          { nameEn: "Gold Ship", image: "w2.png", sources: src("wiki") },
+          { nameEn: "Some Horse", image: "h.png", sources: src("wiki") },
+        ],
+      },
+      previous,
+    );
+    expect(out.map((c) => c.slug)).toEqual(["gold-ship", "special-week"]);
+    const gold = out.find((c) => c.slug === "gold-ship")!;
+    expect(gold.height).toBe("170cm");
+    expect(gold.sources.map((s) => s.name)).toEqual(["tools", "wiki"]);
+  });
 });
