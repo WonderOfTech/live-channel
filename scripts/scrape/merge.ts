@@ -48,8 +48,14 @@ export function merge(perSource: Record<SourceName, Scraped[]>, previous: Charac
   const FALLBACK_SOURCES: SourceName[] = ["official", "tools"];
   for (const p of previous) {
     const keys = keysOf({ key: p.slug, nameEn: p.nameEn });
-    if (find(keys)) continue;
     const lostToFailure = p.sources.some((s) => FALLBACK_SOURCES.includes(s.name) && failed.includes(s.name));
+    const existing = find(keys);
+    if (existing) {
+      // Still found, but only via wiki/fandom: the playable filter below would drop it although the official/tools
+      // source that made it playable just failed this run. Keep it, like a character no source found at all.
+      if (lostToFailure && !existing.layers.has("official") && !existing.layers.has("tools")) existing.rescued = true;
+      continue;
+    }
     if (!lostToFailure) continue; // its sources answered without it (or it was never official/tools): drop
     const g: Group = { keys: new Set(), layers: new Map(), rescued: true };
     groups.push(g);
