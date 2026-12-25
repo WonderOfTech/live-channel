@@ -207,3 +207,42 @@ a { color: var(--color-primary); }
 .tile strong { font-family: "Baloo 2", "Be Vietnam Pro", sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--color-primary); }
 .tile:hover { border-color: var(--color-primary); }
 @media (prefers-reduced-motion: reduce) { .char-card, .tile, .navbar a { transition: none; } .char-card:hover { transform: none; } }
+.chip:disabled { cursor: default; }
+.chip:disabled:not(.chip-active) { opacity: 0.6; }
+.wheel-kinds { margin: 0.5rem 0 1rem; }
+.wheel-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 1.5rem; align-items: start; }
+@media (max-width: 760px) { .wheel-layout { grid-template-columns: minmax(0, 1fr); } }
+.wheel-main { overflow-x: clip; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.wheel-readout { min-height: 88px; width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; }
+.wheel-name { font-family: "Baloo 2", "Be Vietnam Pro", sans-serif; font-size: 1.75rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.wheel-result { display: flex; align-items: center; gap: 1rem; text-align: left; }
+.wheel-result > div:last-child { display: flex; flex-direction: column; }
+.wheel-result .wheel-result-img { width: 88px; flex: 0 0 auto; background: var(--color-surface); }
+.wheel-box { position: relative; width: min(100%, 540px, max(300px, 58vh)); aspect-ratio: 1; border-radius: 50%; }
+.wheel-svg { display: block; width: 100%; height: 100%; border-radius: 50%; will-change: transform; }
+.wheel-svg text { font-weight: 600; }
+.wheel-pointer {
+  position: absolute; z-index: 1; top: -10px; left: calc(50% - 13px); width: 26px; height: 30px;
+  background: var(--color-text); clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.wheel-spin { font-size: 1.2rem; font-weight: 600; padding: 0.6rem 2.5rem; }
+.wheel-side { display: flex; flex-direction: column; gap: 1rem; }
+.wheel-side h2 { margin-top: 0; }
+.wheel-add { display: flex; gap: 0.5rem; }
+.wheel-add input {
+  flex: 1; min-width: 0; font: inherit; padding: 0.4rem 0.75rem; border: 1px solid var(--color-border);
+  border-radius: 999px; background: var(--color-bg); color: var(--color-text);
+}
+.wheel-list { list-style: none; margin: 0.75rem 0; padding: 0; max-height: 280px; overflow-y: auto; }
+.wheel-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 0; border-bottom: 1px solid var(--color-border);
+}
+.wheel-list li > span { min-width: 0; overflow-wrap: anywhere; }
+.wheel-list time { flex: 0 0 auto; font-size: 0.85rem; }
+.wheel-remove {
+  flex: 0 0 auto; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent;
+  color: var(--color-muted); font: inherit; cursor: pointer;
+}
+.wheel-remove:hover:not(:disabled) { background: var(--color-primary); color: var(--color-on-primary); }
+.wheel-remove:disabled { opacity: 0.4; cursor: default; }

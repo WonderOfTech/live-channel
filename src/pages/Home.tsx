@@ -11,6 +11,7 @@ const TILES = [
   { to: "/details", label: "Details", desc: "Thông tin nhân vật" },
   { to: "/class", label: "Class", desc: "Danh sách lớp" },
   { to: "/schedule", label: "Lịch", desc: "Lịch trực" },
+  { to: "/wheelspin", label: "Wheelspin", desc: "Quay ngẫu nhiên artist, uma" },
 ];
 
 const when = (p: Post) => Date.parse(p.postedAt ?? p.createdAt) || 0;

@@ -11,6 +11,7 @@ import Details from "./pages/Details";
 import CharacterPage from "./pages/CharacterPage";
 import ClassPage from "./pages/ClassPage";
 import Schedule from "./pages/Schedule";
+import Wheelspin from "./pages/Wheelspin";
 import Settings from "./pages/Settings";
 import Trash from "./pages/Trash";
 
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/details/:slug" element={<CharacterPage />} />
           <Route path="/class" element={<ClassPage />} />
           <Route path="/schedule" element={<Schedule />} />
+          <Route path="/wheelspin" element={<Wheelspin />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/trash" element={<Trash />} />
         </Route>

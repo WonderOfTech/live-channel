@@ -8,6 +8,7 @@ const links = [
   { to: "/details", label: "Details" },
   { to: "/class", label: "Class" },
   { to: "/schedule", label: "Lịch" },
+  { to: "/wheelspin", label: "Wheelspin" },
   { to: "/settings", label: "Giao diện" },
 ];
 
