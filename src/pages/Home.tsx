@@ -19,6 +19,7 @@ const when = (p: Post) => Date.parse(p.postedAt ?? p.createdAt) || 0;
 export default function Home() {
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [partialFailed, setPartialFailed] = useState(false);
   const [version, setVersion] = useState(0);
   const reload = useCallback(() => setVersion((v) => v + 1), []);
 
@@ -28,6 +29,7 @@ export default function Home() {
       if (!alive) return;
       const ok = rs.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
       setFailed(rs.every((r) => r.status === "rejected"));
+      setPartialFailed(rs.some((r) => r.status === "rejected") && rs.some((r) => r.status === "fulfilled"));
       setPosts(ok.sort((x, y) => when(y) - when(x)).slice(0, 5));
     });
     return () => { alive = false; };
@@ -48,9 +50,32 @@ export default function Home() {
       </div>
       <TodayOnDuty />
       <h2>Tin mới nhất</h2>
+      {partialFailed && posts !== null && (
+        <div className="card stack" role="alert">
+          <p>Một nguồn tin chưa tải được, nên danh sách dưới đây có thể chưa đầy đủ.</p>
+          <p>
+            <button className="btn btn-ghost" type="button" onClick={() => { setPosts(null); reload(); }}>Thử tải lại</button>{" "}
+            <Link to="/news">Mở trang News</Link>
+          </p>
+        </div>
+      )}
       {posts === null ? <p className="muted">Đang tải…</p>
-        : failed ? <p className="muted">Chưa tải được tin mới (có thể chưa cấu hình Supabase). Bạn vẫn có thể dùng các trang khác.</p>
-        : posts.length === 0 ? <p className="muted">Chưa có bài nào được lưu.</p>
+        : failed ? (
+          <div className="card stack" role="alert">
+            <p>Chưa tải được tin mới (có thể chưa cấu hình Supabase). Bạn vẫn có thể dùng các trang khác.</p>
+            <p>
+              <button className="btn btn-ghost" type="button" onClick={() => { setPosts(null); reload(); }}>Thử tải lại</button>{" "}
+              <Link to="/news">Mở trang News</Link>
+            </p>
+          </div>
+        )
+        : posts.length === 0 ? (
+          <div className="card stack">
+            <p>Chưa có bài nào được lưu.</p>
+            <p className="muted">Đây là trạng thái trống, không phải lỗi tải. Mở News để xem timeline hoặc lưu bài đầu tiên.</p>
+            <p><Link to="/news">Mở trang News</Link></p>
+          </div>
+        )
         : <div className="news-posts">{posts.map((p) => <PostCard key={p.id} post={p} onChanged={reload} />)}</div>}
     </section>
   );

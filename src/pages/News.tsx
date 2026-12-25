@@ -28,6 +28,10 @@ export default function News() {
   }, [source, version]);
 
   const switchTab = (i: number) => { setPosts(null); setTab(i); };
+  const latestSavedAt = posts?.reduce<number>((max, p) => Math.max(max, Date.parse(p.createdAt) || 0), 0) ?? 0;
+  const latestSavedLabel = latestSavedAt
+    ? new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" }).format(latestSavedAt)
+    : "";
 
   return (
     <section>
@@ -44,17 +48,36 @@ export default function News() {
       <div role="tabpanel" className="news-layout">
         <div className="news-posts">
           <AddPostDialog source={source} onAdded={reload} />
-          {error && <p role="alert" className="error">{error}</p>}
+          <p className="muted">
+            Bài đã lưu từ @{handle}
+            {latestSavedLabel ? ` · Lưu gần nhất: ${latestSavedLabel}` : ""}
+          </p>
+          {error && (
+            <div className="card stack" role="alert">
+              <p className="error">Không tải được bài đã lưu: {error}</p>
+              <button className="btn btn-ghost" type="button" onClick={reload}>Thử tải lại</button>
+            </div>
+          )}
           {posts === null ? (
             <p className="muted">Đang tải…</p>
           ) : posts.length === 0 && !error ? (
-            <p className="muted">Chưa có bài nào được lưu.</p>
+            <div className="card stack">
+              <p>Chưa có bài nào được lưu.</p>
+              <p className="muted">
+                Đây là trạng thái trống, không phải lỗi tải. Bạn có thể xem trực tiếp trên X hoặc dùng nút “Thêm bài” để lưu bài đầu tiên.
+              </p>
+              <p>
+                <a href={`https://x.com/${handle}`} target="_blank" rel="noreferrer noopener">
+                  Mở @{handle} trên X
+                </a>
+              </p>
+            </div>
           ) : (
             posts.map((p) => <PostCard key={p.id} post={p} onChanged={reload} />)
           )}
         </div>
         <aside className="news-timeline">
-          <XTimeline handle={handle} />
+          <XTimeline key={handle} handle={handle} />
         </aside>
       </div>
     </section>

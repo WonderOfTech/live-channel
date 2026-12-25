@@ -35,6 +35,25 @@ describe("News", () => {
     await screen.findByText(/Chưa có bài/);
   });
 
+  it("explains the empty state and links to the source account", async () => {
+    vi.mocked(api.listPosts).mockResolvedValue([]);
+    render(<News />);
+    expect(await screen.findByText(/Đây là trạng thái trống, không phải lỗi tải/)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Mở @uma_musu trên X" })[0]).toHaveAttribute("href", "https://x.com/uma_musu");
+  });
+
+  it("shows a retry button when saved posts fail to load", async () => {
+    const user = userEvent.setup();
+    vi.mocked(api.listPosts)
+      .mockRejectedValueOnce(new Error("mạng lỗi"))
+      .mockResolvedValueOnce([]);
+    render(<News />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Không tải được bài đã lưu: mạng lỗi");
+    await user.click(screen.getByRole("button", { name: "Thử tải lại" }));
+    expect(await screen.findByText(/Đây là trạng thái trống/)).toBeInTheDocument();
+    expect(api.listPosts).toHaveBeenCalledTimes(2);
+  });
+
   it("renders posts with original and Vietnamese text", async () => {
     vi.mocked(api.listPosts).mockResolvedValue([base]);
     render(<News />);

@@ -120,11 +120,18 @@ export function currentSlotIndex(labels: string[], nowHour: number): number {
 /** A cell anyone can sign up for: truly empty ("-" means "no shift here"). */
 export const isFreeCell = (c: string) => c.trim() === "";
 
+/** Date of day `i` (Mon=0) in the week containing `anchor`. */
+export function dayDate(anchor: Date, i: number): Date {
+  const s = weekStart(anchor);
+  return new Date(s.getFullYear(), s.getMonth(), s.getDate() + i);
+}
+
+/** Short `dd/MM` label for a date. */
+export const formatDayDate = (d: Date) => ddmm(d);
+
 /** True when day `i` (Mon=0) of the week containing `anchor` is before `today`'s date. */
 export function isPastDay(anchor: Date, i: number, today: Date): boolean {
-  const s = weekStart(anchor);
-  const d = new Date(s.getFullYear(), s.getMonth(), s.getDate() + i);
-  return d < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return dayDate(anchor, i) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
 }
 
 export function collectNames(w: Worklog): string[] {
