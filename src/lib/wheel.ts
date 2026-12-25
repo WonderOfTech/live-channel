@@ -99,3 +99,32 @@ export function targetRotation(from: number, index: number, count: number, turns
 export function indexAt(rotation: number, count: number): number {
   return Math.min(count - 1, Math.floor((mod360(-rotation) / 360) * count));
 }
+
+/** Approximate glyph width in em: Japanese, Korean, Chinese and emoji are about twice as wide as Latin. */
+function charWidth(ch: string): number {
+  if (/[\u200d\ufe0e\ufe0f]|\p{M}/u.test(ch)) return 0;
+  if (/[\uff61-\uff9f]/.test(ch)) return 0.6;
+  if (/[MW@]/.test(ch)) return 1.05;
+  if (/[A-Z]/.test(ch)) return 0.75;
+  return /[\u1100-\u11ff\u2e80-\ud7ff\uf900-\ufaff\uff00-\uffef]|\p{Extended_Pictographic}/u.test(ch) && !/[0-9]/.test(ch) ? 1.05 : 0.6;
+}
+
+const textWidth = (s: string) => [...s].reduce((w, ch) => w + charWidth(ch), 0);
+
+/**
+ * Name as drawn on a slice at most `maxEm` wide. A name that is too long first loses its
+ * "@event/booth" suffix ("ND@C109 1日目 南a-01b" -> "ND"), then gets an ellipsis.
+ */
+export function wheelLabel(name: string, maxEm: number): string {
+  if (textWidth(name) <= maxEm) return name;
+  const short = name.split(/[@＠]/)[0].trim() || name;
+  if (textWidth(short) <= maxEm) return short;
+  let out = "";
+  let width = 1; // room for the ellipsis
+  for (const ch of short) {
+    width += charWidth(ch);
+    if (width > maxEm) break;
+    out += ch;
+  }
+  return `${out.trimEnd()}…`;
+}

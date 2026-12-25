@@ -1,5 +1,5 @@
 import { forwardRef, memo } from "react";
-import type { WheelEntry } from "../lib/wheel";
+import { wheelLabel, type WheelEntry } from "../lib/wheel";
 
 const R = 196;
 const TEXT_R = 188;
@@ -22,14 +22,14 @@ const Wheel = forwardRef<SVGSVGElement, { entries: WheelEntry[] }>(function Whee
   const n = entries.length;
   const step = 360 / Math.max(n, 1);
   const font = Math.min(15, Math.max(3.5, ((2 * Math.PI * TEXT_R) / Math.max(n, 1)) * 0.75));
-  const maxChars = Math.floor((TEXT_R - HUB - 8) / (font * 0.56));
+  // Slices narrow towards the hub: stop the text where it would start covering its neighbours.
+  const innerR = Math.max(HUB + 8, (font * 0.7 * n) / (2 * Math.PI));
+  const maxEm = (TEXT_R - innerR) / font;
   return (
     <svg ref={ref} className="wheel-svg" viewBox="-200 -200 400 400" aria-hidden="true">
       {n < 2 && <circle r={R} fill={n ? FILLS[0].bg : "var(--color-surface)"} />}
       {entries.map((e, i) => {
         const fill = n % 2 === 1 && n > 1 && i === n - 1 ? ODD_FILL : FILLS[i % 2];
-        const chars = [...e.name];
-        const label = chars.length > maxChars ? `${chars.slice(0, maxChars - 1).join("")}…` : e.name;
         return (
           <g key={e.id}>
             {n > 1 && <path d={`M0 0L${point(i * step)}A${R} ${R} 0 0 1 ${point((i + 1) * step)}Z`} fill={fill.bg} />}
@@ -37,7 +37,7 @@ const Wheel = forwardRef<SVGSVGElement, { entries: WheelEntry[] }>(function Whee
               transform={`rotate(${(i + 0.5) * step - 90})`} x={TEXT_R} textAnchor="end" dominantBaseline="central"
               fontSize={font} fill={fill.fg}
             >
-              {label}
+              {wheelLabel(e.name, maxEm)}
             </text>
           </g>
         );

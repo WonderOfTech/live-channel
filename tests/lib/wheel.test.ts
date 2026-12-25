@@ -1,6 +1,6 @@
 import {
   HISTORY_LIMIT, activeEntries, addName, emptyWheel, indexAt, loadWheel, randomIndex,
-  recordSpin, removeEntry, removedCount, saveWheel, targetRotation,
+  recordSpin, removeEntry, removedCount, saveWheel, targetRotation, wheelLabel,
 } from "../../src/lib/wheel";
 
 const base = [{ id: "uma:a", name: "Special Week" }, { id: "uma:b", name: "Oguri Cap" }];
@@ -76,5 +76,26 @@ describe("geometry", () => {
   it("randomIndex stays in range and reaches every slice", () => {
     const seen = new Set(Array.from({ length: 500 }, () => randomIndex(5)));
     expect([...seen].sort()).toEqual([0, 1, 2, 3, 4]);
+  });
+});
+
+describe("wheelLabel", () => {
+  it("leaves names that fit alone", () => {
+    expect(wheelLabel("Special Week", 15)).toBe("Special Week");
+    expect(wheelLabel("神爆@2日目", 15)).toBe("神爆@2日目");
+  });
+
+  it("drops the @event suffix of a long name first", () => {
+    expect(wheelLabel("白河フナ@C109火曜日 南地区 南２ホール ｄ25b", 15)).toBe("白河フナ");
+    expect(wheelLabel("Takiki＠C109 (火) 南２ホール ａ16ab", 15)).toBe("Takiki");
+  });
+
+  it("cuts by glyph width, so Japanese gets fewer characters than Latin", () => {
+    expect(wheelLabel("あ".repeat(30), 10)).toBe(`${"あ".repeat(8)}…`);
+    expect(wheelLabel("a".repeat(30), 10)).toBe(`${"a".repeat(15)}…`);
+  });
+
+  it("keeps something when the name starts with @", () => {
+    expect(wheelLabel(`@${"a".repeat(30)}`, 10)).toMatch(/^@a+…$/);
   });
 });
