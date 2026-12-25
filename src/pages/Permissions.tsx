@@ -50,6 +50,7 @@ export default function Permissions() {
               <strong>{a.displayName}</strong>
               <span className="muted">@{a.handle}</span>
               <span>{a.proofCount} minh chứng</span>
+              {a.addedBy && <small className="muted">Đăng bởi {a.addedBy}</small>}
               {a.lastProofAt && <small className="muted">Cập nhật {new Date(a.lastProofAt).toLocaleDateString("vi-VN")}</small>}
             </Link>
           ))}

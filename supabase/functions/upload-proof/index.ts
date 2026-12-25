@@ -40,7 +40,7 @@ Deno.serve((req) =>
       prepared.push({ bytes, ext: kind.ext, mime: kind.mime });
     }
 
-    const artist = await upsertArtist(db, form.get("artistUrl"));
+    const artist = await upsertArtist(db, form.get("artistUrl"), undefined, uploadedBy);
 
     const uploaded: string[] = [];
     const cleanup = async () => {

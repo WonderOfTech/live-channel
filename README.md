@@ -21,7 +21,7 @@ Vào https://supabase.com, tạo project mới (gói Free). Ghi lại **Project 
 > [Ảnh chụp: Settings > API]
 
 ### 4. Chạy migration
-Mở **SQL Editor**, dán toàn bộ nội dung `supabase/migrations/0001_init.sql` rồi Run.
+Mở **SQL Editor**, lần lượt dán và Run từng file trong `supabase/migrations/` theo đúng thứ tự số (`0001_init.sql`, `0002_grant_service_role.sql`, `0003_artist_added_by.sql`). Khi cập nhật bản mới, chạy các migration mới **trước** khi deploy functions.
 
 ### 5. Lấy Gemini API key
 Vào Google AI Studio (https://aistudio.google.com/apikey), tạo API key.
@@ -104,8 +104,8 @@ npx supabase logs sources --remote
 ```
 
 ## Kiểm tra sau khi cài đặt
-- [ ] Đã chạy migration `0001_init.sql` không lỗi.
-- [ ] Đã deploy đủ 9 functions và đã đặt secret `TEAM_PASSCODE` (cụm mật khẩu dài).
+- [ ] Đã chạy đủ các migration trong `supabase/migrations/` không lỗi.
+- [ ] Đã deploy đủ 10 functions và đã đặt secret `TEAM_PASSCODE` (cụm mật khẩu dài).
 - [ ] **Bắt buộc:** xác định header IP mà Supabase thực sự chuyển tiếp (`cf-connecting-ip`, `x-real-ip` hay `x-forwarded-for`). Cách làm: tạm thêm `console.log(["cf-connecting-ip","x-real-ip","x-forwarded-for"].map(h => [h, req.headers.get(h)]))` (chỉ log các header IP, không log toàn bộ header vì sẽ lộ `x-team-passcode` và `Authorization`) vào `clientIp` trong `supabase/functions/_shared/auth.ts`, deploy, gọi một function, xem log (Dashboard > Edge Functions > Logs, hoặc `npx supabase logs --remote --service functions --since 15m --output-format text`), rồi gỡ dòng log. Sau đó gửi 6 lần mã sai kèm header giả `x-forwarded-for: 9.9.9.9` (đổi giá trị mỗi lần) và kiểm tra lần thứ 6 vẫn bị khóa; nếu không bị khóa nghĩa là header giả đang được tin, cần đổi thứ tự ưu tiên trong `clientIp`. Nếu log cảnh báo `no client IP header` xuất hiện, mọi người dùng chung một nhóm "unknown" và 5 lần sai của bất kỳ ai sẽ khóa cả team.
 - [ ] Trang Lịch tải được dữ liệu sau khi sheet được chia sẻ.
 - [ ] Đăng ký thử một ca trống trên trang Lịch, tên hiện ra trong sheet (cần bước 9).
