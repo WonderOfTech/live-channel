@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import App from "../src/App";
 
-const labels = ["Trang chủ", "News", "Permissions", "Details", "Class", "Lịch", "Giao diện"];
+const labels = ["Trang chủ", "News", "Permissions", "Details", "Class", "Lịch", "Wheelspin", "Giao diện"];
 
 describe("App", () => {
   beforeEach(() => {
