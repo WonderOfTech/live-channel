@@ -11,6 +11,7 @@ import {
   ApiError, deleteItem, getArtist, listPosts, listProofs, type Artist, type Post, type Proof,
 } from "../lib/api";
 import { getPasscode } from "../lib/passcode";
+import EditPermissionDialog from "./EditPermissionDialog";
 
 export default function ArtistPage() {
   const { handle = "" } = useParams();
@@ -24,6 +25,8 @@ export default function ArtistPage() {
   const [proofLoadFailed, setProofLoadFailed] = useState(false);
   const [error, setError] = useState("");
   const [viewing, setViewing] = useState<number | null>(null);
+  const [editingArtist, setEditingArtist] = useState(false);
+  const [editingProof, setEditingProof] = useState<Proof | null>(null);
   const [version, setVersion] = useState(0);
   const reloadPosts = useCallback(() => setVersion((v) => v + 1), []);
 
@@ -116,9 +119,27 @@ export default function ArtistPage() {
             <span className="muted">@{artist.handle}</span>{" "}
             <a href={artist.xUrl ?? `https://x.com/${artist.handle}`} target="_blank" rel="noreferrer noopener">Mở trên X</a>
           </p>
+          {artist.addedBy && <p className="muted">Đăng bởi {artist.addedBy}</p>}
         </div>
-        <button type="button" className="btn btn-ghost" onClick={removeArtist}>Xóa artist</button>
+        <div className="artist-actions">
+          <button type="button" className="btn btn-ghost" onClick={() => setEditingArtist(true)}>Sửa</button>
+          <button type="button" className="btn btn-ghost" onClick={removeArtist}>Xóa artist</button>
+        </div>
       </header>
+      {editingArtist && (
+        <EditPermissionDialog
+          artist={artist}
+          onClose={() => setEditingArtist(false)}
+          onSaved={(changes) => { setArtist({ ...artist, ...changes }); setEditingArtist(false); }}
+        />
+      )}
+      {editingProof && (
+        <EditPermissionDialog
+          proof={editingProof}
+          onClose={() => setEditingProof(null)}
+          onSaved={() => { setEditingProof(null); void loadProofs(); }}
+        />
+      )}
       {error && <p role="alert" className="error">{error}</p>}
 
       <h2>Minh chứng permission</h2>
@@ -133,7 +154,12 @@ export default function ArtistPage() {
         <p className="muted">Chưa có minh chứng nào.</p>
       ) : (
         <div className="proof-grid">
-          {proofs.map((p, i) => <LockedImage key={p.id} src={p.url} onOpen={() => setViewing(i)} />)}
+          {proofs.map((p, i) => (
+            <figure key={p.id} className="proof-item">
+              <LockedImage src={p.url} onOpen={() => setViewing(i)} />
+              {p.uploadedBy && <figcaption className="muted">Đăng bởi {p.uploadedBy}</figcaption>}
+            </figure>
+          ))}
         </div>
       )}
 
@@ -146,6 +172,10 @@ export default function ArtistPage() {
               {current.uploadedBy ? `${current.uploadedBy} · ` : ""}{new Date(current.createdAt).toLocaleString("vi-VN")}
             </small>
             <div className="modal-actions">
+              <button
+                type="button" className="btn btn-ghost" aria-label="Sửa minh chứng"
+                onClick={() => { setViewing(null); setEditingProof(current); }}
+              >Sửa</button>
               <button type="button" className="btn btn-ghost" onClick={() => removeProof(current)}>Xóa</button>
               <button type="button" className="btn" onClick={() => setViewing(null)}>Đóng</button>
             </div>

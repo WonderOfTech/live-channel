@@ -24,6 +24,8 @@ export type Artist = {
   displayName: string;
   avatarUrl: string | null;
   xUrl: string | null;
+  /** Team member who posted this permission. */
+  addedBy: string | null;
   proofCount: number;
   lastProofAt: string | null;
 };
@@ -120,6 +122,7 @@ function mapArtist(r: any): Artist {
     displayName: r.display_name,
     avatarUrl: r.avatar_url ?? null,
     xUrl: r.x_url ?? null,
+    addedBy: r.added_by ?? null,
     proofCount: Number(r.proof_count ?? 0),
     lastProofAt: r.last_proof_at ?? null,
   };
@@ -160,9 +163,17 @@ export async function listProofs(handle: string): Promise<Proof[]> {
   return (res.proofs ?? []).filter((p) => safeUrl(p.url));
 }
 
-export async function upsertArtist(url: string, displayName?: string): Promise<Artist> {
-  const res = await callFn<{ artist: any }>("upsert-artist", { url, displayName });
+export async function upsertArtist(url: string, displayName?: string, addedBy?: string): Promise<Artist> {
+  const res = await callFn<{ artist: any }>("upsert-artist", { url, displayName, addedBy });
   return mapArtist(res.artist);
+}
+
+export async function editArtist(id: string, displayName: string, addedBy: string): Promise<void> {
+  await callFn("edit-permission", { table: "artists", id, displayName, addedBy });
+}
+
+export async function editProof(id: string, note: string, uploadedBy: string): Promise<void> {
+  await callFn("edit-permission", { table: "permission_proofs", id, note, uploadedBy });
 }
 
 export type ShiftRequest = { tab: string; day: number; slot: string; name: string };

@@ -12,19 +12,19 @@ vi.mock("../../src/lib/api", async () => {
   return {
     ...actual,
     listArtists: vi.fn(), getArtist: vi.fn(), listPosts: vi.fn(), listProofs: vi.fn(), uploadProof: vi.fn(),
-    upsertArtist: vi.fn(), callFn: vi.fn(),
+    upsertArtist: vi.fn(), editArtist: vi.fn(), editProof: vi.fn(), callFn: vi.fn(),
   };
 });
 vi.mock("../../src/components/XTimeline", () => ({ default: () => <div data-testid="timeline" /> }));
 
 const artist = (o: Partial<Artist>): Artist => ({
   id: "a1", handle: "nd_dokutokage", displayName: "ND Dokutokage", avatarUrl: null,
-  xUrl: "https://x.com/nd_dokutokage", proofCount: 3, lastProofAt: "2026-12-01T00:00:00Z", ...o,
+  xUrl: "https://x.com/nd_dokutokage", addedBy: null, proofCount: 3, lastProofAt: "2026-12-01T00:00:00Z", ...o,
 });
 
 beforeEach(() => {
   localStorage.clear();
-  for (const k of ["listArtists", "getArtist", "listPosts", "listProofs", "uploadProof", "upsertArtist"] as const) {
+  for (const k of ["listArtists", "getArtist", "listPosts", "listProofs", "uploadProof", "upsertArtist", "editArtist", "editProof"] as const) {
     (vi.mocked(api[k]) as any).mockReset();
   }
 });
@@ -37,6 +37,13 @@ describe("Permissions", () => {
     expect(screen.getByText("@nd_dokutokage")).toBeInTheDocument();
     expect(screen.getByText("3 minh chứng")).toBeInTheDocument();
     expect(screen.getByText("1 minh chứng")).toBeInTheDocument();
+  });
+
+  it("shows who posted the permission, only when known", async () => {
+    vi.mocked(api.listArtists).mockResolvedValue([artist({ addedBy: "Live" }), artist({ id: "a2", handle: "other", displayName: "Other" })]);
+    render(<MemoryRouter><Permissions /></MemoryRouter>);
+    expect(await screen.findByText("Đăng bởi Live")).toBeInTheDocument();
+    expect(screen.getAllByText(/Đăng bởi/)).toHaveLength(1);
   });
 
   it("search filters by handle and name", async () => {
@@ -74,9 +81,10 @@ describe("AddPermissionDialog", () => {
     await user.click(screen.getByRole("button", { name: /Thêm permission/ }));
     await user.type(screen.getByLabelText(/Link X của artist/), "https://x.com/nd_dokutokage");
     await user.type(screen.getByLabelText(/Tên hiển thị/), "ND");
+    await user.type(screen.getByLabelText(/Tên người đăng/), "Live");
     await user.click(screen.getByRole("button", { name: "Lưu" }));
     await waitFor(() => expect(onDone).toHaveBeenCalled());
-    expect(api.upsertArtist).toHaveBeenCalledWith("https://x.com/nd_dokutokage", "ND");
+    expect(api.upsertArtist).toHaveBeenCalledWith("https://x.com/nd_dokutokage", "ND", "Live");
     expect(api.uploadProof).not.toHaveBeenCalled();
   });
 
@@ -124,5 +132,60 @@ describe("ArtistPage", () => {
     expect(img).toHaveAttribute("src", "https://signed/1.webp");
     expect(api.listProofs).toHaveBeenCalledWith("nd_dokutokage");
     await waitFor(() => expect(screen.queryByText("Nhập mã team để xem")).not.toBeInTheDocument());
+  });
+
+  it("shows the poster and edits the artist", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("lyc.passcode", "pw");
+    vi.mocked(api.listProofs).mockResolvedValue([]);
+    vi.mocked(api.getArtist).mockResolvedValue(artist({ addedBy: "Live" }));
+    vi.mocked(api.editArtist).mockResolvedValue(undefined);
+    renderPage();
+    expect(await screen.findByText("Đăng bởi Live")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Sửa" }));
+    const name = screen.getByLabelText("Tên hiển thị");
+    expect(name).toHaveValue("ND Dokutokage");
+    await user.clear(name);
+    await user.type(name, "ND mới");
+    const by = screen.getByLabelText("Tên người đăng");
+    await user.clear(by);
+    await user.type(by, "Buu");
+    await user.click(screen.getByRole("button", { name: "Lưu" }));
+    expect(await screen.findByRole("heading", { name: "ND mới" })).toBeInTheDocument();
+    expect(screen.getByText("Đăng bởi Buu")).toBeInTheDocument();
+    expect(api.editArtist).toHaveBeenCalledWith("a1", "ND mới", "Buu");
+  });
+
+  it("shows the proof uploader in the grid and edits the proof", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("lyc.passcode", "pw");
+    const proof = { id: "p1", note: "Cũ", uploadedBy: "Live", createdAt: "2026-12-01T00:00:00Z", url: "https://signed/1.webp" };
+    vi.mocked(api.listProofs).mockResolvedValueOnce([proof]).mockResolvedValue([{ ...proof, note: "Mới", uploadedBy: "Buu" }]);
+    vi.mocked(api.editProof).mockResolvedValue(undefined);
+    renderPage();
+    expect(await screen.findByText("Đăng bởi Live")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Phóng to ảnh minh chứng" }));
+    await user.click(screen.getByRole("button", { name: "Sửa minh chứng" }));
+    const note = screen.getByLabelText(/Ghi chú/);
+    await user.clear(note);
+    await user.type(note, "Mới");
+    const by = screen.getByLabelText("Tên người đăng");
+    await user.clear(by);
+    await user.type(by, "Buu");
+    await user.click(screen.getByRole("button", { name: "Lưu" }));
+    expect(await screen.findByText("Đăng bởi Buu")).toBeInTheDocument();
+    expect(api.editProof).toHaveBeenCalledWith("p1", "Mới", "Buu");
+  });
+
+  it("keeps the edit dialog open and shows the error when saving fails", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("lyc.passcode", "pw");
+    vi.mocked(api.listProofs).mockResolvedValue([]);
+    vi.mocked(api.editArtist).mockRejectedValue(new Error("Sai mã team"));
+    renderPage();
+    await user.click(await screen.findByRole("button", { name: "Sửa" }));
+    await user.click(screen.getByRole("button", { name: "Lưu" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Sai mã team");
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 });
