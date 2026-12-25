@@ -64,8 +64,8 @@ npx supabase functions deploy register-shift --yes
 ```
 Sửa script sau này: **Deploy > Manage deployments > Edit > New version** để giữ nguyên URL.
 
-### 10. Thay ảnh chibi loading
-Thay `public/loading/runner.svg` bằng ảnh chibi bạn có quyền sử dụng.
+### 10. Nhân vật loading
+Mây, chú ngựa con chạy ở màn loading, là nhân vật riêng của web và được dựng 3D bằng code: hình dáng, màu và chu kỳ chạy ở `src/lib/runnerPose.ts`, phần vẽ WebGL ở `src/lib/runner3d.ts`. `public/loading/runner.webp` là ảnh tĩnh dùng khi máy không có WebGL hoặc bật giảm chuyển động.
 
 ## Workflows
 - `deploy.yml`: push `main` -> test, build, deploy Pages.

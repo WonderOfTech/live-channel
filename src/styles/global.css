@@ -68,20 +68,24 @@ a { color: var(--color-primary); }
   align-items: center; justify-content: center; gap: 1rem;
   background: var(--color-bg); color: var(--color-text);
 }
-.runner-track { position: relative; width: min(320px, 80vw); height: 80px; border-bottom: 3px dashed var(--color-accent); overflow: hidden; }
-.runner-lane { position: absolute; bottom: 0; left: calc(50% - 36px); }
-.runner-run { animation: runner-across 2.4s linear infinite; }
-.runner { display: block; }
-.runner-anim { animation: runner-bob 0.4s ease-in-out infinite alternate; }
+.runner-track { position: relative; width: min(320px, 80vw); height: 200px; overflow: hidden; }
+.runner-stage { position: absolute; z-index: 1; bottom: 0; left: calc(50% - 100px); width: 200px; height: 200px; }
+.runner, .runner-canvas { display: block; width: 200px; height: 200px; }
+.runner-anim { animation: runner-bob 0.32s ease-in-out infinite alternate; }
+.runner-ground {
+  position: absolute; bottom: 20px; left: 0; right: -48px; height: 3px;
+  background: repeating-linear-gradient(90deg, var(--color-accent) 0 28px, transparent 28px 48px);
+}
+.runner-ground-moving { animation: runner-ground 0.24s linear infinite; }
 .loading-bar { width: min(320px, 80vw); height: 8px; border-radius: 999px; background: var(--color-surface); overflow: hidden; border: 1px solid var(--color-border); }
 .loading-bar span { display: block; height: 100%; width: 40%; background: var(--color-primary); border-radius: 999px; }
 .loading-bar-fill { animation: loading-slide 1.2s ease-in-out infinite; }
 .loading-label { margin: 0; color: var(--color-muted); }
-@keyframes runner-across { from { transform: translateX(-200px); } to { transform: translateX(200px); } }
-@keyframes runner-bob { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-8px) rotate(3deg); } }
+@keyframes runner-ground { to { transform: translateX(-48px); } }
+@keyframes runner-bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
 @keyframes loading-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 @media (prefers-reduced-motion: reduce) {
-  .runner-run, .runner-anim, .loading-bar-fill { animation: none; }
+  .runner-ground-moving, .runner-anim, .loading-bar-fill { animation: none; }
 }
 .schedule-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
 .name-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
