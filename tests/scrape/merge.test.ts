@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { merge } from "../../scripts/scrape/merge";
+import { failedSources, merge, previousSourceCounts } from "../../scripts/scrape/merge";
 import { slugify, type Character } from "../../src/lib/characters";
 
 const empty = { official: [], tools: [], wiki: [], fandom: [] };
@@ -123,4 +123,51 @@ describe("merge", () => {
     const out = merge({ ...empty, tools: [{ nameEn: "C Three", image: "c.png", sources: src("tools") }] }, previous);
     expect(out.map((c) => c.slug).sort()).toEqual(["a-one", "c-three"]);
   });
+  const manyPrevious = (n: number, source: "official" | "tools" = "tools"): Character[] =>
+    Array.from({ length: n }, (_, i) => ({
+      slug: `char-${i}`,
+      nameEn: `Char ${i}`,
+      image: `old-${i}.png`,
+      height: "150cm",
+      sources: src(source),
+    }));
+  const freshTools = (indexes: number[]) =>
+    indexes.map((i) => ({ nameEn: `Char ${i}`, image: `new-${i}.png`, height: "151cm", sources: src("tools") }));
+
+  it("treats a source returning under 80% of its previous count as failed and rescues omitted characters", () => {
+    const previous = manyPrevious(10);
+    const perSource = { ...empty, tools: freshTools([0, 1]) };
+    expect(previousSourceCounts(previous).tools).toBe(10);
+    expect(failedSources(perSource, previous)).toContain("tools");
+    const out = merge(perSource, previous);
+    expect(out).toHaveLength(10);
+    expect(out.find((c) => c.slug === "char-0")).toMatchObject({ image: "new-0.png", height: "151cm" });
+    expect(out.find((c) => c.slug === "char-9")).toMatchObject({ image: "old-9.png", height: "150cm" });
+    expect(out.find((c) => c.slug === "char-9")?.sources.map((x) => x.name)).toEqual(["tools"]);
+  });
+
+  it("does not rescue omitted characters when a source returns exactly 80% of its previous count", () => {
+    const previous = manyPrevious(10);
+    const perSource = { ...empty, tools: freshTools([0, 1, 2, 3, 4, 5, 6, 7]) };
+    expect(failedSources(perSource, previous)).not.toContain("tools");
+    expect(merge(perSource, previous)).toHaveLength(8);
+  });
+
+  it("allowShrink disables rescue for a deliberate smaller result", () => {
+    const previous = manyPrevious(10);
+    const perSource = { ...empty, tools: freshTools([0, 1]) };
+    expect(failedSources(perSource, previous, { allowShrink: true })).toEqual([]);
+    expect(merge(perSource, previous, { allowShrink: true })).toHaveLength(2);
+  });
+
+  it("rescues previous official characters when official returns a partial list", () => {
+    const previous = manyPrevious(5, "official");
+    const out = merge(
+      { ...empty, official: [{ nameEn: "Char 0", image: "new-official.png", sources: src("official") }] },
+      previous,
+    );
+    expect(out).toHaveLength(5);
+    expect(out.find((c) => c.slug === "char-0")?.image).toBe("new-official.png");
+  });
+
 });

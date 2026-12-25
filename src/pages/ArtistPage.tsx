@@ -195,7 +195,7 @@ export default function ArtistPage() {
             posts.map((p) => <PostCard key={p.id} post={p} onChanged={reloadPosts} />)
           )}
         </div>
-        <aside className="news-timeline"><XTimeline handle={artist.handle} /></aside>
+        <aside className="news-timeline"><XTimeline key={artist.handle} handle={artist.handle} /></aside>
       </div>
     </section>
   );

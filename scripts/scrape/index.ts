@@ -6,7 +6,7 @@ import type { Character, ClassGroup } from "../../src/lib/characters";
 import { applyClasses, scrapeClasses } from "./classes";
 import { scrapeFandom } from "./fandom";
 import { createHttp } from "./http";
-import { merge } from "./merge";
+import { DEFAULT_MIN_SOURCE_RATIO, failedSources, merge, previousSourceCounts } from "./merge";
 import { scrapeOfficial } from "./official";
 import { scrapeTools } from "./tools";
 import { scrapeWiki } from "./wiki";
@@ -75,11 +75,22 @@ async function main() {
   const wiki = await scrapeWiki(fetchHtml);
   const fandom = await scrapeFandom(fetchHtml);
   const classGroups = await scrapeClasses(fetchHtml);
+  const perSource = { official, tools, wiki, fandom };
   const counts = { official: official.length, tools: tools.length, wiki: wiki.length, fandom: fandom.length, classes: classGroups.length };
+  const previousCounts = previousSourceCounts(previous);
   console.log("Per source:", counts);
-  for (const [name, n] of Object.entries(counts)) if (n === 0) console.warn(`[degraded] ${name} returned nothing; previous data is kept for its fields.`);
+  console.log("Previous per source:", previousCounts);
+  const degraded = failedSources(perSource, previous, { allowShrink: ALLOW_SHRINK });
+  for (const name of degraded) {
+    const fresh = counts[name];
+    const before = previousCounts[name];
+    const ratio = before > 0 ? ` (${Math.round((fresh / before) * 100)}% of previous ${before}; threshold ${Math.round(DEFAULT_MIN_SOURCE_RATIO * 100)}%)` : "";
+    console.warn(`[degraded] ${name} returned ${fresh}${ratio}; previous data is kept for characters/fields it omitted.`);
+  }
+  if (classGroups.length === 0) console.warn("[degraded] classes returned nothing; previous class data is kept.");
 
-  const merged = merge({ official, tools, wiki, fandom }, previous);
+  const merged = merge(perSource, previous, { allowShrink: ALLOW_SHRINK });
+  console.log(`Merged ${merged.length} characters (previous ${previous.length}).`);
   if (previous.length > 0 && merged.length < previous.length && !ALLOW_SHRINK) {
     console.error(`Refusing to write: merged ${merged.length} characters < previous ${previous.length}. Keeping existing files (use --allow-shrink to override).`);
     process.exit(1);

@@ -36,6 +36,8 @@ describe("Home", () => {
     vi.mocked(api.listPosts).mockRejectedValue(new api.ApiError("not_configured", api.NOT_CONFIGURED));
     render(<MemoryRouter><Home /></MemoryRouter>);
     expect(await screen.findByText(/Chưa tải được tin mới/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Thử tải lại" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Mở trang News" })).toHaveAttribute("href", "/news");
   });
 
   it("reloads posts after deleting a card", async () => {
@@ -50,5 +52,18 @@ describe("Home", () => {
     await user.click(await screen.findByRole("button", { name: "Xóa" }));
     await waitFor(() => expect(screen.queryByRole("article")).not.toBeInTheDocument());
     expect(screen.getByText("Chưa có bài nào được lưu.")).toBeInTheDocument();
+    expect(screen.getByText(/Đây là trạng thái trống, không phải lỗi tải/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Mở trang News" })).toBeInTheDocument();
   });
+  it("warns when only one news source fails instead of presenting the list as complete", async () => {
+    vi.mocked(api.listPosts).mockImplementation(async (s) => {
+      if (s === "uma_en") throw new Error("EN down");
+      return [mk(1, "uma_jp")];
+    });
+    render(<MemoryRouter><Home /></MemoryRouter>);
+    expect(await screen.findByText(/Một nguồn tin chưa tải được/)).toBeInTheDocument();
+    expect(screen.getByText("bài uma_jp 1")).toBeInTheDocument();
+    expect(screen.queryByText(/Đây là trạng thái trống/)).not.toBeInTheDocument();
+  });
+
 });
