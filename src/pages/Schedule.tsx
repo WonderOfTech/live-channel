@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PageLoading from "../components/PageLoading";
 import {
-  SHEET_URL, EMPTY_MARK, ERROR_TEXT, collectNames, currentSlotIndex, dayDate, dayIndex, fetchWorklog, formatDayDate,
+  SHEET_URL, EMPTY_MARK, ERROR_TEXT, cachedWorklog, collectNames, currentSlotIndex, dayDate, dayIndex, fetchWorklog, formatDayDate,
   isFreeCell, isPastDay, weekStart, weekTabName, type WorklogResult,
 } from "../lib/schedule";
 import RegisterShiftDialog, { type ShiftTarget } from "./RegisterShiftDialog";
@@ -17,18 +17,21 @@ function readName(): string {
 export default function Schedule({ now, fetchFn }: Props) {
   const [today] = useState(() => now ?? new Date());
   const [anchor, setAnchor] = useState(today);
-  const [result, setResult] = useState<WorklogResult | null>(null);
+  const [result, setResult] = useState<WorklogResult | null>(() => cachedWorklog(today));
   const [myName, setMyName] = useState(readName);
   const [regOpen, setRegOpen] = useState(false);
   const [regTarget, setRegTarget] = useState<ShiftTarget | null>(null);
   const [notice, setNotice] = useState("");
   const [version, setVersion] = useState(0);
+  const forceRef = useRef(false);
 
   useEffect(() => {
     let alive = true;
-    setResult(null);
+    setResult(cachedWorklog(anchor));
     setNotice("");
-    fetchWorklog(anchor, fetchFn).then((r) => alive && setResult(r));
+    const force = forceRef.current;
+    forceRef.current = false;
+    fetchWorklog(anchor, fetchFn, { force }).then((r) => alive && setResult(r));
     return () => { alive = false; };
   }, [anchor, fetchFn, version]);
 
@@ -61,7 +64,6 @@ export default function Schedule({ now, fetchFn }: Props) {
 
   return (
     <section className="page schedule">
-      <PageLoading loading={!result} />
       <h1>Lịch</h1>
       <div className="schedule-controls">
         <button className="btn" type="button" onClick={() => shift(-7)}>◀ Tuần trước</button>
@@ -91,19 +93,19 @@ export default function Schedule({ now, fetchFn }: Props) {
         )}
       </div>
       {notice && <p className="notice" role="status">{notice}</p>}
-      {!result && <p>Đang tải lịch…</p>}
+      {!result && <PageLoading loading variant="table" label="Đang tải lịch…" />}
       {result?.status === "missing" && (
         <div className="card stack">
           <p>Chưa có lịch cho tuần đang xem.</p>
           <p className="muted">Google Sheet chưa có tab lịch cho tuần đang xem. Đây là trạng thái trống, không phải lỗi quyền chia sẻ.</p>
-          <button className="btn btn-ghost" type="button" onClick={() => setVersion((v) => v + 1)}>Thử tải lại</button>
+          <button className="btn btn-ghost" type="button" onClick={() => { forceRef.current = true; setVersion((v) => v + 1); }}>Thử tải lại</button>
         </div>
       )}
       {result?.status === "error" && (
         <div className="card stack" role="alert">
           <p className="error">{ERROR_TEXT}</p>
           <p className="muted">Chưa kết luận được tuần này có lịch hay không vì chưa đọc được dữ liệu.</p>
-          <button className="btn btn-ghost" type="button" onClick={() => setVersion((v) => v + 1)}>Thử tải lại</button>
+          <button className="btn btn-ghost" type="button" onClick={() => { forceRef.current = true; setVersion((v) => v + 1); }}>Thử tải lại</button>
         </div>
       )}
       {data && (
@@ -111,7 +113,7 @@ export default function Schedule({ now, fetchFn }: Props) {
           <p className="muted">{data.title}</p>
           <p className="muted schedule-legend">
             Ô “+ Đăng ký” là ca còn trống từ hôm nay trở đi. “Không có ca” là ô “-” trong Google Sheet.
-            “Đã qua” là ca trống của ngày đã qua. Cột Umaday là Chủ nhật.
+            “Đã qua” là ca trống của ngày đã qua. Cột Umaday là Chủ nhật.<span className="mobile-only"> Vuốt ngang để xem đủ các ngày; cột khung giờ được giữ cố định.</span>
           </p>
           <div className="table-wrap">
             <table className="worklog">

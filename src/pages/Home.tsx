@@ -37,7 +37,6 @@ export default function Home() {
 
   return (
     <section>
-      <PageLoading loading={posts === null} />
       <h1>Trang chủ</h1>
       <p className="greeting">Chào mừng về Kênh Live của Loves Only You</p>
       <div className="tile-grid">
@@ -59,7 +58,7 @@ export default function Home() {
           </p>
         </div>
       )}
-      {posts === null ? <p className="muted">Đang tải…</p>
+      {posts === null ? <PageLoading loading variant="cards" label="Đang tải tin mới…" />
         : failed ? (
           <div className="card stack" role="alert">
             <p>Chưa tải được tin mới (có thể chưa cấu hình Supabase). Bạn vẫn có thể dùng các trang khác.</p>

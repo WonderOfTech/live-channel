@@ -6,16 +6,19 @@ import { useCharacters } from "../lib/useCharacters";
 import { classLabel, yearLabel } from "../lib/charView";
 
 export default function ClassPage() {
-  const { chars } = useCharacters();
+  const { chars, error: charsError, reload: reloadChars } = useCharacters();
   const [classes, setClasses] = useState<ClassGroup[] | null>(null);
   const [error, setError] = useState("");
+  const [version, setVersion] = useState(0);
   useEffect(() => {
     let alive = true;
-    loadClasses()
+    setError("");
+    loadClasses(version > 0)
       .then((c) => alive && setClasses(c))
-      .catch((e) => { if (alive) { setClasses([]); setError(e instanceof Error ? e.message : "Không tải được danh sách lớp"); } });
+      .catch((e) => { if (alive) { setClasses((prev) => prev ?? []); setError(e instanceof Error ? e.message : "Không tải được danh sách lớp"); } });
     return () => { alive = false; };
-  }, []);
+  }, [version]);
+  const retry = () => { reloadChars(); setVersion((v) => v + 1); };
 
   const names = useMemo(() => new Map((chars ?? []).map((c) => [c.slug, c.nameEn])), [chars]);
   const byYear = useMemo(() => {
@@ -26,10 +29,14 @@ export default function ClassPage() {
 
   return (
     <section>
-      <PageLoading loading={classes === null} />
       <h1>Class</h1>
-      {error && <p role="alert" className="error">{error}</p>}
-      {classes === null && <p className="muted">Đang tải…</p>}
+      {(error || charsError) && (
+        <div className="card stack" role="alert">
+          <p className="error">{error || charsError}</p>
+          <button className="btn btn-ghost" type="button" onClick={retry}>Thử tải lại</button>
+        </div>
+      )}
+      {classes === null && <PageLoading loading variant="cards" label="Đang tải danh sách lớp…" />}
       {byYear.map(([year, groups]) => (
         <div key={year} className="year-block">
           <h2>{yearLabel(year)}</h2>
