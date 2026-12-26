@@ -42,3 +42,23 @@ export function imageSrc(path: string): string {
 export const SOURCE_LABELS: Record<string, string> = {
   official: "Trang chính thức", tools: "Umamusume tools", wiki: "Umamusu Wiki", fandom: "Fandom",
 };
+
+const MONTHS: Record<string, number> = {
+  jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
+  may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8,
+  sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12,
+};
+
+/** "Apr 30" / "April 30" -> "30 tháng 4". Unknown formats pass through unchanged. */
+export function formatBirthday(birthday: string): string {
+  const m = /^([A-Za-z]+)\.?\s+(\d{1,2})$/.exec(birthday.trim());
+  const month = m ? MONTHS[m[1].toLowerCase()] : undefined;
+  const day = m ? Number(m[2]) : NaN;
+  return month && day >= 1 && day <= 31 ? `${day} tháng ${month}` : birthday;
+}
+
+/** "165cm" -> "165 cm". Unknown formats pass through unchanged. */
+export function formatHeight(height: string): string {
+  const m = /^(\d+(?:[.,]\d+)?)\s*cm$/i.exec(height.trim());
+  return m ? `${m[1]} cm` : height;
+}

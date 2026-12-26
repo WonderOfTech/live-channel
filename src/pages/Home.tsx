@@ -5,13 +5,15 @@ import PostCard from "../components/PostCard";
 import TodayOnDuty from "../components/TodayOnDuty";
 import { listPosts, type Post } from "../lib/api";
 
+// English section names are kept as the team knows them; every tile carries
+// a Vietnamese description so the purpose is clear without knowing the term.
 const TILES = [
-  { to: "/news", label: "News", desc: "Tin tức Uma Musume" },
-  { to: "/permissions", label: "Permissions", desc: "Xin phép họa sĩ" },
-  { to: "/details", label: "Details", desc: "Thông tin nhân vật" },
-  { to: "/class", label: "Class", desc: "Danh sách lớp" },
-  { to: "/schedule", label: "Lịch", desc: "Lịch trực" },
-  { to: "/wheelspin", label: "Wheelspin", desc: "Quay ngẫu nhiên artist, uma" },
+  { to: "/news", label: "News", desc: "Tin tức Uma Musume bản JP/EN" },
+  { to: "/permissions", label: "Permissions", desc: "Permission và minh chứng của họa sĩ" },
+  { to: "/details", label: "Details", desc: "Hồ sơ chi tiết nhân vật" },
+  { to: "/class", label: "Class", desc: "Danh sách lớp của nhân vật" },
+  { to: "/schedule", label: "Lịch", desc: "Lịch trực của team theo tuần" },
+  { to: "/wheelspin", label: "Wheelspin", desc: "Quay chọn ngẫu nhiên artist hoặc uma" },
 ];
 
 const when = (p: Post) => Date.parse(p.postedAt ?? p.createdAt) || 0;
@@ -39,6 +41,10 @@ export default function Home() {
     <section>
       <h1>Trang chủ</h1>
       <p className="greeting">Chào mừng về Kênh Live của Loves Only You</p>
+      <p className="muted">
+        Trang nội bộ của team: xem lịch trực và tin mới, tra cứu nhân vật/lớp,
+        kiểm tra permission họa sĩ trước khi dùng tranh, và quay chọn ngẫu nhiên khi cần.
+      </p>
       <div className="tile-grid">
         {TILES.map((t) => (
           <Link key={t.to} to={t.to} className="card tile">

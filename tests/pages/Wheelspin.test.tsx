@@ -73,6 +73,29 @@ describe("Wheelspin", () => {
     expect(within(list()).queryByText("Bạn mới")).not.toBeInTheDocument();
   });
 
+  it("searches the participant list without removing anyone from the wheel", async () => {
+    render(<Wheelspin />);
+    await within(list()).findByText("ND");
+    await userEvent.click(screen.getByRole("button", { name: "Quay uma" }));
+    await within(list()).findByText("Special Week");
+    expect(screen.getByText("2 người tham gia vòng quay")).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText(/Tìm người tham gia/), "oguri");
+    expect(within(list()).getByText("Oguri Cap")).toBeInTheDocument();
+    expect(within(list()).queryByText("Special Week")).not.toBeInTheDocument();
+    expect(screen.getByText(/Đang hiện 1\/2 người tham gia/)).toBeInTheDocument();
+    expect(screen.getByText("2 người tham gia vòng quay")).toBeInTheDocument();
+    await userEvent.clear(screen.getByLabelText(/Tìm người tham gia/));
+    await userEvent.type(screen.getByLabelText(/Tìm người tham gia/), "zzzz");
+    expect(screen.getByText(/Không có người tham gia nào khớp/)).toBeInTheDocument();
+  });
+
+  it("states that history is stored only on this device", async () => {
+    render(<Wheelspin />);
+    await within(list()).findByText("ND");
+    expect(within(history()).getByText(/chỉ lưu trên thiết bị\/trình duyệt này/)).toBeInTheDocument();
+    expect(within(history()).getByText(/không dùng chung với thành viên khác/)).toBeInTheDocument();
+  });
+
   it("still works with own names when artists cannot be loaded", async () => {
     vi.mocked(api.listArtists).mockRejectedValue(new Error("Không tải được"));
     render(<Wheelspin />);

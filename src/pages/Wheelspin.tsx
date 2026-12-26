@@ -8,6 +8,7 @@ import {
   activeEntries, addName, indexAt, loadWheel, randomIndex, recordSpin, removeEntry, removedCount,
   saveWheel, targetRotation, type WheelEntry, type WheelKind, type WheelMode, type WheelState,
 } from "../lib/wheel";
+import { matchesSearch } from "../lib/search";
 
 const SPIN_MS = 5000;
 /** How long the winning slice stays visible before it leaves the wheel. */
@@ -69,6 +70,7 @@ function WheelPanel({ kind, spinning, setSpinning }: PanelProps) {
   const [passing, setPassing] = useState("");
   const [result, setResult] = useState<WheelEntry | null>(null);
   const [draft, setDraft] = useState("");
+  const [listQuery, setListQuery] = useState("");
   const [note, setNote] = useState("");
   const wheelRef = useRef<SVGSVGElement>(null);
   const rotation = useRef(0);
@@ -88,6 +90,12 @@ function WheelPanel({ kind, spinning, setSpinning }: PanelProps) {
   useEffect(() => () => { cancelAnimationFrame(raf.current); clearTimeout(timer.current); }, []);
 
   const entries = useMemo(() => (base ? activeEntries(base, state) : []), [base, state]);
+  // Search only filters the side list for readability; the wheel itself
+  // always spins over every participant in `entries`.
+  const shownEntries = useMemo(
+    () => entries.filter((e) => matchesSearch(listQuery, e.name, e.detail)),
+    [entries, listQuery],
+  );
   const offWheel = base ? removedCount(base, state) : 0;
   const busy = spinning || frozen !== null;
 
@@ -177,6 +185,9 @@ function WheelPanel({ kind, spinning, setSpinning }: PanelProps) {
               </span>
             )}
           </div>
+          <p className="muted" aria-live="polite">
+            {base === null ? "Đang tải danh sách người tham gia…" : `${entries.length} người tham gia vòng quay`}
+          </p>
           <button type="button" className="btn wheel-spin" onClick={spin} disabled={busy || entries.length === 0}>
             {spinning ? "Đang quay…" : "Quay"}
           </button>
@@ -203,7 +214,20 @@ function WheelPanel({ kind, spinning, setSpinning }: PanelProps) {
 
         <div className="wheel-side">
           <section className="card" aria-labelledby="wheel-list-title">
-            <h2 id="wheel-list-title">Danh sách ({entries.length})</h2>
+            <h2 id="wheel-list-title">Danh sách người tham gia ({entries.length})</h2>
+            <label className="search-field">
+              <span>Tìm người tham gia</span>
+              <input
+                type="search" placeholder="Tìm theo tên hoặc @handle…"
+                value={listQuery} onChange={(e) => setListQuery(e.target.value)}
+              />
+            </label>
+            {listQuery.trim() && (
+              <p className="muted" aria-live="polite">
+                Đang hiện {shownEntries.length}/{entries.length} người tham gia. Tìm kiếm chỉ lọc danh sách này, vòng quay vẫn gồm đủ {entries.length} người.{" "}
+                <button type="button" className="btn btn-ghost" onClick={() => setListQuery("")}>Xóa bộ lọc</button>
+              </p>
+            )}
             <form className="wheel-add" onSubmit={submitName}>
               <input
                 aria-label="Tên muốn thêm" placeholder="Thêm tên" maxLength={60} value={draft}
@@ -212,8 +236,11 @@ function WheelPanel({ kind, spinning, setSpinning }: PanelProps) {
               <button type="submit" className="btn" disabled={busy || base === null || !draft.trim()}>Thêm</button>
             </form>
             {note && <p role="alert" className="error">{note}</p>}
+            {shownEntries.length === 0 && base !== null && (
+              <p className="muted">{entries.length === 0 ? "Chưa có người tham gia nào." : `Không có người tham gia nào khớp với “${listQuery.trim()}”.`}</p>
+            )}
             <ul className="wheel-list">
-              {entries.map((e) => (
+              {shownEntries.map((e) => (
                 <li key={e.id}>
                   <span>{e.name}{e.detail && <small className="muted"> {e.detail}</small>}</span>
                   <button
@@ -234,6 +261,10 @@ function WheelPanel({ kind, spinning, setSpinning }: PanelProps) {
 
           <section className="card" aria-labelledby="wheel-history-title">
             <h2 id="wheel-history-title">Lịch sử quay</h2>
+            <p className="muted">
+              Lịch sử quay, tên tự thêm và tên đã bỏ chỉ lưu trên thiết bị/trình duyệt này
+              (localStorage), không dùng chung với thành viên khác và không gửi lên máy chủ.
+            </p>
             {state.history.length === 0 ? <p className="muted">Chưa có lượt quay nào.</p> : (
               <>
                 <ol className="wheel-list">

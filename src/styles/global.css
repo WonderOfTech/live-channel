@@ -202,7 +202,7 @@ a { color: var(--color-primary); }
 .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; }
 .member-list { margin: 0; padding-left: 1.2rem; }
 .greeting { font-size: 1.1rem; color: var(--color-muted); margin: 0 0 1.25rem; }
-.tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.tile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
 .tile { display: flex; flex-direction: column; gap: 0.15rem; text-decoration: none; color: var(--color-text); transition: border-color 0.15s ease; }
 .tile strong { font-family: "Baloo 2", "Be Vietnam Pro", sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--color-primary); }
 .tile:hover { border-color: var(--color-primary); }
@@ -331,4 +331,27 @@ a { color: var(--color-primary); }
   .member-list a { display: inline-flex; align-items: center; min-height: 40px; padding-block: 0.25rem; }
   .color-field input[type="color"] { min-height: 44px; }
   .tabs .btn { flex: 1 1 auto; }
+}
+
+/* Phase 3: legends, status pills, search result counts */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; align-items: center;
+  margin-bottom: 0.75rem; color: var(--color-muted); font-size: 0.92rem;
+}
+.status-pill {
+  display: inline-flex; align-items: center; border-radius: 999px;
+  padding: 0.1rem 0.6rem; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+}
+.status-ok { background: var(--color-primary); color: var(--color-on-primary); }
+.status-none {
+  background: transparent; color: var(--color-muted);
+  border: 1px dashed var(--color-muted);
+}
+.wheel-side .search-field { margin-bottom: 0.75rem; }
+.wheel-side .search-field input[type="search"] {
+  font: inherit; padding: 0.4rem 0.75rem; border: 1px solid var(--color-border);
+  border-radius: 999px; background: var(--color-bg); color: var(--color-text); width: 100%;
+}
+@media (max-width: 600px) {
+  .wheel-side .search-field input[type="search"] { min-height: 44px; }
 }
