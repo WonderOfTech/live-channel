@@ -7,7 +7,7 @@ import { normalizeName } from "../lib/characters";
 import { dormLabel } from "../lib/charView";
 
 export default function Details() {
-  const { chars, error } = useCharacters();
+  const { chars, error, reload } = useCharacters();
   const [q, setQ] = useState("");
   const [dorm, setDorm] = useState("");
 
@@ -23,10 +23,12 @@ export default function Details() {
 
   return (
     <section>
-      <PageLoading loading={chars === null} />
       <h1>Details</h1>
       <div className="toolbar">
-        <input type="search" role="searchbox" aria-label="Tìm nhân vật" placeholder="Tìm nhân vật…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <label className="search-field">
+          <span>Tìm nhân vật</span>
+          <input type="search" placeholder="Tìm nhân vật…" value={q} onChange={(e) => setQ(e.target.value)} />
+        </label>
         {dorms.length > 0 && (
           <div className="name-filter">
             <span className="name-filter-label" id="dorm-filter-label">Ký túc xá</span>
@@ -52,8 +54,13 @@ export default function Details() {
           </div>
         )}
       </div>
-      {error && <p role="alert" className="error">{error}</p>}
-      {chars === null ? <p className="muted">Đang tải…</p>
+      {error && (
+        <div className="card stack" role="alert">
+          <p className="error">{error}</p>
+          <button className="btn btn-ghost" type="button" onClick={reload}>Thử tải lại</button>
+        </div>
+      )}
+      {chars === null ? <PageLoading loading variant="cards" label="Đang tải nhân vật…" />
         : shown.length === 0 ? <p className="muted">Không tìm thấy nhân vật nào.</p>
         : (
           <div className="char-grid">

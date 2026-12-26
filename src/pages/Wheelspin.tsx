@@ -62,6 +62,7 @@ type PanelProps = { kind: WheelKind; spinning: boolean; setSpinning: (v: boolean
 function WheelPanel({ kind, spinning, setSpinning }: PanelProps) {
   const [base, setBase] = useState<WheelEntry[] | null>(null);
   const [error, setError] = useState("");
+  const [version, setVersion] = useState(0);
   const [state, setState] = useState<WheelState>(() => loadWheel(kind));
   // While set, the wheel keeps showing the list the spin started with.
   const [frozen, setFrozen] = useState<WheelEntry[] | null>(null);
@@ -76,11 +77,12 @@ function WheelPanel({ kind, spinning, setSpinning }: PanelProps) {
 
   useEffect(() => {
     let alive = true;
+    setError("");
     loadBase(kind)
       .then((b) => alive && setBase(b))
-      .catch((e) => { if (alive) { setBase([]); setError(e instanceof Error ? e.message : "Không tải được danh sách"); } });
+      .catch((e) => { if (alive) { setBase((prev) => prev ?? []); setError(e instanceof Error ? e.message : "Không tải được danh sách"); } });
     return () => { alive = false; };
-  }, [kind]);
+  }, [kind, version]);
 
   useEffect(() => saveWheel(kind, state), [kind, state]);
   useEffect(() => () => { cancelAnimationFrame(raf.current); clearTimeout(timer.current); }, []);
@@ -147,8 +149,12 @@ function WheelPanel({ kind, spinning, setSpinning }: PanelProps) {
 
   return (
     <>
-      <PageLoading loading={base === null} />
-      {error && <p role="alert" className="error">{error}</p>}
+      {error && (
+        <div className="card stack" role="alert">
+          <p className="error">{error}</p>
+          <button className="btn btn-ghost" type="button" onClick={() => setVersion((v) => v + 1)}>Thử tải lại</button>
+        </div>
+      )}
       <div className="wheel-layout">
         <div className="wheel-main">
           <div className="wheel-readout">
@@ -167,17 +173,21 @@ function WheelPanel({ kind, spinning, setSpinning }: PanelProps) {
             </div>
             {!spinning && !result && (
               <span className="muted">
-                {base === null ? "Đang tải…" : entries.length ? "Bấm Quay để bắt đầu" : "Vòng quay đang trống, hãy thêm tên."}
+                {base === null ? "Đang tải danh sách…" : entries.length ? "Bấm Quay để bắt đầu" : "Vòng quay đang trống, hãy thêm tên."}
               </span>
             )}
-          </div>
-          <div className="wheel-box">
-            <span className="wheel-pointer" aria-hidden="true" />
-            <Wheel ref={wheelRef} entries={frozen ?? entries} />
           </div>
           <button type="button" className="btn wheel-spin" onClick={spin} disabled={busy || entries.length === 0}>
             {spinning ? "Đang quay…" : "Quay"}
           </button>
+          <div className="wheel-box">
+            <span className="wheel-pointer" aria-hidden="true" />
+            {base === null ? (
+              <PageLoading loading variant="wheel" label="Đang tải vòng quay…" />
+            ) : (
+              <Wheel ref={wheelRef} entries={frozen ?? entries} />
+            )}
+          </div>
           <div className="chip-group" role="group" aria-label="Sau khi quay trúng">
             {MODES.map((m) => (
               <button

@@ -14,7 +14,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       className="theme-toggle"
-      aria-label="Đổi chế độ sáng/tối"
+      aria-label={`Chế độ giao diện: ${LABEL[theme.mode]}. Bấm để đổi sang ${LABEL[NEXT[theme.mode]]}`}
       title={LABEL[theme.mode]}
       onClick={() => setTheme({ ...theme, mode: NEXT[theme.mode] })}
     >
