@@ -1,19 +1,23 @@
-import { useEffect, useState } from "react";
-import { dayIndex, fetchWorklog, formatDayDate, EMPTY_MARK, ERROR_TEXT, type WorklogResult } from "../lib/schedule";
+import { useEffect, useRef, useState } from "react";
+import PageLoading from "./PageLoading";
+import { cachedWorklog, dayIndex, fetchWorklog, formatDayDate, EMPTY_MARK, ERROR_TEXT, type WorklogResult } from "../lib/schedule";
 
 type Props = { now?: Date; fetchFn?: typeof fetch };
 
 export default function TodayOnDuty({ now, fetchFn }: Props) {
-  const [result, setResult] = useState<WorklogResult | null>(null);
+  const [result, setResult] = useState<WorklogResult | null>(() => cachedWorklog(now ?? new Date()));
   const [version, setVersion] = useState(0);
+  const forceRef = useRef(false);
   const [fallbackNow] = useState(() => new Date());
   const today = now ?? fallbackNow;
   const dateLabel = formatDayDate(today);
 
   useEffect(() => {
     let alive = true;
-    setResult(null);
-    fetchWorklog(today, fetchFn).then((r) => alive && setResult(r));
+    setResult((prev) => prev ?? cachedWorklog(today));
+    const force = forceRef.current;
+    forceRef.current = false;
+    fetchWorklog(today, fetchFn, { force }).then((r) => alive && setResult(r));
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [today.getTime(), fetchFn, version]);
@@ -22,7 +26,7 @@ export default function TodayOnDuty({ now, fetchFn }: Props) {
     return (
       <section className="card on-duty">
         <h2>Hôm nay ai trực ({dateLabel})</h2>
-        <p>Đang tải…</p>
+        <PageLoading loading variant="text" label="Đang tải lịch hôm nay…" />
       </section>
     );
   }
@@ -39,7 +43,7 @@ export default function TodayOnDuty({ now, fetchFn }: Props) {
           <p className="error">{ERROR_TEXT}</p>
           <p className="muted">Chưa kết luận được hôm nay có lịch hay không vì chưa đọc được dữ liệu.</p>
           <p>
-            <button className="btn btn-ghost" type="button" onClick={() => setVersion((v) => v + 1)}>Thử tải lại</button>{" "}
+            <button className="btn btn-ghost" type="button" onClick={() => { forceRef.current = true; setVersion((v) => v + 1); }}>Thử tải lại</button>{" "}
             <a href="#/schedule">Mở trang Lịch</a>
           </p>
         </div>

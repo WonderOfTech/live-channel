@@ -18,7 +18,7 @@ export default function LockedImage({ src, alt = "Ảnh minh chứng", onOpen, o
   }
   return (
     <button type="button" className="proof-thumb" onClick={onOpen} aria-label="Phóng to ảnh minh chứng">
-      <img src={src} alt={alt} loading="lazy" />
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
     </button>
   );
 }

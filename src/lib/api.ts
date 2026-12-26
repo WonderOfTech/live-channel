@@ -1,6 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { TweetData } from "../../supabase/functions/_shared/tweet.ts";
 import { clearPasscode, getPasscode } from "./passcode";
+import { clearWorklogCache } from "./schedule";
+import { fetchWithTimeout, withTimeout, WRITE_TIMEOUT_MS, TimeoutError } from "./timeout";
 
 export type Post = {
   id: string;
@@ -73,8 +75,9 @@ export async function callFn<T>(name: string, body: object | FormData): Promise<
   }
   let res: Response;
   try {
-    res = await fetch(`${url}/functions/v1/${name}`, { method: "POST", headers, body: payload });
-  } catch {
+    res = await fetchWithTimeout(fetch, `${url}/functions/v1/${name}`, { method: "POST", headers, body: payload }, WRITE_TIMEOUT_MS);
+  } catch (e) {
+    if (e instanceof TimeoutError) throw new ApiError("timeout", "Máy chủ phản hồi quá lâu, thử lại sau");
     throw new ApiError("network", "Không kết nối được máy chủ, thử lại sau");
   }
   let data: any = null;
@@ -133,19 +136,48 @@ const postTime = (p: Post) => Date.parse(p.postedAt ?? p.createdAt) || 0;
 export async function listPosts(source: Post["source"], artistId?: string): Promise<Post[]> {
   let q = db().from("posts").select("*").eq("source", source).is("deleted_at", null);
   if (artistId) q = q.eq("artist_id", artistId);
-  const { data, error } = await q;
+  const { data, error } = await withTimeout(Promise.resolve(q));
   if (error) throw new ApiError("db", "Không tải được danh sách bài đăng");
   return (data ?? []).map(mapPost).sort((a, b) => postTime(b) - postTime(a));
 }
 
-export async function listArtists(): Promise<Artist[]> {
-  const { data, error } = await db().from("artist_summary").select("*").order("display_name");
-  if (error) throw new ApiError("db", "Không tải được danh sách artist");
-  return (data ?? []).map(mapArtist);
+export const ARTISTS_TTL_MS = 60_000;
+let artistsCache: { at: number; value: Artist[] } | null = null;
+let artistsPromise: Promise<Artist[]> | null = null;
+
+export function invalidateArtistsCache(): void {
+  artistsCache = null;
+  artistsPromise = null;
+}
+
+/** Already-loaded artists, for instant rendering when revisiting Permissions/Wheelspin. */
+export function cachedArtists(): Artist[] | null {
+  return artistsCache && Date.now() - artistsCache.at < ARTISTS_TTL_MS ? artistsCache.value : null;
+}
+
+export async function listArtists(force = false): Promise<Artist[]> {
+  if (!force) {
+    const hit = cachedArtists();
+    if (hit) return hit;
+  }
+  if (!force && artistsPromise) return artistsPromise;
+  artistsPromise = (async () => {
+    const { data, error } = await withTimeout(Promise.resolve(db().from("artist_summary").select("*").order("display_name")));
+    if (error) throw new ApiError("db", "Không tải được danh sách artist");
+    const value = (data ?? []).map(mapArtist);
+    artistsCache = { at: Date.now(), value };
+    return value;
+  })();
+  try {
+    return await artistsPromise;
+  } catch (e) {
+    artistsPromise = null;
+    throw e;
+  }
 }
 
 export async function getArtist(handle: string): Promise<Artist | null> {
-  const { data, error } = await db().from("artist_summary").select("*").eq("handle", handle.toLowerCase()).maybeSingle();
+  const { data, error } = await withTimeout(Promise.resolve(db().from("artist_summary").select("*").eq("handle", handle.toLowerCase()).maybeSingle()));
   if (error) throw new ApiError("db", "Không tải được artist");
   return data ? mapArtist(data) : null;
 }
@@ -155,6 +187,7 @@ export type TrashItem = { table: "posts" | "permission_proofs" | "artists"; id: 
 
 export async function uploadProof(form: FormData): Promise<{ artist: Artist; proofs: Omit<Proof, "url">[] }> {
   const res = await callFn<{ artist: any; proofs: any[] }>("upload-proof", form);
+  invalidateArtistsCache();
   return { artist: mapArtist({ ...res.artist, proof_count: res.proofs?.length ?? 0 }), proofs: res.proofs ?? [] };
 }
 
@@ -165,11 +198,13 @@ export async function listProofs(handle: string): Promise<Proof[]> {
 
 export async function upsertArtist(url: string, displayName?: string, addedBy?: string): Promise<Artist> {
   const res = await callFn<{ artist: any }>("upsert-artist", { url, displayName, addedBy });
+  invalidateArtistsCache();
   return mapArtist(res.artist);
 }
 
 export async function editArtist(id: string, displayName: string, addedBy: string): Promise<void> {
   await callFn("edit-permission", { table: "artists", id, displayName, addedBy });
+  invalidateArtistsCache();
 }
 
 export async function editProof(id: string, note: string, uploadedBy: string): Promise<void> {
@@ -181,6 +216,7 @@ export type ShiftRequest = { tab: string; day: number; slot: string; name: strin
 /** Writes `name` into the empty worklog cell (tab, day, slot) of the Google Sheet. */
 export async function registerShift(body: ShiftRequest): Promise<void> {
   await callFn("register-shift", body);
+  clearWorklogCache();
 }
 
 export async function listTrash(): Promise<TrashItem[]> {
@@ -190,10 +226,12 @@ export async function listTrash(): Promise<TrashItem[]> {
 
 export async function restoreItem(table: TrashItem["table"], id: string): Promise<void> {
   await callFn("restore-item", { table, id });
+  if (table === "artists") invalidateArtistsCache();
 }
 
 export async function deleteItem(table: TrashItem["table"], id: string): Promise<void> {
   await callFn("delete-item", { table, id });
+  if (table === "artists" || table === "permission_proofs") invalidateArtistsCache();
 }
 
 export type AddPostBody = {

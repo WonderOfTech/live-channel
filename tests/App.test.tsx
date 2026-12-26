@@ -24,5 +24,13 @@ describe("App", () => {
     window.location.hash = "#/schedule";
     render(<App />);
     expect(await screen.findByRole("heading", { level: 1, name: "Lịch" })).toBeInTheDocument();
+    expect(document.title).toBe("Lịch | Kênh Live");
+  });
+
+  it("has a skip link and labelled main navigation", () => {
+    render(<App />);
+    expect(screen.getByRole("link", { name: /Bỏ qua menu/ })).toHaveAttribute("href", "#main-content");
+    expect(screen.getByRole("navigation", { name: "Điều hướng chính" })).toBeInTheDocument();
+    expect(document.title).toBe("Trang chủ | Kênh Live");
   });
 });

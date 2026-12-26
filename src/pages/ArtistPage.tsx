@@ -19,6 +19,7 @@ export default function ArtistPage() {
   const requirePasscode = useRequirePasscode();
   const [artist, setArtist] = useState<Artist | null | undefined>(undefined);
   const [posts, setPosts] = useState<Post[] | null>(null);
+  const [postsError, setPostsError] = useState("");
   const [proofs, setProofs] = useState<Proof[] | null>(null);
   const [locked, setLocked] = useState(() => !getPasscode());
   const [proofError, setProofError] = useState("");
@@ -42,9 +43,10 @@ export default function ArtistPage() {
   useEffect(() => {
     if (!artist) return;
     let alive = true;
+    setPostsError("");
     listPosts("artist", artist.id)
       .then((p) => alive && setPosts(p))
-      .catch(() => alive && setPosts([]));
+      .catch((e) => { if (alive) { setPosts((prev) => prev ?? []); setPostsError(e instanceof Error ? e.message : "Không tải được bài đã dịch"); } });
     return () => { alive = false; };
   }, [artist, version]);
 
@@ -95,7 +97,7 @@ export default function ArtistPage() {
     }
   };
 
-  if (artist === undefined) return <section><PageLoading loading /><p className="muted">Đang tải…</p></section>;
+  if (artist === undefined) return <section><h1>Artist</h1><PageLoading loading variant="text" label="Đang tải artist…" /></section>;
   if (artist === null) {
     return (
       <section>
@@ -109,7 +111,6 @@ export default function ArtistPage() {
 
   return (
     <section>
-      <PageLoading loading={posts === null} />
       <p><Link to="/permissions">← Danh sách artist</Link></p>
       <header className="artist-head">
         {artist.avatarUrl && <img className="avatar avatar-lg" src={artist.avatarUrl} alt={`Ảnh đại diện ${artist.displayName}`} />}
@@ -147,7 +148,7 @@ export default function ArtistPage() {
       {locked ? (
         <LockedImage onUnlock={unlock} />
       ) : proofs === null ? (
-        <p className="muted">Đang tải…</p>
+        <PageLoading loading variant="cards" label="Đang tải minh chứng…" />
       ) : proofLoadFailed ? (
         <p><button type="button" className="btn" onClick={() => void loadProofs()}>Thử lại</button></p>
       ) : proofs.length === 0 ? (
@@ -187,8 +188,14 @@ export default function ArtistPage() {
       <div className="news-layout">
         <div className="news-posts">
           <AddPostDialog source="artist" artistHandle={artist.handle} onAdded={reloadPosts} />
+          {postsError && (
+            <div className="card stack" role="alert">
+              <p className="error">{postsError}</p>
+              <button className="btn btn-ghost" type="button" onClick={reloadPosts}>Thử tải lại</button>
+            </div>
+          )}
           {posts === null ? (
-            <p className="muted">Đang tải…</p>
+            <PageLoading loading variant="list" label="Đang tải bài đã dịch…" />
           ) : posts.length === 0 ? (
             <p className="muted">Chưa có bài nào được lưu.</p>
           ) : (

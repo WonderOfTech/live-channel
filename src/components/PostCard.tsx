@@ -58,7 +58,7 @@ export default function PostCard({ post, onChanged }: Props) {
         <div className="media-grid">
           {post.media.map((m, i) => (
             <a key={i} href={m.url} target="_blank" rel="noreferrer noopener">
-              <img src={m.thumb || m.url} alt={m.type === "photo" ? "Ảnh trong bài" : "Video trong bài"} loading="lazy" />
+              <img src={m.thumb || m.url} alt={m.type === "photo" ? "Ảnh trong bài" : "Video trong bài"} loading="lazy" decoding="async" />
             </a>
           ))}
         </div>

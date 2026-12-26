@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PageLoading from "../components/PageLoading";
 import AddPermissionDialog from "./AddPermissionDialog";
-import { listArtists, type Artist } from "../lib/api";
+import { cachedArtists, listArtists, type Artist } from "../lib/api";
 
 export default function Permissions() {
-  const [artists, setArtists] = useState<Artist[] | null>(null);
+  const [artists, setArtists] = useState<Artist[] | null>(() => cachedArtists());
   const [error, setError] = useState("");
   const [q, setQ] = useState("");
   const [version, setVersion] = useState(0);
@@ -13,8 +13,9 @@ export default function Permissions() {
 
   useEffect(() => {
     let alive = true;
+    if (version === 0 && cachedArtists()) return;
     setError("");
-    listArtists()
+    listArtists(version > 0)
       .then((a) => alive && setArtists(a))
       .catch((e) => { if (alive) { setArtists([]); setError(e instanceof Error ? e.message : "Không tải được danh sách"); } });
     return () => { alive = false; };
@@ -28,25 +29,32 @@ export default function Permissions() {
 
   return (
     <section>
-      <PageLoading loading={artists === null} />
       <h1>Permissions</h1>
       <div className="toolbar">
-        <input
-          type="search" role="searchbox" aria-label="Tìm artist" placeholder="Tìm theo tên hoặc @handle"
-          value={q} onChange={(e) => setQ(e.target.value)}
-        />
+        <label className="search-field">
+          <span>Tìm artist</span>
+          <input
+            type="search" placeholder="Tìm theo tên hoặc @handle"
+            value={q} onChange={(e) => setQ(e.target.value)}
+          />
+        </label>
         <AddPermissionDialog onDone={reload} />
       </div>
-      {error && <p role="alert" className="error">{error}</p>}
+      {error && (
+        <div className="card stack" role="alert">
+          <p className="error">{error}</p>
+          <button className="btn btn-ghost" type="button" onClick={reload}>Thử tải lại</button>
+        </div>
+      )}
       {artists === null ? (
-        <p className="muted">Đang tải…</p>
+        <PageLoading loading variant="cards" label="Đang tải danh sách artist…" />
       ) : shown.length === 0 && !error ? (
         <p className="muted">{artists.length === 0 ? "Chưa có artist nào." : "Không tìm thấy artist phù hợp."}</p>
       ) : (
         <div className="artist-grid">
           {shown.map((a) => (
             <Link key={a.id} to={`/permissions/${a.handle}`} className="card artist-card">
-              {a.avatarUrl ? <img className="avatar" src={a.avatarUrl} alt="" loading="lazy" /> : <span className="avatar avatar-empty" aria-hidden="true" />}
+              {a.avatarUrl ? <img className="avatar" src={a.avatarUrl} alt="" loading="lazy" decoding="async" /> : <span className="avatar avatar-empty" aria-hidden="true" />}
               <strong>{a.displayName}</strong>
               <span className="muted">@{a.handle}</span>
               <span>{a.proofCount} minh chứng</span>

@@ -1,20 +1,26 @@
 import { Link, useParams } from "react-router-dom";
 import CharImage from "../components/CharImage";
+import PageLoading from "../components/PageLoading";
 import { useCharacters } from "../lib/useCharacters";
 import { SOURCE_LABELS, classLabel, formatDorm, yearLabel } from "../lib/charView";
 
 export default function CharacterPage() {
   const { slug } = useParams();
-  const { chars, error } = useCharacters();
+  const { chars, error, reload } = useCharacters();
   const c = chars?.find((x) => x.slug === slug);
 
-  if (chars === null) return <section><p className="muted">Đang tải…</p></section>;
+  if (chars === null) return <section><h1>Nhân vật</h1><PageLoading loading variant="text" label="Đang tải nhân vật…" /></section>;
   if (!c) {
     return (
       <section>
         <h1>Nhân vật</h1>
-        {error && <p role="alert" className="error">{error}</p>}
-        <p>Không tìm thấy nhân vật này.</p>
+        {error && (
+          <div className="card stack" role="alert">
+            <p className="error">{error}</p>
+            <button className="btn btn-ghost" type="button" onClick={reload}>Thử tải lại</button>
+          </div>
+        )}
+        {!error && <p>Không tìm thấy nhân vật này.</p>}
         <Link to="/details">← Quay lại danh sách</Link>
       </section>
     );
@@ -29,7 +35,7 @@ export default function CharacterPage() {
       <Link to="/details">← Quay lại danh sách</Link>
       <h1>{c.nameEn}</h1>
       <div className="char-detail">
-        <CharImage src={c.image} alt={c.nameEn} className="char-img-lg" />
+        <CharImage src={c.image} alt={c.nameEn} className="char-img-lg" priority />
         <div>
           <table className="info-table">
             <tbody>

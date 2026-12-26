@@ -35,7 +35,6 @@ export default function News() {
 
   return (
     <section>
-      <PageLoading loading={posts === null} />
       <h1>Tin tức</h1>
       <div role="tablist" className="tabs">
         {TABS.map((t, i) => (
@@ -59,7 +58,7 @@ export default function News() {
             </div>
           )}
           {posts === null ? (
-            <p className="muted">Đang tải…</p>
+            <PageLoading loading variant="list" label="Đang tải bài đã lưu…" />
           ) : posts.length === 0 && !error ? (
             <div className="card stack">
               <p>Chưa có bài nào được lưu.</p>

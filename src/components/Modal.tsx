@@ -20,7 +20,29 @@ export default function Modal({ open, title, onClose, children }: Props) {
     const id = Symbol("modal");
     stack.push(id);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && stack[stack.length - 1] === id) onCloseRef.current();
+      if (stack[stack.length - 1] !== id) return;
+      if (e.key === "Escape") {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== "Tab" || !ref.current) return;
+      const focusable = [...ref.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      )].filter((el) => !el.closest('[hidden], [aria-hidden="true"]') && (el as HTMLInputElement).type !== 'hidden');
+      if (focusable.length === 0) {
+        e.preventDefault();
+        ref.current.focus();
+        return;
+      }
+      const firstEl = focusable[0];
+      const lastEl = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === firstEl) {
+        e.preventDefault();
+        lastEl.focus();
+      } else if (!e.shiftKey && document.activeElement === lastEl) {
+        e.preventDefault();
+        firstEl.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => {
@@ -43,7 +65,7 @@ export default function Modal({ open, title, onClose, children }: Props) {
           <motion.div
             ref={ref}
             className="modal card"
-            role="dialog" aria-modal="true" aria-labelledby={titleId}
+            role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
             initial={reduce ? false : { opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
