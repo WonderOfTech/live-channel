@@ -39,6 +39,20 @@ describe("Permissions", () => {
     expect(screen.getByText("1 minh chứng")).toBeInTheDocument();
   });
 
+  it("shows count, legend and proof status pills", async () => {
+    vi.mocked(api.listArtists).mockResolvedValue([
+      artist({}), artist({ id: "a2", handle: "other", displayName: "Other", proofCount: 0, lastProofAt: null }),
+    ]);
+    render(<MemoryRouter><Permissions /></MemoryRouter>);
+    expect(await screen.findByText("Đang hiện 2/2 họa sĩ")).toBeInTheDocument();
+    expect(screen.getByLabelText("Chú giải trạng thái")).toBeInTheDocument();
+    // one pill in the legend + one on the card, for each status
+    expect(screen.getAllByText("Đã có minh chứng")).toHaveLength(2);
+    expect(screen.getAllByText("Chưa có minh chứng")).toHaveLength(2);
+    await userEvent.type(screen.getByRole("searchbox"), "other");
+    expect(screen.getByText("Đang hiện 1/2 họa sĩ")).toBeInTheDocument();
+  });
+
   it("shows who posted the permission, only when known", async () => {
     vi.mocked(api.listArtists).mockResolvedValue([artist({ addedBy: "Live" }), artist({ id: "a2", handle: "other", displayName: "Other" })]);
     render(<MemoryRouter><Permissions /></MemoryRouter>);

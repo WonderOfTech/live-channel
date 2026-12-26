@@ -32,6 +32,17 @@ describe("Home", () => {
     expect(screen.queryByText("bài uma_jp 2")).not.toBeInTheDocument();
   });
 
+  it("shows the intro line and Vietnamese tile descriptions", async () => {
+    vi.mocked(api.listPosts).mockResolvedValue([]);
+    render(<MemoryRouter><Home /></MemoryRouter>);
+    expect(screen.getByText(/Trang nội bộ của team/)).toBeInTheDocument();
+    for (const desc of [
+      "Tin tức Uma Musume bản JP/EN", "Permission và minh chứng của họa sĩ",
+      "Hồ sơ chi tiết nhân vật", "Danh sách lớp của nhân vật",
+      "Lịch trực của team theo tuần", "Quay chọn ngẫu nhiên artist hoặc uma",
+    ]) expect(screen.getByText(desc)).toBeInTheDocument();
+  });
+
   it("shows a gentle message when Supabase is not configured", async () => {
     vi.mocked(api.listPosts).mockRejectedValue(new api.ApiError("not_configured", api.NOT_CONFIGURED));
     render(<MemoryRouter><Home /></MemoryRouter>);
