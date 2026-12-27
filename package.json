@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "scrape": "tsx scripts/scrape/index.ts"
+    "scrape": "tsx scripts/scrape/index.ts",
+    "news": "tsx scripts/news/index.ts"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.1",

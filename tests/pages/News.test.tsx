@@ -5,6 +5,12 @@ import AddPostDialog from "../../src/components/AddPostDialog";
 import * as api from "../../src/lib/api";
 import type { Post } from "../../src/lib/api";
 
+vi.mock("../../src/lib/officialNews", async () => {
+  const actual = await vi.importActual<typeof import("../../src/lib/officialNews")>("../../src/lib/officialNews");
+  return { ...actual, loadOfficialNews: vi.fn(), cachedOfficialNews: vi.fn(() => null) };
+});
+import * as officialNews from "../../src/lib/officialNews";
+
 vi.mock("../../src/lib/api", async () => {
   const actual = await vi.importActual<typeof import("../../src/lib/api")>("../../src/lib/api");
   return { ...actual, listPosts: vi.fn(), callFn: vi.fn(), previewPost: vi.fn(), addPost: vi.fn() };
@@ -17,7 +23,18 @@ const base: Post = {
   createdAt: new Date().toISOString(),
 };
 
+const officialFile = {
+  fetchedAt: "2026-12-26T17:00:00.000Z",
+  sources: { uma_jp: { fetchedAt: "2026-12-26T17:00:00.000Z", count: 1 } },
+  items: [{
+    id: "uma_jp-3644", source: "uma_jp" as const, title: "Tin chính thức JP", category: "Media",
+    publishedAt: "2026-12-26T13:36:00.000Z", url: "https://umamusume.jp/news/detail?id=3644",
+  }],
+};
+
 beforeEach(() => {
+  vi.mocked(officialNews.loadOfficialNews).mockReset();
+  vi.mocked(officialNews.loadOfficialNews).mockResolvedValue(officialFile);
   localStorage.clear();
   localStorage.setItem("lyc.passcode", "pw");
   vi.mocked(api.listPosts).mockReset();
@@ -32,14 +49,24 @@ describe("News", () => {
     render(<News />);
     expect(screen.getByRole("tab", { name: "Uma Musume JP" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Uma Musume EN" })).toBeInTheDocument();
-    await screen.findByText(/Chưa có bài/);
+    expect(await screen.findByText("Tin chính thức JP")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Đọc trên trang chính thức" })).toHaveAttribute("href", "https://umamusume.jp/news/detail?id=3644");
+    expect(screen.getByText(/Cập nhật gần nhất/)).toBeInTheDocument();
   });
 
-  it("explains the empty state and links to the source account", async () => {
+  it("explains the official empty state and links to official site and X", async () => {
+    vi.mocked(officialNews.loadOfficialNews).mockResolvedValue({ fetchedAt: "2026-12-26T17:00:00.000Z", sources: {}, items: [] });
     vi.mocked(api.listPosts).mockResolvedValue([]);
     render(<News />);
-    expect(await screen.findByText(/Đây là trạng thái trống, không phải lỗi tải/)).toBeInTheDocument();
+    expect(await screen.findByText(/Chưa có tin chính thức nào/)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Mở @uma_musu trên X" })[0]).toHaveAttribute("href", "https://x.com/uma_musu");
+  });
+
+  it("shows retry when official news fails to load", async () => {
+    vi.mocked(officialNews.loadOfficialNews).mockRejectedValue(new Error("hỏng file"));
+    vi.mocked(api.listPosts).mockResolvedValue([]);
+    render(<News />);
+    expect(await screen.findByText(/Không tải được tin chính thức: hỏng file/)).toBeInTheDocument();
   });
 
   it("shows a retry button when saved posts fail to load", async () => {
@@ -50,7 +77,7 @@ describe("News", () => {
     render(<News />);
     expect(await screen.findByRole("alert")).toHaveTextContent("Không tải được bài đã lưu: mạng lỗi");
     await user.click(screen.getByRole("button", { name: "Thử tải lại" }));
-    expect(await screen.findByText(/Đây là trạng thái trống/)).toBeInTheDocument();
+    expect(await screen.findByText(/Chưa có bài nào được lưu/)).toBeInTheDocument();
     expect(api.listPosts).toHaveBeenCalledTimes(2);
   });
 
