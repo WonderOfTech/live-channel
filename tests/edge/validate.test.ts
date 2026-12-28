@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  artistLabel, cleanText, detectImage, expectedHandle, isTrashTable, isUuid, normalizeHandle, postLabel,
+  artistLabel, cleanText, detectImage, expectedHandle, isTrashTable, isUuid, normalizeHandle, permissionPatch, postLabel,
   proofLabel, readJsonBody, wrongSourceMessage, HttpError,
 } from "../../supabase/functions/_shared/validate.ts";
 
@@ -38,6 +38,15 @@ describe("validate", () => {
     expect(detectImage(webp)?.mime).toBe("image/webp");
     expect(detectImage(new TextEncoder().encode("GIF89a......"))).toBeNull();
     expect(detectImage(new Uint8Array())).toBeNull();
+  });
+  it("builds permission edit patches from whitelisted fields only", () => {
+    expect(permissionPatch("artists", { displayName: " ND ", addedBy: " Live ", handle: "evil" }))
+      .toEqual({ display_name: "ND", added_by: "Live" });
+    expect(permissionPatch("artists", { displayName: "ND", addedBy: "" })).toEqual({ display_name: "ND", added_by: null });
+    expect(() => permissionPatch("artists", { displayName: "  " })).toThrow(HttpError);
+    expect(permissionPatch("permission_proofs", { note: "", uploadedBy: "Buu", image_path: "x" }))
+      .toEqual({ note: null, uploaded_by: "Buu" });
+    expect(() => permissionPatch("posts", {})).toThrow(HttpError);
   });
   it("builds labels", () => {
     expect(postLabel("a".repeat(100), null)).toBe("a".repeat(60) + "…");

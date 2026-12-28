@@ -69,7 +69,7 @@ export default function AddPermissionDialog({ onDone }: { onDone: () => void }) 
       // No proof images: just create (or update) the artist entry.
       try {
         setStage("upload");
-        await upsertArtist(url.trim(), name.trim() || undefined);
+        await upsertArtist(url.trim(), name.trim() || undefined, me.trim() || undefined);
         try { localStorage.setItem(NAME_KEY, me.trim()); } catch { /* storage unavailable */ }
         setStage("idle");
         setOpen(false); setUrl(""); setName(""); setNote("");
@@ -88,7 +88,7 @@ export default function AddPermissionDialog({ onDone }: { onDone: () => void }) 
         setProgress((p) => p + 1);
       }
       setStage("upload");
-      if (name.trim()) await upsertArtist(url.trim(), name.trim());
+      if (name.trim()) await upsertArtist(url.trim(), name.trim(), me.trim() || undefined);
       const form = new FormData();
       form.set("artistUrl", url.trim());
       form.set("note", note.trim());
@@ -153,7 +153,7 @@ export default function AddPermissionDialog({ onDone }: { onDone: () => void }) 
             <textarea rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} disabled={busy} />
           </label>
           <label>
-            Tên người upload
+            Tên người đăng
             <input value={me} maxLength={50} onChange={(e) => setMe(e.target.value)} disabled={busy} />
           </label>
           {busy && (

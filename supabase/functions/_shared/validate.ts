@@ -86,6 +86,22 @@ export function detectImage(b: Uint8Array): { ext: "jpg" | "png" | "webp"; mime:
   return null;
 }
 
+/** Whitelisted column patch for the edit-permission function. Never copy other body fields. */
+export function permissionPatch(table: unknown, body: Record<string, unknown>): Record<string, string | null> {
+  if (table === "artists") {
+    const name = cleanText(body.displayName, MAX_NAME);
+    if (!name) throw new HttpError(400, "invalid_name", "Tên hiển thị không được để trống");
+    return { display_name: name, added_by: cleanText(body.addedBy, MAX_NAME) || null };
+  }
+  if (table === "permission_proofs") {
+    return {
+      note: cleanText(body.note, MAX_NOTE) || null,
+      uploaded_by: cleanText(body.uploadedBy, MAX_NAME) || null,
+    };
+  }
+  throw new HttpError(400, "invalid_table", "Loại mục không hợp lệ");
+}
+
 export function postLabel(text: string | null, url: string | null): string {
   const t = (text ?? "").trim().replace(/\s+/g, " ");
   if (t) return t.length > 60 ? `${t.slice(0, 60)}…` : t;

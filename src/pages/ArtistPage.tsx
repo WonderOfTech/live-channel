@@ -11,6 +11,7 @@ import {
   ApiError, deleteItem, getArtist, listPosts, listProofs, type Artist, type Post, type Proof,
 } from "../lib/api";
 import { getPasscode } from "../lib/passcode";
+import EditPermissionDialog from "./EditPermissionDialog";
 
 export default function ArtistPage() {
   const { handle = "" } = useParams();
@@ -18,12 +19,15 @@ export default function ArtistPage() {
   const requirePasscode = useRequirePasscode();
   const [artist, setArtist] = useState<Artist | null | undefined>(undefined);
   const [posts, setPosts] = useState<Post[] | null>(null);
+  const [postsError, setPostsError] = useState("");
   const [proofs, setProofs] = useState<Proof[] | null>(null);
   const [locked, setLocked] = useState(() => !getPasscode());
   const [proofError, setProofError] = useState("");
   const [proofLoadFailed, setProofLoadFailed] = useState(false);
   const [error, setError] = useState("");
   const [viewing, setViewing] = useState<number | null>(null);
+  const [editingArtist, setEditingArtist] = useState(false);
+  const [editingProof, setEditingProof] = useState<Proof | null>(null);
   const [version, setVersion] = useState(0);
   const reloadPosts = useCallback(() => setVersion((v) => v + 1), []);
 
@@ -39,9 +43,10 @@ export default function ArtistPage() {
   useEffect(() => {
     if (!artist) return;
     let alive = true;
+    setPostsError("");
     listPosts("artist", artist.id)
       .then((p) => alive && setPosts(p))
-      .catch(() => alive && setPosts([]));
+      .catch((e) => { if (alive) { setPosts((prev) => prev ?? []); setPostsError(e instanceof Error ? e.message : "Không tải được bài đã dịch"); } });
     return () => { alive = false; };
   }, [artist, version]);
 
@@ -92,7 +97,7 @@ export default function ArtistPage() {
     }
   };
 
-  if (artist === undefined) return <section><PageLoading loading /><p className="muted">Đang tải…</p></section>;
+  if (artist === undefined) return <section><h1>Artist</h1><PageLoading loading variant="text" label="Đang tải artist…" /></section>;
   if (artist === null) {
     return (
       <section>
@@ -106,7 +111,6 @@ export default function ArtistPage() {
 
   return (
     <section>
-      <PageLoading loading={posts === null} />
       <p><Link to="/permissions">← Danh sách artist</Link></p>
       <header className="artist-head">
         {artist.avatarUrl && <img className="avatar avatar-lg" src={artist.avatarUrl} alt={`Ảnh đại diện ${artist.displayName}`} />}
@@ -116,9 +120,27 @@ export default function ArtistPage() {
             <span className="muted">@{artist.handle}</span>{" "}
             <a href={artist.xUrl ?? `https://x.com/${artist.handle}`} target="_blank" rel="noreferrer noopener">Mở trên X</a>
           </p>
+          {artist.addedBy && <p className="muted">Đăng bởi {artist.addedBy}</p>}
         </div>
-        <button type="button" className="btn btn-ghost" onClick={removeArtist}>Xóa artist</button>
+        <div className="artist-actions">
+          <button type="button" className="btn btn-ghost" onClick={() => setEditingArtist(true)}>Sửa</button>
+          <button type="button" className="btn btn-ghost" onClick={removeArtist}>Xóa artist</button>
+        </div>
       </header>
+      {editingArtist && (
+        <EditPermissionDialog
+          artist={artist}
+          onClose={() => setEditingArtist(false)}
+          onSaved={(changes) => { setArtist({ ...artist, ...changes }); setEditingArtist(false); }}
+        />
+      )}
+      {editingProof && (
+        <EditPermissionDialog
+          proof={editingProof}
+          onClose={() => setEditingProof(null)}
+          onSaved={() => { setEditingProof(null); void loadProofs(); }}
+        />
+      )}
       {error && <p role="alert" className="error">{error}</p>}
 
       <h2>Minh chứng permission</h2>
@@ -126,14 +148,19 @@ export default function ArtistPage() {
       {locked ? (
         <LockedImage onUnlock={unlock} />
       ) : proofs === null ? (
-        <p className="muted">Đang tải…</p>
+        <PageLoading loading variant="cards" label="Đang tải minh chứng…" />
       ) : proofLoadFailed ? (
         <p><button type="button" className="btn" onClick={() => void loadProofs()}>Thử lại</button></p>
       ) : proofs.length === 0 ? (
         <p className="muted">Chưa có minh chứng nào.</p>
       ) : (
         <div className="proof-grid">
-          {proofs.map((p, i) => <LockedImage key={p.id} src={p.url} onOpen={() => setViewing(i)} />)}
+          {proofs.map((p, i) => (
+            <figure key={p.id} className="proof-item">
+              <LockedImage src={p.url} onOpen={() => setViewing(i)} />
+              {p.uploadedBy && <figcaption className="muted">Đăng bởi {p.uploadedBy}</figcaption>}
+            </figure>
+          ))}
         </div>
       )}
 
@@ -146,6 +173,10 @@ export default function ArtistPage() {
               {current.uploadedBy ? `${current.uploadedBy} · ` : ""}{new Date(current.createdAt).toLocaleString("vi-VN")}
             </small>
             <div className="modal-actions">
+              <button
+                type="button" className="btn btn-ghost" aria-label="Sửa minh chứng"
+                onClick={() => { setViewing(null); setEditingProof(current); }}
+              >Sửa</button>
               <button type="button" className="btn btn-ghost" onClick={() => removeProof(current)}>Xóa</button>
               <button type="button" className="btn" onClick={() => setViewing(null)}>Đóng</button>
             </div>
@@ -157,15 +188,21 @@ export default function ArtistPage() {
       <div className="news-layout">
         <div className="news-posts">
           <AddPostDialog source="artist" artistHandle={artist.handle} onAdded={reloadPosts} />
+          {postsError && (
+            <div className="card stack" role="alert">
+              <p className="error">{postsError}</p>
+              <button className="btn btn-ghost" type="button" onClick={reloadPosts}>Thử tải lại</button>
+            </div>
+          )}
           {posts === null ? (
-            <p className="muted">Đang tải…</p>
+            <PageLoading loading variant="list" label="Đang tải bài đã dịch…" />
           ) : posts.length === 0 ? (
             <p className="muted">Chưa có bài nào được lưu.</p>
           ) : (
             posts.map((p) => <PostCard key={p.id} post={p} onChanged={reloadPosts} />)
           )}
         </div>
-        <aside className="news-timeline"><XTimeline handle={artist.handle} /></aside>
+        <aside className="news-timeline"><XTimeline key={artist.handle} handle={artist.handle} /></aside>
       </div>
     </section>
   );

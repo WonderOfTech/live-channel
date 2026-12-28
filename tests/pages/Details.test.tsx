@@ -13,7 +13,8 @@ vi.mock("../../src/lib/characters", async () => {
 });
 
 const list: Character[] = [
-  { slug: "special-week", nameEn: "Special Week", nameJp: "スペシャルウィーク", image: "data/img/special-week.webp", dorm: "Miho", year: "高等部1年", schoolClass: "A組", birthday: "May 2",
+  { slug: "special-week", nameEn: "Special Week", nameJp: "スペシャルウィーク", image: "data/img/special-week.webp", dorm: "Miho", year: "高等部1年", schoolClass: "A組", birthday: "May 2", height: "158cm", voiceActor: "Azumi Waki",
+    profile: "A cheerful Umamusume.",
     sources: [{ name: "wiki", url: "https://umamusu.wiki/Special_Week" }, { name: "official", url: "https://umamusume.com/characters" }] },
   { slug: "oguri-cap", nameEn: "Oguri Cap", image: "https://x.test/o.png", dorm: "Ritto", sources: [] },
   { slug: "loner", nameEn: "Loner Uma", image: "x.png", dorm: "一人暮らし", sources: [] },
@@ -57,6 +58,24 @@ describe("Details", () => {
     expect(screen.queryByText("Oguri Cap")).not.toBeInTheDocument();
   });
 
+  it("shows result count and data sources without inventing a sync date", async () => {
+    render(<MemoryRouter><Details /></MemoryRouter>);
+    expect(await screen.findByText("Đang hiện 3/3 nhân vật")).toBeInTheDocument();
+    expect(screen.getByText(/Dữ liệu nhân vật đồng bộ từ: Umamusu Wiki, Trang chính thức/)).toBeInTheDocument();
+    expect(screen.getByText(/không ghi ngày đồng bộ/)).toBeInTheDocument();
+    await userEvent.type(screen.getByRole("searchbox"), "oguri");
+    expect(screen.getByText("Đang hiện 1/3 nhân vật")).toBeInTheDocument();
+  });
+
+  it("empty filter state offers clearing the filter", async () => {
+    render(<MemoryRouter><Details /></MemoryRouter>);
+    await screen.findByText("Oguri Cap");
+    await userEvent.type(screen.getByRole("searchbox"), "zzzz");
+    expect(screen.getByText(/Không tìm thấy nhân vật nào khớp/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Xóa bộ lọc" }));
+    expect(screen.getByText("Oguri Cap")).toBeInTheDocument();
+  });
+
   it("prefixes relative image paths with BASE_URL", async () => {
     render(<MemoryRouter><Details /></MemoryRouter>);
     const img = await screen.findByAltText("Special Week");
@@ -75,6 +94,15 @@ describe("CharacterPage", () => {
     const link = await screen.findByRole("link", { name: /Umamusu Wiki/ });
     expect(link).toHaveAttribute("href", "https://umamusu.wiki/Special_Week");
     expect(screen.getByRole("link", { name: /Trang chính thức/ })).toBeInTheDocument();
+  });
+
+  it("shows Vietnamese birthday/height labels and the untranslated-profile note", async () => {
+    renderPage();
+    expect(await screen.findByText("2 tháng 5")).toBeInTheDocument();
+    expect(screen.getByText("158 cm")).toBeInTheDocument();
+    expect(screen.getByText("Diễn viên lồng tiếng (seiyuu)")).toBeInTheDocument();
+    expect(screen.getByText(/giữ nguyên văn tiếng Anh từ trang chính thức, chưa dịch/)).toBeInTheDocument();
+    expect(screen.getByText("A cheerful Umamusume.")).toBeInTheDocument();
   });
 
   it("missing image falls back to placeholder", async () => {
@@ -99,5 +127,31 @@ describe("ClassPage", () => {
     expect(screen.getByText(/A組/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("link", { name: "Special Week" }));
     expect(await screen.findByText("chi tiết đã mở")).toBeInTheDocument();
+  });
+  it("searches by character name and shows counts", async () => {
+    render(<MemoryRouter><ClassPage /></MemoryRouter>);
+    expect(await screen.findByText("Đang hiện 2/2 lớp · 2/2 nhân vật")).toBeInTheDocument();
+    await userEvent.type(screen.getByRole("searchbox"), "special");
+    expect(screen.getByText("Đang hiện 1/2 lớp · 1/2 nhân vật")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Special Week" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Oguri Cap" })).not.toBeInTheDocument();
+  });
+
+  it("searches by class name without accents and clears the filter", async () => {
+    render(<MemoryRouter><ClassPage /></MemoryRouter>);
+    await screen.findByText(/Đang hiện 2\/2 lớp/);
+    await userEvent.type(screen.getByRole("searchbox"), "lop b");
+    expect(screen.getByRole("link", { name: "Oguri Cap" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Special Week" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Xóa bộ lọc" }));
+    expect(screen.getByRole("link", { name: "Special Week" })).toBeInTheDocument();
+  });
+
+  it("shows an empty state when nothing matches", async () => {
+    render(<MemoryRouter><ClassPage /></MemoryRouter>);
+    await screen.findByText(/Đang hiện 2\/2 lớp/);
+    await userEvent.type(screen.getByRole("searchbox"), "zzzz");
+    expect(screen.getByText(/Không có lớp hay nhân vật nào khớp/)).toBeInTheDocument();
+    expect(screen.getByText("Đang hiện 0/2 lớp · 0/2 nhân vật")).toBeInTheDocument();
   });
 });

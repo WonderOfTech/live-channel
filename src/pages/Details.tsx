@@ -3,30 +3,38 @@ import { Link } from "react-router-dom";
 import PageLoading from "../components/PageLoading";
 import CharImage from "../components/CharImage";
 import { useCharacters } from "../lib/useCharacters";
-import { normalizeName } from "../lib/characters";
-import { dormLabel } from "../lib/charView";
+import { SOURCE_LABELS, dormLabel } from "../lib/charView";
+import { matchesSearch } from "../lib/search";
 
 export default function Details() {
-  const { chars, error } = useCharacters();
+  const { chars, error, reload } = useCharacters();
   const [q, setQ] = useState("");
   const [dorm, setDorm] = useState("");
 
   const dorms = useMemo(() => [...new Set((chars ?? []).map((c) => c.dorm).filter((d): d is string => !!d))].sort(), [chars]);
-  const shown = useMemo(() => {
-    const key = normalizeName(q);
-    return (chars ?? []).filter((c) => {
-      if (dorm && c.dorm !== dorm) return false;
-      if (!key) return true;
-      return normalizeName(c.nameEn).includes(key) || (c.nameJp ?? "").includes(q.trim());
-    });
-  }, [chars, q, dorm]);
+  const shown = useMemo(() => (chars ?? []).filter((c) => {
+    if (dorm && c.dorm !== dorm) return false;
+    if (!q.trim()) return true;
+    return matchesSearch(q, c.nameEn, c.slug.replace(/-/g, " ")) || (c.nameJp ?? "").includes(q.trim());
+  }), [chars, q, dorm]);
+  // Source names actually present in the loaded data; the data file carries
+  // no sync date, so none is shown rather than inventing one.
+  const sourceNames = useMemo(
+    () => [...new Set((chars ?? []).flatMap((c) => c.sources.map((x) => SOURCE_LABELS[x.name] ?? x.name)))],
+    [chars],
+  );
+  const hasFilter = q.trim() !== "" || dorm !== "";
+  const clearFilter = () => { setQ(""); setDorm(""); };
 
   return (
     <section>
-      <PageLoading loading={chars === null} />
       <h1>Details</h1>
+      <p className="muted">Hồ sơ nhân vật Uma Musume. Tìm theo tên tiếng Anh (gõ không dấu cũng được) hoặc tên tiếng Nhật, lọc theo ký túc xá.</p>
       <div className="toolbar">
-        <input type="search" role="searchbox" aria-label="Tìm nhân vật" placeholder="Tìm nhân vật…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <label className="search-field">
+          <span>Tìm nhân vật</span>
+          <input type="search" placeholder="Tìm nhân vật…" value={q} onChange={(e) => setQ(e.target.value)} />
+        </label>
         {dorms.length > 0 && (
           <div className="name-filter">
             <span className="name-filter-label" id="dorm-filter-label">Ký túc xá</span>
@@ -52,9 +60,22 @@ export default function Details() {
           </div>
         )}
       </div>
-      {error && <p role="alert" className="error">{error}</p>}
-      {chars === null ? <p className="muted">Đang tải…</p>
-        : shown.length === 0 ? <p className="muted">Không tìm thấy nhân vật nào.</p>
+      {error && (
+        <div className="card stack" role="alert">
+          <p className="error">{error}</p>
+          <button className="btn btn-ghost" type="button" onClick={reload}>Thử tải lại</button>
+        </div>
+      )}
+      {chars !== null && (
+        <p className="muted" role="status">Đang hiện {shown.length}/{chars.length} nhân vật</p>
+      )}
+      {chars === null ? <PageLoading loading variant="cards" label="Đang tải nhân vật…" />
+        : shown.length === 0 ? (
+          <div className="card stack">
+            <p>Không tìm thấy nhân vật nào khớp bộ lọc hiện tại.</p>
+            {hasFilter && <p><button className="btn btn-ghost" type="button" onClick={clearFilter}>Xóa bộ lọc</button></p>}
+          </div>
+        )
         : (
           <div className="char-grid">
             {shown.map((c) => (
@@ -66,6 +87,12 @@ export default function Details() {
             ))}
           </div>
         )}
+      {chars !== null && sourceNames.length > 0 && (
+        <p className="muted">
+          Dữ liệu nhân vật đồng bộ từ: {sourceNames.join(", ")}. Bản dữ liệu hiện tại không ghi ngày đồng bộ;
+          tiểu sử trong hồ sơ giữ nguyên văn tiếng Anh từ nguồn, chưa dịch.
+        </p>
+      )}
     </section>
   );
 }

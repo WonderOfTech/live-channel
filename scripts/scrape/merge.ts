@@ -15,8 +15,51 @@ function keysOf(e: { key?: string; nameEn?: string }): string[] {
   return [e.key, e.nameEn].filter((v): v is string => !!v).map(normalizeName).filter(Boolean);
 }
 
-export function merge(perSource: Record<SourceName, Scraped[]>, previous: Character[]): Character[] {
-  const failed = PRIORITY.filter((s) => !perSource[s] || perSource[s].length === 0);
+export type MergeOptions = {
+  /** Accept a smaller result deliberately; disables previous-data rescue. */
+  allowShrink?: boolean;
+  /** A source returning less than this fraction of its previous count is treated as failed. */
+  minSourceRatio?: number;
+};
+
+export const DEFAULT_MIN_SOURCE_RATIO = 0.8;
+
+/** How many previous characters were attributed to each source. */
+export function previousSourceCounts(previous: Character[]): Record<SourceName, number> {
+  const counts = Object.fromEntries(PRIORITY.map((s) => [s, 0])) as Record<SourceName, number>;
+  for (const p of previous) {
+    for (const s of new Set(p.sources.map((x) => x.name))) {
+      if (s in counts) counts[s]++;
+    }
+  }
+  return counts;
+}
+
+/**
+ * Sources that returned nothing, or suspiciously little compared with the previous file.
+ * A bot-wall/partial response must not silently delete the characters it omitted.
+ */
+export function failedSources(
+  perSource: Record<SourceName, Scraped[]>,
+  previous: Character[],
+  options: MergeOptions = {},
+): SourceName[] {
+  if (options.allowShrink) return [];
+  const minRatio = options.minSourceRatio ?? DEFAULT_MIN_SOURCE_RATIO;
+  const previousCounts = previousSourceCounts(previous);
+  return PRIORITY.filter((s) => {
+    const fresh = perSource[s]?.length ?? 0;
+    const before = previousCounts[s];
+    return fresh === 0 || (before > 0 && fresh < before * minRatio);
+  });
+}
+
+export function merge(
+  perSource: Record<SourceName, Scraped[]>,
+  previous: Character[],
+  options: MergeOptions = {},
+): Character[] {
+  const failed = failedSources(perSource, previous, options);
   const groups: Group[] = [];
   const index = new Map<string, Group>();
 

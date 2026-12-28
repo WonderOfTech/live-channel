@@ -29,19 +29,34 @@ describe("Schedule page", () => {
       "href",
       "https://docs.google.com/spreadsheets/d/1w-RnsChsVtOMnlryi_hcmSSNGZt0vZUnhf5Z6Hkunag/edit",
     );
-    expect(screen.getByRole("columnheader", { name: "Thứ 4" })).toHaveClass("today");
+    expect(screen.getByRole("columnheader", { name: /Thứ 4 09\/12 · Hôm nay/ })).toHaveClass("today");
+    expect(screen.getByRole("columnheader", { name: /Umaday \(Chủ nhật\) 13\/12/ })).toBeInTheDocument();
+    expect(screen.getByText(/Cột Umaday là Chủ nhật/)).toBeInTheDocument();
+    expect(screen.getAllByText("Không có ca").length).toBeGreaterThan(0);
+    expect(screen.getByText(/Nhân vật Umaday của tuần này:/)).toBeInTheDocument();
     expect(screen.getByText("10h trưa").closest("tr")).toHaveClass("current");
   });
 
   it("shows missing state", async () => {
     const other = [["Worklog 30/11/2026 - 06/12/2026"], ...fixtureRows.slice(1)];
     render(<Schedule now={NOW} fetchFn={okFetch(toCsv(other)) as unknown as typeof fetch} />);
-    expect(await screen.findByText("Chưa có lịch tuần này")).toBeInTheDocument();
+    expect(await screen.findByText("Chưa có lịch cho tuần đang xem.")).toBeInTheDocument();
+    expect(screen.getByText(/không phải lỗi quyền chia sẻ/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Thử tải lại" })).toBeInTheDocument();
   });
 
   it("shows error state", async () => {
     render(<Schedule now={NOW} fetchFn={okFetch("<html></html>") as unknown as typeof fetch} />);
     expect(await screen.findByText("Không đọc được Google Sheet (kiểm tra quyền chia sẻ)")).toBeInTheDocument();
+    expect(screen.getByText(/Chưa kết luận được tuần này có lịch hay không/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Thử tải lại" })).toBeInTheDocument();
+  });
+
+  it("labels empty past cells as already passed", async () => {
+    const rows = fixtureRows.map((r) => [...r]);
+    rows[3] = ["10h trưa", "", "", "Chrono", "Chrono"];
+    render(<Schedule now={NOW} fetchFn={okFetch(toCsv(rows)) as unknown as typeof fetch} />);
+    expect(await screen.findAllByText("Đã qua")).toHaveLength(2);
   });
 
   it("filters by my name and persists it; previous week refetches", async () => {
@@ -125,5 +140,23 @@ describe("TodayOnDuty", () => {
   it("shows sheet error message on error", async () => {
     render(<TodayOnDuty now={NOW} fetchFn={okFetch("<html>") as unknown as typeof fetch} />);
     expect(await screen.findByText("Không đọc được Google Sheet (kiểm tra quyền chia sẻ)")).toBeInTheDocument();
+    expect(screen.getByText(/Chưa kết luận được hôm nay có lịch hay không/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Thử tải lại" })).toBeInTheDocument();
+  });
+  it("explains an empty day and links to the schedule", async () => {
+    const rows = fixtureRows.map((r) => [...r]);
+    rows[2][3] = "";
+    rows[3][3] = "";
+    rows[4][3] = "-";
+    rows[5][3] = "";
+    render(<TodayOnDuty now={NOW} fetchFn={okFetch(toCsv(rows)) as unknown as typeof fetch} />);
+    expect(await screen.findByText("Chưa có lịch hôm nay.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Xem lịch / đăng ký ca" })).toHaveAttribute("href", "#/schedule");
+  });
+  it("distinguishes a missing week from an empty day", async () => {
+    const other = [["Worklog 30/11/2026 - 06/12/2026"], ...fixtureRows.slice(1)];
+    render(<TodayOnDuty now={NOW} fetchFn={okFetch(toCsv(other)) as unknown as typeof fetch} />);
+    expect(await screen.findByText("Chưa có lịch tuần này.")).toBeInTheDocument();
+    expect(screen.queryByText("Chưa có lịch hôm nay.")).not.toBeInTheDocument();
   });
 });

@@ -21,7 +21,7 @@ describe("useTheme", () => {
         <Settings />
       </MemoryRouter>,
     );
-    const toggle = screen.getByRole("button", { name: "Đổi chế độ sáng/tối" });
+    const toggle = screen.getByRole("button", { name: /Chế độ giao diện:/ });
     // system -> light -> dark
     fireEvent.click(toggle);
     fireEvent.click(toggle);

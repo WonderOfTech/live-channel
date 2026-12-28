@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import App from "../src/App";
 
-const labels = ["Trang chủ", "News", "Permissions", "Details", "Class", "Lịch", "Giao diện"];
+const labels = ["Trang chủ", "News", "Permissions", "Details", "Class", "Lịch", "Wheelspin", "Giao diện"];
 
 describe("App", () => {
   beforeEach(() => {
@@ -24,5 +24,13 @@ describe("App", () => {
     window.location.hash = "#/schedule";
     render(<App />);
     expect(await screen.findByRole("heading", { level: 1, name: "Lịch" })).toBeInTheDocument();
+    expect(document.title).toBe("Lịch | Kênh Live");
+  });
+
+  it("has a skip link and labelled main navigation", () => {
+    render(<App />);
+    expect(screen.getByRole("link", { name: /Bỏ qua menu/ })).toHaveAttribute("href", "#main-content");
+    expect(screen.getByRole("navigation", { name: "Điều hướng chính" })).toBeInTheDocument();
+    expect(document.title).toBe("Trang chủ | Kênh Live");
   });
 });

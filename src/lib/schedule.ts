@@ -1,3 +1,5 @@
+import { fetchWithTimeout } from "./timeout";
+
 export const SHEET_ID = "1w-RnsChsVtOMnlryi_hcmSSNGZt0vZUnhf5Z6Hkunag";
 export const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`;
 export const HEADER_LABEL = "Khung giờ / Ca";
@@ -78,11 +80,43 @@ export function parseWorklog(rows: string[][]): Worklog | null {
   return { title, days, slots, umaday };
 }
 
-export async function fetchWorklog(d: Date, fetchFn: typeof fetch = fetch): Promise<WorklogResult> {
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(weekTabName(d))}`;
+/** The sheet changes rarely; share one fetch between Home and Schedule for a minute. */
+export const WORKLOG_TTL_MS = 60_000;
+const worklogCache = new Map<string, { at: number; promise: Promise<WorklogResult>; value?: WorklogResult }>();
+
+/** Synchronous peek so revisiting a cached week renders without a skeleton flash. */
+export function cachedWorklog(d: Date): WorklogResult | null {
+  const hit = worklogCache.get(weekTabName(d));
+  if (!hit || Date.now() - hit.at >= WORKLOG_TTL_MS) return null;
+  return hit.value ?? null;
+}
+
+export function clearWorklogCache(): void {
+  worklogCache.clear();
+}
+
+export async function fetchWorklog(
+  d: Date,
+  fetchFn: typeof fetch = fetch,
+  options: { force?: boolean } = {},
+): Promise<WorklogResult> {
+  const tab = weekTabName(d);
+  const hit = worklogCache.get(tab);
+  if (!options.force && hit && Date.now() - hit.at < WORKLOG_TTL_MS) return hit.promise;
+  const promise = loadWorklog(d, tab, fetchFn);
+  const entry: { at: number; promise: Promise<WorklogResult>; value?: WorklogResult } = { at: Date.now(), promise };
+  worklogCache.set(tab, entry);
+  void promise.then((r) => { entry.value = r; });
+  const result = await promise;
+  if (result.status === "error" && worklogCache.get(tab)?.promise === promise) worklogCache.delete(tab);
+  return result;
+}
+
+async function loadWorklog(d: Date, tab: string, fetchFn: typeof fetch): Promise<WorklogResult> {
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(tab)}`;
   let text: string;
   try {
-    const res = await fetchFn(url);
+    const res = await fetchWithTimeout(fetchFn, url);
     if (!res.ok) return { status: "error" };
     text = await res.text();
   } catch {
@@ -92,8 +126,7 @@ export async function fetchWorklog(d: Date, fetchFn: typeof fetch = fetch): Prom
   const data = parseWorklog(parseCsv(text));
   const s = weekStart(d);
   const full = `${ddmm(s)}/${s.getFullYear()}`;
-  if (!data || !data.title.includes(full)) return { status: "missing" };
-  return { status: "ok", data };
+  return !data || !data.title.includes(full) ? { status: "missing" } : { status: "ok", data };
 }
 
 export function slotHour(label: string): number | null {
@@ -120,11 +153,18 @@ export function currentSlotIndex(labels: string[], nowHour: number): number {
 /** A cell anyone can sign up for: truly empty ("-" means "no shift here"). */
 export const isFreeCell = (c: string) => c.trim() === "";
 
+/** Date of day `i` (Mon=0) in the week containing `anchor`. */
+export function dayDate(anchor: Date, i: number): Date {
+  const s = weekStart(anchor);
+  return new Date(s.getFullYear(), s.getMonth(), s.getDate() + i);
+}
+
+/** Short `dd/MM` label for a date. */
+export const formatDayDate = (d: Date) => ddmm(d);
+
 /** True when day `i` (Mon=0) of the week containing `anchor` is before `today`'s date. */
 export function isPastDay(anchor: Date, i: number, today: Date): boolean {
-  const s = weekStart(anchor);
-  const d = new Date(s.getFullYear(), s.getMonth(), s.getDate() + i);
-  return d < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return dayDate(anchor, i) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
 }
 
 export function collectNames(w: Worklog): string[] {

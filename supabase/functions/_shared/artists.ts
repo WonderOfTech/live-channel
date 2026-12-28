@@ -19,10 +19,12 @@ export async function upsertArtist(
   db: ServiceClient,
   url: unknown,
   displayName?: unknown,
+  addedBy?: unknown,
   fetchFn: typeof fetch = fetch,
 ): Promise<ArtistRow> {
   const handle = handleFromArtistUrl(url);
   const name = cleanText(displayName, MAX_NAME);
+  const poster = cleanText(addedBy, MAX_NAME);
   const existing = unwrap(await db.from("artists").select("*").eq("handle", handle).maybeSingle()) as ArtistRow | null;
 
   let profile: { displayName: string; avatarUrl: string } | null = null;
@@ -37,6 +39,7 @@ export async function upsertArtist(
   if (existing) {
     const patch: Record<string, unknown> = { updated_at: new Date().toISOString(), deleted_at: null };
     if (name) patch.display_name = name;
+    if (poster && !existing.added_by) patch.added_by = poster; // keep the original poster
     if (!existing.avatar_url && profile?.avatarUrl) patch.avatar_url = profile.avatarUrl;
     return unwrap(await db.from("artists").update(patch).eq("id", existing.id).select("*").single()) as ArtistRow;
   }
@@ -44,6 +47,7 @@ export async function upsertArtist(
     handle,
     display_name: name || profile?.displayName || handle,
     avatar_url: profile?.avatarUrl || null,
+    added_by: poster || null,
     x_url: `https://x.com/${handle}`,
   };
   return unwrap(await db.from("artists").insert(row).select("*").single()) as ArtistRow;

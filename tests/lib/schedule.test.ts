@@ -1,5 +1,5 @@
 import {
-  weekStart, weekTabName, parseCsv, parseWorklog, fetchWorklog, dayIndex, slotHour, currentSlotIndex,
+  weekStart, weekTabName, dayDate, formatDayDate, parseCsv, parseWorklog, fetchWorklog, dayIndex, slotHour, currentSlotIndex,
   collectNames, SHEET_ID,
 } from "../../src/lib/schedule";
 import { fixtureRows } from "../fixtures/worklog";
@@ -16,6 +16,11 @@ describe("week helpers", () => {
     expect(weekTabName(new Date(2026, 11, 9))).toBe("07/12 - 13/12");
     expect(weekTabName(new Date(2026, 11, 31))).toBe("28/12 - 03/01");
     expect(weekTabName(new Date(2027, 0, 3))).toBe("28/12 - 03/01");
+  });
+  it("dayDate and formatDayDate label each column", () => {
+    expect(formatDayDate(dayDate(new Date(2026, 11, 9), 0))).toBe("07/12");
+    expect(formatDayDate(dayDate(new Date(2026, 11, 9), 6))).toBe("13/12");
+    expect(formatDayDate(dayDate(new Date(2026, 11, 31), 6))).toBe("03/01");
   });
   it("dayIndex Mon=0..Sun=6", () => {
     expect(dayIndex(new Date(2026, 11, 7))).toBe(0);
