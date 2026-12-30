@@ -150,6 +150,11 @@ a { color: var(--color-primary); }
 .news-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 1rem; align-items: start; }
 @media (max-width: 760px) { .news-layout { grid-template-columns: 1fr; } }
 .news-posts, .stack { display: flex; flex-direction: column; gap: 0.75rem; align-items: stretch; }
+.official-news-card { display: flex; gap: 1rem; align-items: flex-start; }
+.official-news-thumb { width: 160px; max-width: 40%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+.official-news-body { flex: 1; min-width: 0; }
+.official-news-title { font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .official-news-card { flex-direction: column; } .official-news-thumb { width: 100%; max-width: 100%; } }
 .news-posts > .btn { align-self: flex-start; }
 .stack label { display: flex; flex-direction: column; gap: 0.25rem; }
 .stack input, .stack textarea, .modal input, .modal textarea { font: inherit; padding: 0.4rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); color: var(--color-text); }
